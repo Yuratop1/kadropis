@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fa">
+  <title>Видеоурок → презентация и статья · Кадропись</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+<svg class="icon-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-mark" viewBox="0 0 32 32"><rect x="6" y="3" width="21" height="20" rx="4" fill="currentColor" stroke="none"/><path d="M3 11v13a4 4 0 0 0 4 4h15" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m14 9 7 4.5-7 4.5z" fill="#fff" stroke="none"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-7M14 6l4 4M10 18l-4 1 1-4L17 4a2 2 0 0 1 3 3z"/></symbol>
+  <symbol id="i-process" viewBox="0 0 24 24"><path d="M4 8h11m-8 4h13M4 16h9"/><circle cx="17" cy="8" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6m-3-4v4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.1-2.5 4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></symbol>
+  <symbol id="i-controls" viewBox="0 0 24 24"><path d="M3 8h6m4 0h8M3 16h10m4 0h4"/><circle cx="11" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-captions" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M6 12h5m2 0h3m-10 3h3m3 0h6"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h7m-7 3h6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<aside class="sidebar">
+  <div class="brand"><svg class="brand-mark"><use href="#i-mark"/></svg><span>Кадропись</span></div>
+  <div class="steps">
+    <div class="nav-label">Этапы работы</div>
+    <ol class="step-list" aria-label="Этапы работы">
+      <li data-step="upload" aria-current="step"><svg class="icon"><use href="#i-plus"/></svg>Новый урок</li>
+      <li data-step="progress"><svg class="icon"><use href="#i-process"/></svg>Обработка</li>
+      <li data-step="editor"><svg class="icon"><use href="#i-edit"/></svg>Редактор</li>
+    </ol>
+  </div>
+  <div class="local-status"><span class="status-dot"></span>Локальный режим</div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+    <div class="crumb"><span>Мастерская</span><span aria-hidden="true">/</span><b id="breadcrumb-current">Новый урок</b></div>
+    <button class="help-link" id="help-open" type="button"><svg class="icon"><use href="#i-help"/></svg>Как это работает</button>
+  </header>
+  <main id="main" tabindex="-1">
+    <section id="upload-screen" aria-labelledby="upload-title">
+      <div class="page-title"><h1 id="upload-title" tabindex="-1">Новый урок</h1><p>Превратите запись занятия в презентацию и статью.</p></div>
+      <div class="demo-banner">
+        <div class="demo-copy"><h2>Демонстрационный урок</h2><p>График линейной функции за одну минуту.</p>
+          <button type="button" id="demo-button"><svg class="icon"><use href="#i-play"/></svg>Открыть пример</button>
+        </div>
+        <div class="demo-art" aria-hidden="true">
+          <div class="orbit o-one"></div><div class="orbit o-two"></div><div class="orbit o-three"></div>
+          <div class="article-sheet"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="film-tile"><div class="film-image"><i class="graph-axis"></i><i class="graph-line"></i><i class="graph-formula">y = 2x + 1</i><i class="play-disc"></i></div></div>
+          <div class="art-spark spark-one"></div><div class="art-spark spark-two"></div>
+        </div>
+      </div>
+      <form id="lesson-form" enctype="multipart/form-data" method="post">
+        <section class="panel source-panel" aria-labelledby="source-title">
+          <h2 id="source-title"><span class="panel-icon"><svg class="icon"><use href="#i-film"/></svg></span>Материалы урока</h2>
+          <div class="field-label">Видео занятия</div>
+          <div class="drop-wrap">
+            <input class="file-input" id="video" name="video" type="file" accept=".mp4,.mov,.mkv,.webm,.avi,.m4v,.mpeg,.mpg" aria-label="Выбрать видео занятия" required>
+            <label id="video-drop" for="video">
+              <span class="upload-icon"><svg class="icon"><use href="#i-upload"/></svg></span>
+              <strong id="video-filename" data-empty="Выберите видео или перетащите сюда">Выберите видео или перетащите сюда</strong>
+              <span class="file-types">MP4, MOV, WebM, MKV, AVI, M4V, MPEG</span>
+            </label>
+            <button type="button" class="clear-file" data-clear-file="video" aria-label="Убрать видео" hidden><svg class="icon"><use href="#i-cross"/></svg></button>
+          </div>
+          <div class="attachments-heading">Дополнительные файлы <span>Необязательно</span></div>
+          <div class="attachment">
+            <input class="file-input" id="subtitles" type="file" name="subtitles" accept=".srt,.vtt" aria-label="Выбрать субтитры">
+            <label for="subtitles"><svg class="icon"><use href="#i-captions"/></svg><span>Субтитры <small>SRT, VTT</small><span class="filename" id="subtitles-filename" data-empty=""></span></span><svg class="icon add-file"><use href="#i-plus"/></svg></label>
+            <button type="button" class="clear-file" data-clear-file="subtitles" aria-label="Убрать субтитры" hidden><svg class="icon"><use href="#i-cross"/></svg></button>
+          </div>
+          <div class="attachment">
+            <input class="file-input" id="material" type="file" name="material" accept=".txt,text/plain" aria-label="Выбрать разрешённые заметки">
+            <label for="material"><svg class="icon"><use href="#i-note"/></svg><span>Заметки к уроку <small>TXT</small><span class="filename" id="material-filename" data-empty=""></span></span><svg class="icon add-file"><use href="#i-plus"/></svg></label>
+            <button type="button" class="clear-file" data-clear-file="material" aria-label="Убрать заметки" hidden><svg class="icon"><use href="#i-cross"/></svg></button>
+          </div>
+          <p class="file-hint">Добавляйте заметки, которые разрешено использовать в уроке.</p>
+        </section>
+        <section class="panel settings-panel" aria-labelledby="settings-title">
+          <h2 id="settings-title"><span class="panel-icon"><svg class="icon"><use href="#i-controls"/></svg></span>Настройки</h2>
+          <label class="field-label" for="language">Язык урока</label>
+          <div class="select-wrap"><svg class="icon"><use href="#i-language"/></svg><select name="language" id="language"><option value="ru">Русский</option><option value="en">Английский</option><option value="auto">Определить автоматически</option></select><svg class="icon"><use href="#i-chevron"/></svg></div>
+          <fieldset class="budget-mode"><legend>Ограничение объёма</legend>
+            <div class="segmented">
+              <label><input type="radio" name="mode" value="slides" checked><span>Слайды</span></label>
+              <label><input type="radio" name="mode" value="words"><span>Слова</span></label>
+            </div>
+          </fieldset>
+          <label for="budget" class="field-label" id="budget-label">Максимум слайдов</label>
+          <div class="stepper"><button type="button" id="budget-minus" aria-label="Уменьшить лимит"><svg class="icon"><use href="#i-minus"/></svg></button><input type="number" name="budget" id="budget" min="1" max="100" step="1" value="3" required data-budget-slides="1,100,1,3" data-budget-words="1,20000,10,300"><button type="button" id="budget-plus" aria-label="Увеличить лимит"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button class="primary start" id="start-button" type="submit">Подготовить материалы<svg class="icon"><use href="#i-arrow"/></svg></button>
+        </section>
+      </form>
+    </section>
+    <section id="progress-screen" aria-labelledby="progress-title" hidden>
+      <div class="page-title"><h1 id="progress-title" tabindex="-1">Обработка урока</h1></div>
+      <div class="panel progress-panel">
+        <div class="progress-caption"><h2>Ход обработки</h2><strong id="progress-value"></strong></div>
+        <progress id="progress-bar" max="100" aria-label="Обработка урока"></progress>
+        <p id="progress-message" role="status"></p>
+        <ol id="progress-history" aria-label="Этапы обработки"></ol>
+        <button type="button" class="secondary" id="retry-button" hidden>Вернуться к материалам</button>
+      </div>
+    </section>
+    <section id="editor-screen" aria-labelledby="editor-title" hidden>
+      <div class="editor-header"><div class="page-title"><h1 id="editor-title" tabindex="-1">Редактор урока</h1><p>Проверьте заголовки и тезисы перед скачиванием.</p></div>
+        <button class="secondary" id="new-lesson" type="button"><svg class="icon"><use href="#i-plus"/></svg>Новый урок</button>
+      </div>
+      <ul id="warnings" class="warnings" aria-label="Замечания к обработке" hidden></ul>
+      <div class="editor-layout">
+      <div id="sections"></div>
+      <div class="editor-tools">
+      <video id="lesson-video" controls playsinline preload="metadata" aria-label="Исходный видеоурок" hidden></video>
+      <form class="panel reselect-panel" id="reselect-form" aria-labelledby="reselect-title">
+        <h2 id="reselect-title">Повторный отбор</h2>
+        <fieldset id="reselect-fields">
+          <div>
+            <label class="field-label" for="reselect-mode">Единица объёма</label>
+            <select id="reselect-mode">
+              <option value="slides">В слайдах</option>
+              <option value="words">В словах</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="reselect-budget">Лимит</label>
+            <input id="reselect-budget" type="number" min="1" max="100" step="1" required>
+          </div>
+          <button class="secondary" type="submit">Обновить отбор</button>
+        </fieldset>
+        <p id="reselect-status" role="status"></p>
+        <p id="reselect-error" class="error" role="alert" hidden></p>
+      </form>
+      <div class="panel export-panel"><h2>Скачать материалы</h2><p id="limit-status" role="status"></p>
+        <div class="export-actions"><button class="primary" type="button" data-export="pptx">Презентация PPTX</button><button class="secondary" type="button" data-export="docx">Статья DOCX</button><button class="secondary" type="button" data-export="html">Страница HTML</button></div>
+        <p id="export-error" class="error" role="alert" hidden></p>
+      </div>
+      </div>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="reselect-confirm" aria-labelledby="reselect-confirm-title" aria-describedby="reselect-confirm-text">
+  <h2 id="reselect-confirm-title">Изменить объём урока?</h2>
+  <p id="reselect-confirm-text">Правки сохранятся для текущего объёма. Чтобы снова увидеть их, вернитесь к этому объёму.</p>
+  <form method="dialog" class="export-actions">
+    <button class="secondary" value="cancel" autofocus>Отмена</button>
+    <button class="primary" value="continue">Изменить объём</button>
+  </form>
+</dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"><div class="help-head"><h2 id="help-title">Как это работает</h2><button type="button" class="close" id="help-close" aria-label="Закрыть справку"><svg class="icon"><use href="#i-cross"/></svg></button></div>
+  <ol><li><strong>Добавьте видео.</strong> Можно приложить субтитры и разрешённые заметки или открыть демонстрационный урок.</li><li><strong>Задайте объём.</strong> Выберите язык и укажите предел в слайдах или словах.</li><li><strong>Проверьте результат.</strong> Сверьте тезисы с кадрами и таймкодами, внесите правки и скачайте материалы.</li></ol>
+</dialog>
+</body>
+</html>

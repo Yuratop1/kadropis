@@ -1,0 +1,4 @@
+# Office and image formats used by exporters.py
+Pillow>=10,<14
+python-docx>=1.2,<2
+python-pptx>=1.0.2,<2

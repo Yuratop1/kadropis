@@ -1,0 +1,7 @@
+.local/
+.omx/
+.venv/
+dist/
+.ruff_cache/
+__pycache__/
+*.py[cod]

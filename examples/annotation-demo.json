@@ -1,0 +1,163 @@
+{
+  "mode": "slides",
+  "budget": 2,
+  "lessons": [
+    {
+      "id": "synthetic-01",
+      "author": "synthetic-instructor",
+      "split": "test",
+      "duration": 60,
+      "boundaries": [
+        30
+      ],
+      "topics": [
+        {
+          "id": "axis",
+          "start": 0,
+          "end": 30
+        },
+        {
+          "id": "point",
+          "start": 30,
+          "end": 60
+        }
+      ],
+      "explanations": [
+        {
+          "id": "example-axis",
+          "start": 3,
+          "end": 10,
+          "importance": 1
+        }
+      ],
+      "useful_frames": [
+        {
+          "time": 9,
+          "topic": "axis"
+        }
+      ],
+      "terms": [
+        {
+          "text": "ось абсцисс",
+          "start": 3,
+          "end": 6
+        }
+      ]
+    }
+  ],
+  "predictions": {
+    "synthetic-01": {
+      "uniform": {
+        "boundaries": [
+          38
+        ],
+        "sections": [
+          {
+            "title": "Координатная плоскость",
+            "start": 0,
+            "end": 30,
+            "bullets": [
+              "Ось абсцисс горизонтальна."
+            ],
+            "frame": {
+              "time": 9,
+              "path": "frames/001.jpg"
+            }
+          }
+        ],
+        "transcript": [
+          {
+            "start": 3,
+            "end": 6,
+            "text": "Горизонтальная ось — ось абсцисс."
+          }
+        ],
+        "review": [
+          {
+            "section": 0,
+            "bullet": 0,
+            "faithful": true,
+            "relevant": true,
+            "topics": [
+              "axis"
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "boundaries": [
+          33
+        ],
+        "sections": [
+          {
+            "title": "Координатная плоскость",
+            "start": 0,
+            "end": 30,
+            "bullets": [
+              "Ось абсцисс горизонтальна."
+            ],
+            "frame": {
+              "time": 9,
+              "path": "frames/001.jpg"
+            }
+          }
+        ],
+        "transcript": [
+          {
+            "start": 3,
+            "end": 6,
+            "text": "Горизонтальная ось — ось абсцисс."
+          }
+        ],
+        "review": [
+          {
+            "section": 0,
+            "bullet": 0,
+            "faithful": true,
+            "relevant": true,
+            "topics": [
+              "axis"
+            ]
+          }
+        ]
+      },
+      "trained": {
+        "boundaries": [
+          30
+        ],
+        "sections": [
+          {
+            "title": "Координатная плоскость",
+            "start": 0,
+            "end": 30,
+            "bullets": [
+              "Ось абсцисс горизонтальна."
+            ],
+            "frame": {
+              "time": 9,
+              "path": "frames/001.jpg"
+            }
+          }
+        ],
+        "transcript": [
+          {
+            "start": 3,
+            "end": 6,
+            "text": "Горизонтальная ось — ось абсцисс."
+          }
+        ],
+        "review": [
+          {
+            "section": 0,
+            "bullet": 0,
+            "faithful": true,
+            "relevant": true,
+            "topics": [
+              "axis"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+"""Run with Playwright against a running local studio: python tests/browser_bullet_sources.py URL."""
+
+import sys
+
+from playwright.sync_api import expect, sync_playwright
+
+with sync_playwright() as playwright:
+    browser = playwright.chromium.launch(channel="msedge", headless=True)
+    page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True)
+    page.goto(sys.argv[1], wait_until="networkidle")
+    with page.expect_response(
+        lambda response: (
+            response.request.method == "GET"
+            and "/api/jobs/" in response.url
+            and "/asset/" not in response.url
+            and response.ok
+            and response.json()["status"] == "ready"
+        ),
+    ) as pending:
+        page.get_by_role("button", name="Открыть пример").click()
+    sections = pending.value.json()["sections"]
+    expect(page.locator("#editor-screen")).to_be_visible()
+    assert page.locator("#progress-bar").evaluate("bar => bar.value") == 100
+    page.wait_for_function("document.querySelector('video').readyState >= 2")
+    checked_seek = False
+    for index, section in enumerate(sections):
+        card = page.locator(".section-card").nth(index)
+        sources = card.locator(".section-bullet-sources")
+        summary = sources.get_by_text("Исходные тезисы", exact=True)
+        summary.focus(timeout=3000)
+        summary.press("Enter")
+        items = sources.get_by_role("listitem")
+        expect(items).to_have_count(len(section["bullets"]))
+        card.get_by_role("textbox", name="Тезисы, каждый на новой строке").fill(
+            "Отредактированный тезис"
+        )
+        for item_index, original in enumerate(section["bullets"]):
+            item = items.nth(item_index)
+            expect(item.get_by_text(original, exact=True)).to_be_visible()
+            start = section["bullet_sources"][item_index]["start"]
+            if not checked_seek and start > 0:
+                seek = item.get_by_role("button", name="Перейти к", exact=False)
+                expect(seek).to_have_accessible_description(original)
+                seek.focus()
+                seek.press("Enter")
+                page.wait_for_function(
+                    "start => Math.abs(document.querySelector('video').currentTime - start) < 0.1",
+                    arg=start,
+                )
+                expect(page.locator("video")).to_be_focused()
+                checked_seek = True
+    assert checked_seek
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    browser.close()
+    print("Original bullet sources and keyboard seek verified on the demo video.")
