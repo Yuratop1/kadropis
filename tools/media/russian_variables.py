@@ -27,7 +27,7 @@ _FORMULA_CUE = re.compile(
 )
 _WRITTEN_CUE = re.compile(r"[=+×÷]|\((?:[a-zа-яё])\)", re.IGNORECASE)
 _B_LIST = re.compile(
-    r"\bбы\s+и\s+(?:цэ|це|ц|си|[cс])\s+(?:[—–-]\s*)?(?:это\s+)?коэффициент\w*\b",
+    r"\bбы\s+и\s+(?:цэ|це|ц|си|[cс])\s+(?:[—–-]\s*)?(?:(?:это|его|е[её]|их)\s+)?коэффициент\w*\b",
     re.IGNORECASE,
 )
 _B_CONTEXT = re.compile(r"(?<!\w)(?:[bб](?:[xх]|\d+)?|бэ(?:кс)?)\b", re.IGNORECASE)

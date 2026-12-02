@@ -12,6 +12,11 @@ class RussianSpeechRefinementTest(unittest.TestCase):
     def test_reads_b_as_a_coefficient_in_a_named_list(self):
         primary = "Б и це — это коэффициенты."
         self.assertIn("b", additional_symbols(primary, ["бы и це это коэффициенты"]))
+        self.assertIn("b", additional_symbols(primary, ["бы и це его коэффициенты"]))
+        self.assertEqual(
+            additional_symbols("Как читать (k) и (b)?", ["что меняют коэффициенты к и бы"]),
+            ["k", "b"],
+        )
 
     def test_requires_context_and_respects_written_case(self):
         self.assertEqual(additional_symbols("Хотя бы один корень.", ["хотя бы один корень"]), [])
@@ -23,7 +28,7 @@ class RussianSpeechRefinementTest(unittest.TestCase):
         rows = [{"start": 0.1, "end": 0.5, "text": "Б — коэффициент уравнения."}]
         warnings = []
         def invalid_model(_):
-            raise Exception("Failed to create a model")
+            raise Exception("Failed to create a model")  # noqa: TRY002 - Vosk raises this exact base type.
 
         fake_vosk = SimpleNamespace(Model=invalid_model, SetLogLevel=lambda _: None)
         with patch("tools.media.russian_variables._model_path", return_value=Path("model")), patch.dict(

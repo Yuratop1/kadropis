@@ -65,9 +65,25 @@ class FormulaTranscripts(unittest.TestCase):
                 self.assertEqual(recognize_variables(text, from_speech=True), expected)
         self.assertEqual(recognize_variables("А плюс Б.", from_speech=False), [])
 
+    def test_reads_operations_and_substitution_from_speech(self):
+        for text, expected in {
+            "А плюс бы возьмёт на себя всю работу.": [],
+            "А минус бы, конечно, не помешал.": [],
+            "А плюс бы равно трём.": ["a", "b"],
+            "а\tплюс\tбы в кубе": ["a", "b"],
+            "Получим икс квадрат плюс бы делённое на два.": ["x", "b"],
+            "Сначала А умножаем на скобку, потом Б умножаем на скобку.": ["a", "b"],
+            "Вместо А и Б подставим числа.": ["a", "b"],
+            "Уравнение аэкс в квадрате плюс бэикс равно нулю.": ["a", "x", "b"],
+            "В квадратном уравнении икс в квадрате плюс бэкс равно нулю.": ["x"],
+        }.items():
+            with self.subTest(text=text):
+                self.assertEqual(recognize_variables(text, from_speech=True), expected)
+
     def test_discards_point_labels_and_non_symbols(self):
         for text, expected in {
             "В точке A функция y равна нулю.": ["y"],
+            "Из пункта b машина выехала со скоростью 60 километров в час.": [],
             "Даже если бы мы нашли формулу, мы бы начали с равным количеством чисел.": [],
             "Можно взять хотя бы два числа.": [],
             "У меня A это вариант ответа.": [],

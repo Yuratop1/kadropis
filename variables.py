@@ -93,17 +93,27 @@ _PRODUCT = re.compile(r"([abckmnxyz])([xyz](?:_?[0-9]+|[₀-₉]+)?)|([ab])([abc
 _SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 _EXPRESSION_SIGN = frozenset("=≠<>≤≥+−*/×·÷^")
 _COEFFICIENTS = re.compile(r"(?:коэффициент|параметр|обозначени|переменн|букв)\w*")
-_POINT_LABEL = re.compile(r"(?:точ(?:ка|ке|ку|ки|ек|ках)|вершин\w*)")
+_POINT_LABEL = re.compile(r"(?:точ(?:ка|ке|ку|ки|ек|ках)|вершин\w*|пункт(?:а|у|е|ом|ы|ов|ам|ами|ах)?)")
 _DESIGNATION_LINK = re.compile(r"(?:через|букв\w*|обознач\w*|назовем)")
 _DEFINITION_TERM = re.compile(r"(?:путь|время|расстояни\w*|площад\w*|глубин\w*|периметр\w*)")
-_LIST_ALIASES = {"а": "a", "б": "b", "бы": "b", "бе": "b", "с": "c", "це": "c", "ц": "c"}
+_LIST_ALIASES = {"а": "a", "б": "b", "бы": "b", "бе": "b", "с": "c", "це": "c", "ц": "c", "к": "k"}
 _CONDITIONAL_PAST = re.compile(
     r"(?:показыва|задава|обознача|характеризова|означа|меня|изменя|определя|увеличива|уменьша|помога|"
     r"станови|оста|повлия|сдвига|выража|описыва|находи|име|бы)(?:л|ла|ло|ли|лся|лась|лось|лись)"
 )
 _PREPOSITION_COMPLEMENT = re.compile(r"(?:точност|погрешност|помощ|учет|точк|начал)\w*")
 _SPOKEN_CYRILLIC_PAIR = re.compile(
-    r"(?<![\w«\"])[аб]\s+(?:плюс|минус)\s+[аб](?![\w»\"])",
+    r"(?<![\w«\"])([аб])\s+(?:плюс|минус)\s+([аб]|бэ|бы|бе)(?![\w»\"])",
+    re.IGNORECASE,
+)
+_SPOKEN_SUBSTITUTION = re.compile(
+    r"(?<!\w)вместо\s+([аб])\s+и\s+([аб])\s+(?:надо\s+|можно\s+)?подстав\w*",
+    re.IGNORECASE,
+)
+_LETTER_PRODUCTS = {"аикс": ("a", "x"), "аэкс": ("a", "x"), "бэикс": ("b", "x")}
+_PRODUCT_CUE = re.compile(r"(?:квадрат|куб|в (?:квадрат|куб|степен)|плюс|минус|равн)\w*\b")
+_SPOKEN_PAIR_END = re.compile(
+    r"(?:\s*\)?\s*$|[\s,)]*(?:в\s+квадрат|в\s+куб|умнож|дел[её]н|равн|плюс|минус))",
     re.IGNORECASE,
 )
 
@@ -202,6 +212,10 @@ def _asr_recovery(word: str, left: list[str], right: list[str]) -> str | None:
     if word == "с" and left and left[-1] in {"прик", "ик"} and right and right[0].startswith(("равн", "раве")):
         # A word boundary can split «при икс равном» into «прик с равном».
         return "x"
+    if word in {"а", "б", "бе"} and left and left[-1] in {"сначала", "затем", "потом", "будете", "будем"} and (
+        len(right) >= 3 and right[0].startswith(("умнож", "дел")) and right[1] == "на"
+    ):
+        return "a" if word == "а" else "b"
     if word not in {"бы", "б", "бе", "це"}:
         return None
     symbol = "c" if word == "це" else "b"
@@ -216,10 +230,21 @@ def _asr_recovery(word: str, left: list[str], right: list[str]) -> str | None:
         return symbol
     if equality and _NUMBER_WORD.fullmatch(equality[1]):
         return symbol
+    if (
+        word in {"б", "бе"} and before == "минус"
+        and len(right) >= 2 and right[0] == "на"
+        and any(w.startswith("скобк") for w in right[1:4])
+        and any(w.startswith("умнож") for w in left[-3:-1])
+    ):
+        return "b"
     # Keep operand recovery local so conditional prose does not acquire a symbol
     # just because it occurs near a mathematical term elsewhere in the lesson.
     if before in {"+", "−", "×", "плюс", "минус"} and len(left) > 1:
         operand = left[-2]
+        if word in {"бы", "б", "бе"} and after.startswith(("деленное на", "деленная на", "в кубе", "в степени")):
+            return "b"
+        if word == "бы" and operand == "а" and before in {"плюс", "минус"}:
+            return None  # The paired rule also requires the expression to end or continue mathematically.
         if _WRITTEN.fullmatch(operand) or _CYRILLIC.fullmatch(operand) or _NUMBER_WORD.fullmatch(operand):
             return symbol
         if _ALIASES.get(operand) in {"x", "y", "z", "a", "c"}:
@@ -294,11 +319,15 @@ def recognize_variables(text: str, *, from_speech: bool = False) -> list[str]:
         words = [match[0].lower().replace("ё", "е") for match in matches]
         designations = _enumerated_designations(words) if from_speech else set()
         # Sentence capitalization in ASR can turn spoken operands into А and Б.
-        cyrillic_operands = {
-            position
-            for pair in _SPOKEN_CYRILLIC_PAIR.finditer(clause)
-            for position in (pair.start(), pair.end() - 1)
-        } if from_speech else set()
+        cyrillic_operands = set()
+        if from_speech:
+            for pair in _SPOKEN_CYRILLIC_PAIR.finditer(clause):
+                if pair[2].casefold() == "бы" and not _SPOKEN_PAIR_END.match(clause, pair.end()):
+                    continue
+                cyrillic_operands.update((pair.start(1), pair.start(2)))
+            for pair in _SPOKEN_SUBSTITUTION.finditer(clause):
+                if pair[1].casefold() != pair[2].casefold():
+                    cyrillic_operands.update((pair.start(1), pair.start(2)))
         for i, match in enumerate(matches):
             token = match[0]
             word = words[i]
@@ -306,6 +335,14 @@ def recognize_variables(text: str, *, from_speech: bool = False) -> list[str]:
                 continue
             left, right = words[max(0, i - 10):i], words[i + 1:i + 11]
             if from_speech:
+                # Names pronounced adjacent to «икс» occasionally become a single word.
+                if word in _LETTER_PRODUCTS and (
+                    _PRODUCT_CUE.match(" ".join(right[:2]))
+                    or left and left[-1] in {"плюс", "минус", "+", "−"}
+                ):
+                    for factor in _LETTER_PRODUCTS[word]:
+                        variables.setdefault(factor, None)
+                    continue
                 if word == "бы" and right:
                     following = next((w for w in right[:3] if w not in {"и", "не", "еще", "тоже"}), "")
                     if _CONDITIONAL_PAST.fullmatch(following):
@@ -331,7 +368,9 @@ def recognize_variables(text: str, *, from_speech: bool = False) -> list[str]:
                     for factor in factors:
                         variables.setdefault(factor, None)
                     continue
-                if _WRITTEN.fullmatch(token) and left and _POINT_LABEL.fullmatch(left[-1]):
+                if (_WRITTEN.fullmatch(token) or _CYRILLIC.fullmatch(token)) and (
+                    left and _POINT_LABEL.fullmatch(left[-1])
+                ):
                     continue
                 if word in {"энбольшое", "энбольшая", "и"} and left and (
                     _DESIGNATION_LINK.fullmatch(left[-1]) and any(_DESIGNATION_LINK.fullmatch(w) for w in left[-4:-1])
