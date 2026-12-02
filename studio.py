@@ -205,10 +205,11 @@ class Jobs:
         if progress:
             progress(93, "Привязка кадров и учебных материалов")
         root = (self.storage / key).resolve()
+        from_speech = lesson.get("transcript_source") == "whisper"
         for sec in sections:
             sec["extras"] = []
             for source_bullet in sec.get("bullet_sources", []):
-                variables = recognize_variables(source_bullet["text"])
+                variables = recognize_variables(source_bullet["text"], from_speech=from_speech)
                 if variables:
                     source_bullet["variables"] = variables
             frame = sec.get("frame")

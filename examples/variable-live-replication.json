@@ -1,0 +1,581 @@
+{
+  "language": "ru",
+  "annotation": "Метка привязана к реплике производственной расшифровки по времени и последовательности слов. Учитываются произнесённые обозначения переменных, коэффициентов и физических величин. Индексы и регистр относятся к обозначению в формуле. Степень относится к операции, поэтому x² в школьных формулах размечается как x. Буквы для географических точек и единиц измерения исключены. Только конкретные символы из uncertain исключаются из подсчёта строки. Видимые формулы уточняют символы, которые преподаватель произносит. Сами по себе надписи на экране не являются эталонными упоминаниями.",
+  "reference_asr": "faster-whisper 1.2.1, multilingual Small int8, pinned Systran/faster-whisper-small snapshot 536b0662742c02347bc0e980a01041f333bce120, beam=5, previous text disabled, word timestamps. No subtitles.",
+  "production_asr": "whisper.cpp b5907, multilingual Base, language ru, OCR disabled. No subtitles.",
+  "b_case_values": [
+    "b_as_by",
+    "ordinary_by",
+    "other_b",
+    "absent"
+  ],
+  "artifact": "Повторная слепая проверка на четырёх других уроках",
+  "protocol_sha256": "82f8c8187df635a6d61ec0980005ffbd4766b4e3984a45a4258c937a9faf549e",
+  "excerpt_selection": "Первые 90 секунд каждой из четырёх ранее зафиксированных записей. Все предложения в каждом отрывке размечены до открытия предсказаний.",
+  "reference_limitations": "Разметчик сопоставлял независимое пословное распознавание исходной звуковой дорожки, порядок слов и кадры. Прямого прослушивания не было. Для x с индексами 1 и 2 используется форма x1 и x2.",
+  "lessons": [
+    {
+      "id": "koteon",
+      "source": "https://rutube.ru/video/4e61b92d4911e9c3f9cc7467b8576145/",
+      "publisher": "КОТЕОН I Математика и русский язык",
+      "clip_start": 0,
+      "clip_end": 90,
+      "media": "koteon/lesson.json",
+      "media_sha256": "b397f0e8d446b21178c70569917e9d3e7660e364e794ff7ac25de6f78d056b57",
+      "clip_sha256": "26a68578b0aca935f00152da183f017b7004a223f2767be6da16716041f63e51",
+      "reference_audio_sha256": "4bd6abf8ccdc7f82781847fdce7e40348b72c792aa2ed6b490f6fc58b19643de",
+      "reference_alignment_sha256": "fd7cf97466c615fab11c814324ee2b6c1e0f4497eb2135e88450482f48177de0",
+      "rows": [
+        {
+          "sentence_index": 0,
+          "start": 0.0,
+          "end": 1.0,
+          "text_sha256": "f1588eb94f0a9a9e7b50f8d337161aed49f01e971b0856f886c933aa7f321324",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 1,
+          "start": 1.0,
+          "end": 8.16,
+          "text_sha256": "153214bd987ed5e92e825ed191b151f619a6814140de57cbaea442ce7a552f3c",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 2,
+          "start": 8.16,
+          "end": 14.4,
+          "text_sha256": "99c068a35efd875d3e8ca7bb07d8decf1a7dea7abb81458ec886ed55796f46d8",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 3,
+          "start": 14.4,
+          "end": 16.4,
+          "text_sha256": "ee538295a8494c59c83c2a4ea7da65d1839ee12a7ac4757d3f7d578c28d9cb05",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 4,
+          "start": 16.4,
+          "end": 20.98,
+          "text_sha256": "113842075cefabde556a2f07f8f91e0958331a4c24ef724895f354d81af62399",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Small 16,4–20,98, квадрат суммы, кадр 20 с."
+        },
+        {
+          "sentence_index": 5,
+          "start": 20.98,
+          "end": 31.9,
+          "text_sha256": "dcaa1144ec69dd95d7268b9d3add67dd7b9b850dce865a4ba88898738c19b39b",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 6,
+          "start": 31.9,
+          "end": 39.76,
+          "text_sha256": "407fe40ccaeec1b30645d4dfdf6aca03be6a8bc5eca48fdfc79d5b890eaaeca7",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Вслух дважды названо a+b, Small до 31,90, кадр 40 с."
+        },
+        {
+          "sentence_index": 7,
+          "start": 39.76,
+          "end": 50.54,
+          "text_sha256": "2b67345886a449f9d7161b11c9ddb2a0f9fcdc1a28d5e12c14ef53d91b50ce56",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Раздельно названы a и b при умножении на скобку, Small 31,90–39,76."
+        },
+        {
+          "sentence_index": 8,
+          "start": 50.54,
+          "end": 60.5,
+          "text_sha256": "aa139a6772e5ce248bc535da392375955f8e7e57cad758c045c46cd908d6b125",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 9,
+          "start": 60.5,
+          "end": 63.52,
+          "text_sha256": "7edf4d833527db12af7975270f0c66c9a0ff36a32f94cf8ea6aec50288cf31ad",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Small до 50,54 подтверждает подстановку вместо обоих символов."
+        },
+        {
+          "sentence_index": 10,
+          "start": 63.52,
+          "end": 73.6,
+          "text_sha256": "b61f9b5781b36fbdf186427863288ae3e04e51a95bc2d0628094f30ef988c36e",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Вслух дважды названо a-b, Small 50,54–60,50."
+        },
+        {
+          "sentence_index": 11,
+          "start": 73.6,
+          "end": 78.1,
+          "text_sha256": "7543f5f0ad52b5d61a516201a92dbf1e0541646bb453a65f55bb84a7e3fe85b4",
+          "expected": [
+            "a"
+          ],
+          "b_case": "absent",
+          "evidence": "Назван первый множитель a, Small 63,52–73,60, кадр 65 с."
+        },
+        {
+          "sentence_index": 12,
+          "start": 78.1,
+          "end": 81.14,
+          "text_sha256": "32e011ff4da172320f638e1058f55aa5d9ea3ed1b077fb12876988413d11ea26",
+          "expected": [
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Назван второй множитель со знаком минус, Small до 73,60."
+        },
+        {
+          "sentence_index": 13,
+          "start": 81.14,
+          "end": 85.52,
+          "text_sha256": "53b52416b1c1e285143aef81e8087031a23e72390d3b97672f64b265f0ec1f7b",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 14,
+          "start": 85.52,
+          "end": 88.48,
+          "text_sha256": "bcdf816f4d542ca9a00a0dca3a0c798b9aca6dea1641ffb9f8eef4f6e45b6281",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 15,
+          "start": 88.48,
+          "end": 89.96,
+          "text_sha256": "041121c426a2ad4c673ef1ff1a42479afd7f3147c3f23fe7ec023af57dcc02d5",
+          "expected": [
+            "x"
+          ],
+          "b_case": "absent",
+          "evidence": "Икс в первом практическом примере, Small 85,52–88,48."
+        }
+      ]
+    },
+    {
+      "id": "dv",
+      "source": "https://rutube.ru/video/d36bfe3c9c6281ec0a48225cfb8914d1/",
+      "publisher": "Онлайн-математика Д.В.",
+      "clip_start": 0,
+      "clip_end": 90,
+      "media": "dv/lesson.json",
+      "media_sha256": "90e49411fc62b6cc30e37b0c68674235fcf039c29ec3c2a329c1eb79192e4193",
+      "clip_sha256": "46d9a0c8506deb407dc92f2d26a083b956ce41a62b714718343167a82536d11e",
+      "reference_audio_sha256": "18c2ed2bebefeb38fdfb4ff023fb97d8f58be9816af39e593bb23bc7cde46e3d",
+      "reference_alignment_sha256": "c389d5efd2612b6dbf0bd9f4b3fc3a4c6f99a29210f93f4b1997bad0b87d9efc",
+      "rows": [
+        {
+          "sentence_index": 0,
+          "start": 0.0,
+          "end": 8.0,
+          "text_sha256": "8b7fa698a4abffd2e61eae4116b8b17216a9488cd53b073d4cc2d9a3f25afe06",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Квадрат суммы a+b, кадр 6 с, Small 4,28–5,66."
+        },
+        {
+          "sentence_index": 1,
+          "start": 8.0,
+          "end": 15.0,
+          "text_sha256": "2bcd6c4462f5b30d8bb9f6194d3fca56f4e228832e751b278856840a22515bc5",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Первый множитель (a+b), Small 11,32–14,72."
+        },
+        {
+          "sentence_index": 2,
+          "start": 15.0,
+          "end": 21.0,
+          "text_sha256": "1c75dff16ad01eff740ccba4daf3d7da1b6aa1de7ae21fed232992b3b81b7370",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Второй множитель (a+b), Small 15,42–18,78."
+        },
+        {
+          "sentence_index": 3,
+          "start": 21.0,
+          "end": 28.0,
+          "text_sha256": "8d2235a388323e8f306dac8c14c748560160de5ffc60689988d28601fa32a592",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 4,
+          "start": 28.0,
+          "end": 37.0,
+          "text_sha256": "65bf2994b11cbd2eda972b46be5fa52c1d2f6a81c53c3e5acf86fdb624100a62",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Четыре слагаемых раскрытого квадрата, кадр 35 с."
+        },
+        {
+          "sentence_index": 5,
+          "start": 37.0,
+          "end": 43.7027027027027,
+          "text_sha256": "2a652f2c7e206fb522eae423946c7c93c001e9206cebf39d2a702e52c550c44b",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Дважды названо произведение ab как подобные слагаемые."
+        },
+        {
+          "sentence_index": 6,
+          "start": 43.7027027027027,
+          "end": 49.0,
+          "text_sha256": "d07081bbaea7bbde73bfd1c4592672cdbe160a38304813856ac5f15cc9f39700",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Названы квадраты a и b и произведение 2ab."
+        },
+        {
+          "sentence_index": 7,
+          "start": 49.0,
+          "end": 66.0,
+          "text_sha256": "d2f41d0c25eb40983321edd6c7ed95f0b8ba01be92d7591248145bf5dc5b2e39",
+          "expected": [
+            "a",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "Вслух прочитано полное тождество, кадр 55 с."
+        },
+        {
+          "sentence_index": 8,
+          "start": 66.0,
+          "end": 69.0,
+          "text_sha256": "03316c2437f2b722aad0c4de8a340f35fee521cdbf35f3e052215321e68f95e7",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 9,
+          "start": 69.0,
+          "end": 76.0,
+          "text_sha256": "ef3a856402c1ef33b23ee11111647a773d96512d5c8087f3a56c37d5a6323c7d",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 10,
+          "start": 76.0,
+          "end": 86.0,
+          "text_sha256": "ef1b5ce2150417fa194f9f018f6a13f4bec1aefe183b1fedcbe1e0c4629f660b",
+          "expected": [
+            "x"
+          ],
+          "b_case": "absent",
+          "evidence": "Начало примера (3+x)², кадр 83 с и Small 81,60–85,78."
+        },
+        {
+          "sentence_index": 11,
+          "start": 86.0,
+          "end": 90.019229,
+          "text_sha256": "b9937f6423203ac2da554a625b4abbfaa96485a322e57e2873ed97b342cd06e4",
+          "expected": [],
+          "b_case": "ordinary_by",
+          "evidence": "Small 85,78–89,98 подтверждает условную частицу «бы» после «мы»."
+        }
+      ]
+    },
+    {
+      "id": "kurochkina",
+      "source": "https://rutube.ru/video/c123b51dba45c4211c2fe6a1646490aa/",
+      "publisher": "Ольга Курочкина",
+      "clip_start": 0,
+      "clip_end": 90,
+      "media": "kurochkina/lesson.json",
+      "media_sha256": "1eaf2066fe9176755f223635633ca1a006092e754c1eba63bda0c443f76539d0",
+      "clip_sha256": "63c0dd22795a1a9d94696a548ec98d274801bfd99a1ffd9933cc28babb267df4",
+      "reference_audio_sha256": "c65f1639171e9712040c20651059db3236ae799434bc428ac7a2569f4c9559ac",
+      "reference_alignment_sha256": "f3a64f521ec9b145d0d9c088f4175845e9f57d477aec6f3d3dbacf88ee1b0706",
+      "rows": [
+        {
+          "sentence_index": 0,
+          "start": 0.0,
+          "end": 0.6186666666666666,
+          "text_sha256": "b2b11afc89e6a4635f13e1fe404909ee873b2aa9b4d62ce414d327d39fef258e",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 1,
+          "start": 0.6186666666666666,
+          "end": 10.157303370786517,
+          "text_sha256": "9d78d1336f3ebd13982ed7f07209144e71ce24512ad439405b78287636cb223e",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 2,
+          "start": 10.157303370786517,
+          "end": 14.105168539325842,
+          "text_sha256": "bafe0591a31e2c05925c6046375406763f5be992d039b1c51cd9593e02fce85d",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 3,
+          "start": 14.105168539325842,
+          "end": 20.500224719101123,
+          "text_sha256": "f1df8a2dd1185ac8249fccffaca61967748fa4b25dbcd7d39ef5986ee9dc1251",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 4,
+          "start": 20.500224719101123,
+          "end": 27.9152688172043,
+          "text_sha256": "846072fa4b7c2a2bdafe50fa79098362a039f6ddbf0007f525fd6fdd3f6fe7a2",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 5,
+          "start": 27.9152688172043,
+          "end": 33.28470588235294,
+          "text_sha256": "76852e099f286216c27cb52eeb8e78948feb3b5561f4141e9c4a7d69dfcd7cb9",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 6,
+          "start": 33.28470588235294,
+          "end": 39.20688524590164,
+          "text_sha256": "a6b5f4ce121833963ded19e72649b3cb0dfe326f1c92e7b4fbaa1b7e6adac3ad",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 7,
+          "start": 39.20688524590164,
+          "end": 51.326407766990286,
+          "text_sha256": "db38dd8bb6da7b196bd5ca7037ec938aaef84c676d29144f555937dcfced1c69",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 8,
+          "start": 51.326407766990286,
+          "end": 57.07032258064516,
+          "text_sha256": "c4ad3bf0d16c785dd8ce9a15bc75e83ac65ee1aa18881770eb3c50053bd40d57",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 9,
+          "start": 57.07032258064516,
+          "end": 69.5,
+          "text_sha256": "7cfb3f7256776edf11880a4c67b5c0547b2bf17ac41f589a71025831732e9e68",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 10,
+          "start": 69.5,
+          "end": 72.12222222222222,
+          "text_sha256": "e274258ff30ff04a10988bb90becb1249219122f3300d7765334a95970aa623f",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 11,
+          "start": 72.12222222222222,
+          "end": 76.21288888888888,
+          "text_sha256": "b565de6144558ab5efe5af1bd254ae6b92a6cfce9cd3fd94634926227059dfe6",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 12,
+          "start": 76.21288888888888,
+          "end": 88.96,
+          "text_sha256": "4a87e824560239adc7494e9f517ccb8966b07c21e0b96778c16b624790c45557",
+          "expected": [
+            "x1",
+            "x2",
+            "a",
+            "x",
+            "b",
+            "c"
+          ],
+          "b_case": "other_b",
+          "evidence": "Small 68,52–87,12 и кадры 79 и 85 с подтверждают два индексированных корня и чтение ax²+bx+c=0."
+        },
+        {
+          "sentence_index": 13,
+          "start": 88.96,
+          "end": 89.96,
+          "text_sha256": "081b95ebb049eb127acb3cb462f09e191ba66ee320f9f50204f2bc7806f34400",
+          "expected": [],
+          "b_case": "absent"
+        }
+      ]
+    },
+    {
+      "id": "yourmath",
+      "source": "https://rutube.ru/video/18c02d8ad35596bc90bdcfe31c30beb8/",
+      "publisher": "Твоя Математика",
+      "clip_start": 0,
+      "clip_end": 90,
+      "media": "yourmath/lesson.json",
+      "media_sha256": "db2a4f579920351a8facc1dfcd222f299b3a285c455fd8fe32f38bba7a995c90",
+      "clip_sha256": "2bb20efc25696a6fdd2d35cd8e2686362c3bf3e8778bf84232fa60c4492a24fd",
+      "reference_audio_sha256": "a16efe20a9681b0af3c724ec928ded0ca69c89b618c134be4944c02f70e1cfa0",
+      "reference_alignment_sha256": "33623d408434d1687d2e7528070f46e7ed4512c8ec47e83d266e1246c4e9d89a",
+      "rows": [
+        {
+          "sentence_index": 0,
+          "start": 0.0,
+          "end": 0.9400000000000001,
+          "text_sha256": "f1588eb94f0a9a9e7b50f8d337161aed49f01e971b0856f886c933aa7f321324",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 1,
+          "start": 0.9400000000000001,
+          "end": 19.44,
+          "text_sha256": "f8bcdb5a75e2b5a50428708c6c002e9dfad52b6fe6bbcf02818d5c9878491843",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 2,
+          "start": 19.44,
+          "end": 36.41179487179487,
+          "text_sha256": "02f5b6dd01b773d58b5d9111d09c4773a4254857e2c3280c420d8a8e5f827297",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 3,
+          "start": 36.41179487179487,
+          "end": 42.67230769230769,
+          "text_sha256": "26c1bce358024e5f8be3db9ec05f018582241c18d759b7c05c2c1011f1a29787",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 4,
+          "start": 42.67230769230769,
+          "end": 53.626666666666665,
+          "text_sha256": "0f9ab29315900f46a8da5be6eed533ecbd2e309a9e5e2295b45ade3fd2b701f2",
+          "expected": [
+            "a",
+            "x",
+            "b",
+            "c"
+          ],
+          "b_case": "other_b",
+          "evidence": "Устно прочитано ax²+bx+c=0, Small 41,6–56,02, дописанная запись в кадре 61 с."
+        },
+        {
+          "sentence_index": 5,
+          "start": 53.626666666666665,
+          "end": 65.6,
+          "text_sha256": "305b9a619974748e2cc04cecc0dff6a2f7b5da82a8928ac7b043e90e9b3c0129",
+          "expected": [
+            "a"
+          ],
+          "b_case": "absent",
+          "evidence": "Дважды назван коэффициент a и условие a=1, кадр 61 с."
+        },
+        {
+          "sentence_index": 6,
+          "start": 65.6,
+          "end": 70.84086956521739,
+          "text_sha256": "52f557c4b2ade7e96724b03353b51f32d046dcdedced81357ecfe688b13dfb25",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 7,
+          "start": 70.84086956521739,
+          "end": 80.47347826086957,
+          "text_sha256": "2acfc53c916b7c469a4ee18eb660c76de22bac61949aaf1d4eee2e8250831041",
+          "expected": [
+            "x",
+            "p",
+            "q"
+          ],
+          "b_case": "absent",
+          "evidence": "Устно читается приведённый пример x²+px+q=0. Small передаёт среднее слагаемое как пх. Кадр 89 с подтверждает p и q."
+        },
+        {
+          "sentence_index": 8,
+          "start": 80.47347826086957,
+          "end": 85.19391304347826,
+          "text_sha256": "339f278f55e2baaf8c883ab0d23f09ad93dcd03c2021002f0fc316ea9c35d9a8",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 9,
+          "start": 85.19391304347826,
+          "end": 86.6,
+          "text_sha256": "402db9bdcbd4fc158b473da81762e0f8124e68b536650aaee32791bcbb49597a",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 10,
+          "start": 86.6,
+          "end": 90.0,
+          "text_sha256": "a94c8cbf6c6f508a0f56124ee8cd8bde87d33b908de0dca185e805776ed55c28",
+          "expected": [],
+          "b_case": "absent"
+        }
+      ]
+    }
+  ]
+}

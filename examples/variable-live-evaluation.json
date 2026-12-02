@@ -1,0 +1,527 @@
+{
+  "language": "ru",
+  "artifact": "Контроль распознавания обозначений переменных по видеоурокам с живой речью",
+  "protocol_sha256": "2f4db3fbae68b17fd18cd7072d75c281c586c3f30a4a381b90a9d9195c24ec4b",
+  "excerpt_selection": "Первые 90 секунд первой релевантной авторской главы в каждой из четырёх записей. Все четыре заранее выбранные записи вошли в проверку. Время внутри строк отсчитывается от начала отрывка.",
+  "annotation": "Метка привязана к реплике производственной расшифровки по времени и последовательности слов. Учитываются произнесённые обозначения переменных, коэффициентов и физических величин. Индексы и регистр относятся к обозначению в формуле. Степень относится к операции, поэтому x² в школьных формулах размечается как x. Буквы для географических точек и единиц измерения исключены. Только конкретные символы из uncertain исключаются из подсчёта строки. Видимые формулы уточняют символы, которые преподаватель произносит. Сами по себе надписи на экране не являются эталонными упоминаниями.",
+  "reference_limitations": "Разметчик интерпретировал пословное независимое распознавание звука и кадры. Прямого прослушивания не было. Независимый Whisper может пропустить те же звуки, что и производственный. В проверенных временных лакунах между строками не обнаружено дополнительных произнесённых обозначений.",
+  "reference_asr": "faster-whisper 1.2.1, multilingual Small int8, pinned Systran/faster-whisper-small snapshot 536b0662742c02347bc0e980a01041f333bce120, beam=5, previous text disabled, word timestamps. No subtitles.",
+  "production_asr": "whisper.cpp b5907, multilingual Base, language ru, OCR disabled. No subtitles.",
+  "b_case_values": [
+    "b_as_by",
+    "ordinary_by",
+    "other_b",
+    "absent"
+  ],
+  "lessons": [
+    {
+      "id": "bakanchikova",
+      "source": "https://rutube.ru/video/200a0e9e711d9cc6197672590eb52e82/",
+      "publisher": "Математика от Баканчиковой",
+      "clip_start": 25,
+      "clip_end": 115,
+      "media": "bakanchikova/lesson.json",
+      "media_sha256": "b85e0d286d2e1ec41dee112097024cb5c12e2e40badab6409d72ca0d2e983f66",
+      "clip_sha256": "aebf8a6e68b127af2b5e013a94cf55689100c7a07fe2d6bab5b5a010be0378af",
+      "reference_audio_sha256": "13c786da58d9f7a6a57fa23a7c1a810f85197e18b68cc9d34e8ada61365d69fc",
+      "reference_alignment_sha256": "7d474b3b227ba39ce91cd2583765c1daf34d32aaa1c19ceb3dac08f11412a7ab",
+      "rows": [
+        {
+          "sentence_index": 0,
+          "start": 0.0,
+          "end": 21.24,
+          "text_sha256": "fde05d1dd3ba06026623ac60604aa7eba3092012da0f80d8ccf8aa66cb42c82b",
+          "expected": [
+            "a",
+            "x",
+            "b",
+            "c"
+          ],
+          "b_case": "other_b",
+          "evidence": "3,48–6,44 с, общее уравнение ax²+bx+c. На 16,08–17,60 с отдельно названы a, b, c. Кадр 16,0."
+        },
+        {
+          "sentence_index": 1,
+          "start": 21.24,
+          "end": 24.88,
+          "text_sha256": "135c9b905ea763f6a18495c91d342371fd3dd7b7f2d91a3f905dfb93bed294dd",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 2,
+          "start": 24.88,
+          "end": 34.8,
+          "text_sha256": "57d90f64ae6e2089d0b0008f630e7dd1cc583efdcf8091bb346e2b9e385ea046",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 3,
+          "start": 34.8,
+          "end": 44.76,
+          "text_sha256": "a25e18ab72ce2f2447f7ced0d68f5b4085711fe77c6cfdd56fb181ac531cc3ec",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 4,
+          "start": 44.76,
+          "end": 49.4,
+          "text_sha256": "96e8d21c54c25966c7de2793416842779e3b76e9155cab0b2c0bbd81496ed6cb",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 5,
+          "start": 49.4,
+          "end": 60.64,
+          "text_sha256": "68b87b7e1b385750581a61449f6321377a00069831d233f3bb3e33a4176e6d0b",
+          "expected": [
+            "a"
+          ],
+          "b_case": "absent",
+          "evidence": "59,54–59,92 с, деление уравнения на коэффициент a."
+        },
+        {
+          "sentence_index": 6,
+          "start": 60.64,
+          "end": 71.08,
+          "text_sha256": "a9f5ce5c42dff18cdddcb53f5bc6fc04927a1f8dcc4f2fd1cf8a24e3d2b6b6da",
+          "expected": [
+            "x",
+            "b",
+            "a",
+            "c"
+          ],
+          "b_case": "other_b",
+          "evidence": "61,26–69,10 с, перечислены x², b/a, x и c/a. Кадр 73,0."
+        },
+        {
+          "sentence_index": 7,
+          "start": 71.08,
+          "end": 77.88,
+          "text_sha256": "77af5f9a5885ad884f0b610c5cd70e1e17600922a8fed728da4571b16799fab7",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 8,
+          "start": 77.88,
+          "end": 85.8,
+          "text_sha256": "cc4d1ca95dcc2c260fa444165d71b3b243b89d24d7e1dd42d820b51bdea51b2b",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 9,
+          "start": 85.8,
+          "end": 89.96,
+          "text_sha256": "15e90120c45fefc55d438978c4ee92609d0ea0734a5b793917072a0d80b22bf6",
+          "expected": [],
+          "b_case": "absent"
+        }
+      ]
+    },
+    {
+      "id": "klok",
+      "source": "https://rutube.ru/video/f82ceaa5cd91f9edea7377585c76656c/",
+      "publisher": "Математика для школьников с Ириной Клок",
+      "clip_start": 0,
+      "clip_end": 90,
+      "media": "klok/lesson.json",
+      "media_sha256": "e0b24896ce9e49de7e9e3787c03dbb75dce1e730789a0fd74dce8244ef0ae36a",
+      "clip_sha256": "067d1a9946754551700923e8199485e2c079a81d226b6524fdad90061e11e348",
+      "reference_audio_sha256": "5c6bb53e3c90a568295f6a9209da930dd40e8f454736552e2662f5058c0983c9",
+      "reference_alignment_sha256": "9bf6e7f168c838861d52de6c9c5301387d2c56ea4bb7ed2fa3893a44383da72a",
+      "rows": [
+        {
+          "sentence_index": 0,
+          "start": 0.0,
+          "end": 2.184,
+          "text_sha256": "3f99751db8af07c786189c96fbb23a12ca4d2ea2481d13dbf08be64e6de9de84",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 1,
+          "start": 2.184,
+          "end": 9.24,
+          "text_sha256": "bc62cfbac49a6f1f349b73dc8af2aef61a72fc9bd599949e68acfb379dee8dd9",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 2,
+          "start": 9.24,
+          "end": 14.54,
+          "text_sha256": "05f66ce83624ef1ef8ca1816079d7a781912b6cb7580da4bd13c3e369897d057",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 3,
+          "start": 14.54,
+          "end": 17.198028169014083,
+          "text_sha256": "52decb034fdcd7cf850336cb1c72d8488d50420501de0974d19b297f2528bce2",
+          "expected": [
+            "a",
+            "x",
+            "b",
+            "c"
+          ],
+          "b_case": "other_b",
+          "evidence": "14,82–19,98 с, целиком прочитано первое уравнение ax²+bx+c. Кадр 22,0. Время следующей реплики Base начинается до конца этой формулы в Small."
+        },
+        {
+          "sentence_index": 4,
+          "start": 17.198028169014083,
+          "end": 28.02,
+          "text_sha256": "61a1f377053ccc446801bc2b6ef8b620c82c31a52088fc60e9f44ca80c5c3b93",
+          "expected": [
+            "a"
+          ],
+          "b_case": "absent",
+          "evidence": "22,16–22,50 и 26,32–26,54 с, два упоминания коэффициента a в условии."
+        },
+        {
+          "sentence_index": 5,
+          "start": 28.02,
+          "end": 30.860185185185184,
+          "text_sha256": "dc0b21a04744a6790ebe9157832ba37f99b4b3739d6f66df82d2f03ac39e5c55",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 6,
+          "start": 30.860185185185184,
+          "end": 34.28,
+          "text_sha256": "de64c520bec12d9d48cb60247988eb0df0b73835c6247b4b29e1ed6a711cfa72",
+          "expected": [
+            "a"
+          ],
+          "b_case": "absent",
+          "evidence": "32,68–32,82 с, условие a≠0. Кадр 39,0."
+        },
+        {
+          "sentence_index": 7,
+          "start": 34.28,
+          "end": 41.16,
+          "text_sha256": "5d2b5e447fc51b1e6ca22e58f66d3daeaf9a6df72e104facd3dc3e9f6b4de6d2",
+          "expected": [
+            "b",
+            "c"
+          ],
+          "b_case": "other_b",
+          "evidence": "34,30–34,96 с, названы b и c. Кадр 39,0."
+        },
+        {
+          "sentence_index": 8,
+          "start": 41.16,
+          "end": 45.8,
+          "text_sha256": "5a4e4008c3222bfd2c5469be4cd4d9a80f4b8a97630ef1166b08917fa0f2942b",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 9,
+          "start": 45.8,
+          "end": 49.96,
+          "text_sha256": "532ca26f06597b228d32c1afb2f45a0b52dd0f9bc26cec861a702fdd0677db71",
+          "expected": [
+            "a"
+          ],
+          "b_case": "absent",
+          "evidence": "48,24–48,44 с, вынос a за скобки."
+        },
+        {
+          "sentence_index": 10,
+          "start": 49.96,
+          "end": 54.36,
+          "text_sha256": "0ac637530cb04c2e1c88aa7d5a213314fb0f90f30e64828b8cf9cbd5e94a8195",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 11,
+          "start": 54.36,
+          "end": 60.64,
+          "text_sha256": "ac11a2c5ec2d175d6aaec3deebb0d6093316a139c92674be03457611e8e22297",
+          "expected": [
+            "x",
+            "a"
+          ],
+          "b_case": "absent",
+          "evidence": "55,38–56,86 с, x в квадрате. 59,52–59,76 с, конкретный a выносится за скобки."
+        },
+        {
+          "sentence_index": 12,
+          "start": 60.64,
+          "end": 71.32,
+          "text_sha256": "226bbe55f78031814b28e117c43e2229a363f19697932bd7e3d633a24d71a05d",
+          "expected": [
+            "a",
+            "x",
+            "b",
+            "c"
+          ],
+          "b_case": "other_b",
+          "evidence": "61,34–69,36 с, вынос a и чтение формулы с x², b/a, x и c/a. Кадр 68,0."
+        },
+        {
+          "sentence_index": 13,
+          "start": 71.32,
+          "end": 80.92,
+          "text_sha256": "89b223c3b1bdf15d228089d8bae321ab6c3592e4913685586195b934d66b16fd",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 14,
+          "start": 80.92,
+          "end": 83.38886075949367,
+          "text_sha256": "01876439b28aa7e194fdd8f497033eef96a0a025316400bb8e0928c1ce05af09",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 15,
+          "start": 83.38886075949367,
+          "end": 85.16,
+          "text_sha256": "db13e5bbd4a95ec03c6257af8952d06cf4a30b5d1ffeec7736dfc328cfc5f135",
+          "expected": [
+            "x"
+          ],
+          "b_case": "absent",
+          "evidence": "83,22–83,48 с, x в квадрате. Слова привязаны к продолжению о наличии x², которое Base выделил в отдельную строку."
+        },
+        {
+          "sentence_index": 16,
+          "start": 85.16,
+          "end": 90.0,
+          "text_sha256": "29086b77570f25566e25812eb3e0f100a153e5f9d7deb749a6be7132c3f35f7a",
+          "expected": [
+            "x"
+          ],
+          "b_case": "absent",
+          "evidence": "85,78–86,20 с, x умножен на коэффициент."
+        }
+      ]
+    },
+    {
+      "id": "schoolmath",
+      "source": "https://rutube.ru/video/b08cc71f85a4d0dadf9bcdb403fea1be/",
+      "publisher": "Видеоуроки математики",
+      "clip_start": 140,
+      "clip_end": 230,
+      "media": "schoolmath/lesson.json",
+      "media_sha256": "0d635bfeeefffdb2e02a28931534c3ee0888b2b6cb0c3af4c6b04351909bd22a",
+      "clip_sha256": "b505cb34143562c5979fa3163405b28697e38abb598457b9a4306d5e61b9cad1",
+      "reference_audio_sha256": "7923ba24bcd203cd768e041d55db68ccb7b0541a56cdb028d7004a18f21feaa2",
+      "reference_alignment_sha256": "7b4650c7a288daca147f8c3e6f82d69b885d8c21df8657cb16347ad3141ade81",
+      "rows": [
+        {
+          "sentence_index": 0,
+          "start": 0.0,
+          "end": 7.26,
+          "text_sha256": "2625ade92ed606d05365068f5820508ca9a827cb7f78246a93c2bd46e1c800d7",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 1,
+          "start": 7.26,
+          "end": 10.381764705882352,
+          "text_sha256": "c9f5480bac68ac738b03966efaca3cc69ba8505ad145ba9b4bece8a4aaf6e53d",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 2,
+          "start": 10.381764705882352,
+          "end": 20.15142857142857,
+          "text_sha256": "25715abfc39467f78dc2b1b2a5bb7a7d1c24bc8af81781f79bf3313539885e54",
+          "expected": [],
+          "b_case": "absent",
+          "evidence": "Пункты A и B обозначают места на шоссе."
+        },
+        {
+          "sentence_index": 3,
+          "start": 20.15142857142857,
+          "end": 38.87095890410959,
+          "text_sha256": "13148dfcb8d2432ef1a7c7e8b23b97281a13fd6dfc6e5f009c3e7dcec001638e",
+          "expected": [],
+          "b_case": "absent",
+          "evidence": "Пункты A и B обозначают места на шоссе. Скорость названа словами. Видимое обозначение скорости не произнесено."
+        },
+        {
+          "sentence_index": 4,
+          "start": 38.87095890410959,
+          "end": 55.30186046511628,
+          "text_sha256": "ebd1eadd774363b2f5058ced6048d51300764f02755f526f5789aec08cc07ddd",
+          "expected": [
+            "t"
+          ],
+          "b_case": "absent",
+          "evidence": "39,78–40,04 и 51,32–52,04 с, t как время. 48,44–48,84 с, A как название пункта. Кадр 48,0."
+        },
+        {
+          "sentence_index": 5,
+          "start": 55.30186046511628,
+          "end": 74.94,
+          "text_sha256": "3e5f9babde3126c8615ca5ccb51413d8fdcef833b03582006d1d533817f36c85",
+          "expected": [
+            "t"
+          ],
+          "b_case": "absent",
+          "evidence": "58,16–58,52 и 70,96–71,76 с, назван символ расстояния. 72,56–73,64 с, t в формуле. Кадр 74,0.",
+          "uncertain": [
+            "s",
+            "S"
+          ],
+          "uncertain_reason": "Регистр рукописного s/S нельзя установить однозначно."
+        },
+        {
+          "sentence_index": 6,
+          "start": 74.94,
+          "end": 82.25851851851851,
+          "text_sha256": "c012d4a81d866f191cb23973c5939f7b995617a0454d8b5629bce0c9ff6a4a13",
+          "expected": [
+            "t"
+          ],
+          "b_case": "absent",
+          "evidence": "76,22–76,64 с, условие t≥0. Кадр 74,0."
+        },
+        {
+          "sentence_index": 7,
+          "start": 82.25851851851851,
+          "end": 89.94,
+          "text_sha256": "cc485bc65e9cc12cfe9dab9cf5959646420b85fcde6f7ab83a03865345f55c55",
+          "expected": [],
+          "b_case": "absent"
+        }
+      ]
+    },
+    {
+      "id": "darkfox",
+      "source": "https://rutube.ru/video/546ea8583b61820d2875bee1d99cd6c5/",
+      "publisher": "Тёмный Лис",
+      "clip_start": 225,
+      "clip_end": 315,
+      "media": "darkfox/lesson.json",
+      "media_sha256": "994c0d0e9ba2ba619fdfd79d14c998832f29c63380e93afc15e62e5e26b8b553",
+      "clip_sha256": "51d62b6eaab1fef7e4f24ae0a6fd50752dfef70fee3d8c0d6dbf03a65bcdc090",
+      "reference_audio_sha256": "46d08d4b73538c88024ef8623656df313bad44e78179966573aa90e0fb1b6449",
+      "reference_alignment_sha256": "9d60d7afe44e03e990ffd28c941a6abe62280c865280af603ec5150d2ab7734a",
+      "rows": [
+        {
+          "sentence_index": 0,
+          "start": 0.0,
+          "end": 6.96,
+          "text_sha256": "d3375adb810fca53070c4aa4d707ecc57937d1364a6118826b66770bc040026a",
+          "expected": [
+            "y",
+            "k",
+            "x",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "3,60–5,86 с, прочитана формула y=kx+b. Кадр 12,0."
+        },
+        {
+          "sentence_index": 1,
+          "start": 6.96,
+          "end": 11.86,
+          "text_sha256": "12b8a4a954fc1c7c9dfa947a37e9056e5cdeb63e3e729f1eaaef3e0f498bce43",
+          "expected": [
+            "k",
+            "b"
+          ],
+          "b_case": "other_b",
+          "evidence": "9,32–10,76 с, явно названы два коэффициента. Кадр 12,0."
+        },
+        {
+          "sentence_index": 2,
+          "start": 11.86,
+          "end": 15.88,
+          "text_sha256": "391a55da73005e1edeb18ed350e83a86e6e449d4dd356810127f689ebeac6cc5",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 3,
+          "start": 15.88,
+          "end": 28.4,
+          "text_sha256": "a5db82ee9b7945bd8338eddc872dc2784709d55973a3fb53c896cc91aea7dae0",
+          "expected": [
+            "k"
+          ],
+          "b_case": "absent",
+          "evidence": "17,62–18,04 с, условие k>0. Кадр 69,1."
+        },
+        {
+          "sentence_index": 4,
+          "start": 28.4,
+          "end": 32.0,
+          "text_sha256": "dff3d920083b797a9f7cccb30b899b8c53a812a7253f249db73e759ea293b4eb",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 5,
+          "start": 32.0,
+          "end": 39.34,
+          "text_sha256": "60aa1fd9786c99d42e63b601946f03a3193a3a98b41cf0238b734d85e90bca72",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 6,
+          "start": 39.34,
+          "end": 51.46,
+          "text_sha256": "2e5878fbe4d4a85b1574a1180c957bb8d301b05b45ad5597c182484e55cd319a",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 7,
+          "start": 51.46,
+          "end": 59.5,
+          "text_sha256": "2bf208eb40042b21b17ad0f7897c8feb1fe3e0bae5de6b6a149e335ea81dc344",
+          "expected": [],
+          "b_case": "absent"
+        },
+        {
+          "sentence_index": 8,
+          "start": 59.5,
+          "end": 68.82,
+          "text_sha256": "5007be29a847e65a9882027a11f2e0b53a841717226afe668240dc4a2434422e",
+          "expected": [
+            "k"
+          ],
+          "b_case": "absent",
+          "evidence": "59,98–62,38 с, повтор условия k>0. Кадр 69,1."
+        },
+        {
+          "sentence_index": 9,
+          "start": 68.82,
+          "end": 85.52,
+          "text_sha256": "38042148d98ea637ee9a1ef7a5b6a6a1f3eff92b92ad75ea20581657a2f6d366",
+          "expected": [
+            "k"
+          ],
+          "b_case": "absent",
+          "evidence": "72,38–73,58 с, условие k<0. Запись доски подтверждает тот же коэффициент."
+        },
+        {
+          "sentence_index": 10,
+          "start": 85.52,
+          "end": 88.48,
+          "text_sha256": "8b91c37f637b90580347e6cea51ef7a32b00ff1ec8d33a81f902402d3b389059",
+          "expected": [],
+          "b_case": "absent"
+        }
+      ]
+    }
+  ]
+}

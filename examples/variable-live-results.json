@@ -1,0 +1,2310 @@
+{
+  "release": "v0.1.0-beta.3",
+  "candidate_sha256": "bbf3b0ec71fa7706546821e3bbf8506c86b0b98a8633ff46c6403934726db034",
+  "total": {
+    "beta2": {
+      "utterances": 99,
+      "positive": 40,
+      "negative": 59,
+      "exact": 66,
+      "exact_match": 0.6666666666666666,
+      "false_alarm_utterances": 4,
+      "tp": 29,
+      "fp": 17,
+      "fn": 51,
+      "precision": 0.6304347826086957,
+      "recall": 0.3625,
+      "f1": 0.4603174603174603
+    },
+    "candidate": {
+      "utterances": 99,
+      "positive": 40,
+      "negative": 59,
+      "exact": 69,
+      "exact_match": 0.696969696969697,
+      "false_alarm_utterances": 4,
+      "tp": 34,
+      "fp": 18,
+      "fn": 46,
+      "precision": 0.6538461538461539,
+      "recall": 0.425,
+      "f1": 0.5151515151515151
+    }
+  },
+  "lowercase_b": {
+    "beta2": {
+      "utterances": 99,
+      "positive": 22,
+      "negative": 77,
+      "exact": 86,
+      "exact_match": 0.8686868686868687,
+      "false_alarm_utterances": 1,
+      "tp": 10,
+      "fp": 1,
+      "fn": 12,
+      "precision": 0.9090909090909091,
+      "recall": 0.45454545454545453,
+      "f1": 0.6060606060606061
+    },
+    "candidate": {
+      "utterances": 99,
+      "positive": 22,
+      "negative": 77,
+      "exact": 87,
+      "exact_match": 0.8787878787878788,
+      "false_alarm_utterances": 1,
+      "tp": 11,
+      "fp": 1,
+      "fn": 11,
+      "precision": 0.9166666666666666,
+      "recall": 0.5,
+      "f1": 0.6470588235294118
+    }
+  },
+  "studies": [
+    {
+      "baseline_tag": "v0.1.0-beta.2",
+      "baseline_sha256": "a04a0e50719543db7400ed0308115eec9d51ef40a82f159869c073debab63af9",
+      "candidate_sha256": "bbf3b0ec71fa7706546821e3bbf8506c86b0b98a8633ff46c6403934726db034",
+      "manifest_sha256": "ed37e67ffabbf0d909c3888945bb8a545e0a65ec0fc384e4346d96314242f720",
+      "total": {
+        "beta2": {
+          "utterances": 46,
+          "positive": 20,
+          "negative": 26,
+          "exact": 29,
+          "exact_match": 0.6304347826086957,
+          "false_alarm_utterances": 1,
+          "tp": 11,
+          "fp": 10,
+          "fn": 27,
+          "precision": 0.5238095238095238,
+          "recall": 0.2894736842105263,
+          "f1": 0.3728813559322034
+        },
+        "candidate": {
+          "utterances": 46,
+          "positive": 20,
+          "negative": 26,
+          "exact": 31,
+          "exact_match": 0.6739130434782609,
+          "false_alarm_utterances": 1,
+          "tp": 14,
+          "fp": 11,
+          "fn": 24,
+          "precision": 0.56,
+          "recall": 0.3684210526315789,
+          "f1": 0.4444444444444444
+        }
+      },
+      "per_lesson": {
+        "bakanchikova": {
+          "beta2": {
+            "utterances": 10,
+            "positive": 3,
+            "negative": 7,
+            "exact": 7,
+            "exact_match": 0.7,
+            "false_alarm_utterances": 0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.5555555555555556,
+            "f1": 0.7142857142857143
+          },
+          "candidate": {
+            "utterances": 10,
+            "positive": 3,
+            "negative": 7,
+            "exact": 9,
+            "exact_match": 0.9,
+            "false_alarm_utterances": 0,
+            "tp": 8,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.8888888888888888,
+            "f1": 0.9411764705882353
+          }
+        },
+        "klok": {
+          "beta2": {
+            "utterances": 17,
+            "positive": 9,
+            "negative": 8,
+            "exact": 8,
+            "exact_match": 0.47058823529411764,
+            "false_alarm_utterances": 0,
+            "tp": 0,
+            "fp": 9,
+            "fn": 17,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "candidate": {
+            "utterances": 17,
+            "positive": 9,
+            "negative": 8,
+            "exact": 8,
+            "exact_match": 0.47058823529411764,
+            "false_alarm_utterances": 0,
+            "tp": 0,
+            "fp": 10,
+            "fn": 17,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "schoolmath": {
+          "beta2": {
+            "utterances": 8,
+            "positive": 3,
+            "negative": 5,
+            "exact": 6,
+            "exact_match": 0.75,
+            "false_alarm_utterances": 1,
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          },
+          "candidate": {
+            "utterances": 8,
+            "positive": 3,
+            "negative": 5,
+            "exact": 6,
+            "exact_match": 0.75,
+            "false_alarm_utterances": 1,
+            "tp": 2,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666
+          }
+        },
+        "darkfox": {
+          "beta2": {
+            "utterances": 11,
+            "positive": 5,
+            "negative": 6,
+            "exact": 8,
+            "exact_match": 0.7272727272727273,
+            "false_alarm_utterances": 0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846154
+          },
+          "candidate": {
+            "utterances": 11,
+            "positive": 5,
+            "negative": 6,
+            "exact": 8,
+            "exact_match": 0.7272727272727273,
+            "false_alarm_utterances": 0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.4444444444444444,
+            "f1": 0.6153846153846154
+          }
+        }
+      },
+      "lowercase_b": {
+        "beta2": {
+          "utterances": 46,
+          "positive": 7,
+          "negative": 39,
+          "exact": 41,
+          "exact_match": 0.8913043478260869,
+          "false_alarm_utterances": 1,
+          "tp": 3,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.75,
+          "recall": 0.42857142857142855,
+          "f1": 0.5454545454545454
+        },
+        "candidate": {
+          "utterances": 46,
+          "positive": 7,
+          "negative": 39,
+          "exact": 41,
+          "exact_match": 0.8913043478260869,
+          "false_alarm_utterances": 1,
+          "tp": 3,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.75,
+          "recall": 0.42857142857142855,
+          "f1": 0.5454545454545454
+        }
+      },
+      "utterances_with_by": null,
+      "artificial_b_substitution": [
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 0,
+          "beta2_found_b": false,
+          "candidate_found_b": true
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 6,
+          "beta2_found_b": false,
+          "candidate_found_b": false
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 0,
+          "beta2_found_b": false,
+          "candidate_found_b": true
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 1,
+          "beta2_found_b": false,
+          "candidate_found_b": false
+        }
+      ],
+      "rows": [
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 0,
+          "expected": [
+            "a",
+            "b",
+            "c",
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "b",
+              "c"
+            ],
+            "candidate": [
+              "b",
+              "c",
+              "x"
+            ]
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 1,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 2,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 3,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 4,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 5,
+          "expected": [
+            "a"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": [
+              "a"
+            ]
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 6,
+          "expected": [
+            "a",
+            "b",
+            "c",
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "b",
+              "c",
+              "x"
+            ],
+            "candidate": [
+              "a",
+              "b",
+              "c",
+              "x"
+            ]
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 7,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 8,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "sentence_index": 9,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 0,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 1,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 2,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 3,
+          "expected": [
+            "a",
+            "b",
+            "c",
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "C"
+            ],
+            "candidate": [
+              "C"
+            ]
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 4,
+          "expected": [
+            "a"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "A"
+            ],
+            "candidate": [
+              "A"
+            ]
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 5,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 6,
+          "expected": [
+            "a"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 7,
+          "expected": [
+            "b",
+            "c"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "B",
+              "C"
+            ],
+            "candidate": [
+              "B",
+              "C"
+            ]
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 8,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 9,
+          "expected": [
+            "a"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 10,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 11,
+          "expected": [
+            "a",
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 12,
+          "expected": [
+            "a",
+            "b",
+            "c",
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "B",
+              "C",
+              "X"
+            ],
+            "candidate": [
+              "A",
+              "B",
+              "C",
+              "X"
+            ]
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 13,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 14,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 15,
+          "expected": [
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "X"
+            ],
+            "candidate": [
+              "X"
+            ]
+          }
+        },
+        {
+          "lesson": "klok",
+          "sentence_index": 16,
+          "expected": [
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "X"
+            ],
+            "candidate": [
+              "X"
+            ]
+          }
+        },
+        {
+          "lesson": "schoolmath",
+          "sentence_index": 0,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "schoolmath",
+          "sentence_index": 1,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "schoolmath",
+          "sentence_index": 2,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "schoolmath",
+          "sentence_index": 3,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "b"
+            ],
+            "candidate": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "schoolmath",
+          "sentence_index": 4,
+          "expected": [
+            "t"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "t"
+            ],
+            "candidate": [
+              "t"
+            ]
+          }
+        },
+        {
+          "lesson": "schoolmath",
+          "sentence_index": 5,
+          "expected": [
+            "t"
+          ],
+          "ignored": [
+            "S",
+            "s"
+          ],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "t"
+            ],
+            "candidate": [
+              "t"
+            ]
+          }
+        },
+        {
+          "lesson": "schoolmath",
+          "sentence_index": 6,
+          "expected": [
+            "t"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "schoolmath",
+          "sentence_index": 7,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 0,
+          "expected": [
+            "b",
+            "k",
+            "x",
+            "y"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "b",
+              "x"
+            ],
+            "candidate": [
+              "b",
+              "x"
+            ]
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 1,
+          "expected": [
+            "b",
+            "k"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 2,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 3,
+          "expected": [
+            "k"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 4,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 5,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 6,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 7,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 8,
+          "expected": [
+            "k"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "k"
+            ],
+            "candidate": [
+              "k"
+            ]
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 9,
+          "expected": [
+            "k"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "k"
+            ],
+            "candidate": [
+              "k"
+            ]
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "sentence_index": 10,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        }
+      ]
+    },
+    {
+      "baseline_tag": "v0.1.0-beta.2",
+      "baseline_sha256": "a04a0e50719543db7400ed0308115eec9d51ef40a82f159869c073debab63af9",
+      "candidate_sha256": "bbf3b0ec71fa7706546821e3bbf8506c86b0b98a8633ff46c6403934726db034",
+      "manifest_sha256": "90b4e2ea1bf81e38b394c90f2d1e0a96021165742d47bb9c8fd41799f75411c9",
+      "total": {
+        "beta2": {
+          "utterances": 53,
+          "positive": 20,
+          "negative": 33,
+          "exact": 37,
+          "exact_match": 0.6981132075471698,
+          "false_alarm_utterances": 3,
+          "tp": 18,
+          "fp": 7,
+          "fn": 24,
+          "precision": 0.72,
+          "recall": 0.42857142857142855,
+          "f1": 0.5373134328358209
+        },
+        "candidate": {
+          "utterances": 53,
+          "positive": 20,
+          "negative": 33,
+          "exact": 38,
+          "exact_match": 0.7169811320754716,
+          "false_alarm_utterances": 3,
+          "tp": 20,
+          "fp": 7,
+          "fn": 22,
+          "precision": 0.7407407407407407,
+          "recall": 0.47619047619047616,
+          "f1": 0.5797101449275363
+        }
+      },
+      "per_lesson": {
+        "koteon": {
+          "beta2": {
+            "utterances": 16,
+            "positive": 8,
+            "negative": 8,
+            "exact": 5,
+            "exact_match": 0.3125,
+            "false_alarm_utterances": 3,
+            "tp": 0,
+            "fp": 7,
+            "fn": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "candidate": {
+            "utterances": 16,
+            "positive": 8,
+            "negative": 8,
+            "exact": 5,
+            "exact_match": 0.3125,
+            "false_alarm_utterances": 3,
+            "tp": 0,
+            "fp": 7,
+            "fn": 13,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "dv": {
+          "beta2": {
+            "utterances": 12,
+            "positive": 8,
+            "negative": 4,
+            "exact": 11,
+            "exact_match": 0.9166666666666666,
+            "false_alarm_utterances": 0,
+            "tp": 14,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104
+          },
+          "candidate": {
+            "utterances": 12,
+            "positive": 8,
+            "negative": 4,
+            "exact": 11,
+            "exact_match": 0.9166666666666666,
+            "false_alarm_utterances": 0,
+            "tp": 14,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104
+          }
+        },
+        "kurochkina": {
+          "beta2": {
+            "utterances": 14,
+            "positive": 1,
+            "negative": 13,
+            "exact": 13,
+            "exact_match": 0.9285714285714286,
+            "false_alarm_utterances": 0,
+            "tp": 4,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.6666666666666666,
+            "f1": 0.8
+          },
+          "candidate": {
+            "utterances": 14,
+            "positive": 1,
+            "negative": 13,
+            "exact": 13,
+            "exact_match": 0.9285714285714286,
+            "false_alarm_utterances": 0,
+            "tp": 5,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1": 0.9090909090909091
+          }
+        },
+        "yourmath": {
+          "beta2": {
+            "utterances": 11,
+            "positive": 3,
+            "negative": 8,
+            "exact": 8,
+            "exact_match": 0.7272727272727273,
+            "false_alarm_utterances": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 8,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "candidate": {
+            "utterances": 11,
+            "positive": 3,
+            "negative": 8,
+            "exact": 9,
+            "exact_match": 0.8181818181818182,
+            "false_alarm_utterances": 0,
+            "tp": 1,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1": 0.2222222222222222
+          }
+        }
+      },
+      "lowercase_b": {
+        "beta2": {
+          "utterances": 53,
+          "positive": 15,
+          "negative": 38,
+          "exact": 45,
+          "exact_match": 0.8490566037735849,
+          "false_alarm_utterances": 0,
+          "tp": 7,
+          "fp": 0,
+          "fn": 8,
+          "precision": 1.0,
+          "recall": 0.4666666666666667,
+          "f1": 0.6363636363636364
+        },
+        "candidate": {
+          "utterances": 53,
+          "positive": 15,
+          "negative": 38,
+          "exact": 46,
+          "exact_match": 0.8679245283018868,
+          "false_alarm_utterances": 0,
+          "tp": 8,
+          "fp": 0,
+          "fn": 7,
+          "precision": 1.0,
+          "recall": 0.5333333333333333,
+          "f1": 0.6956521739130435
+        }
+      },
+      "utterances_with_by": {
+        "beta2": {
+          "utterances": 1,
+          "positive": 0,
+          "negative": 1,
+          "exact": 1,
+          "exact_match": 1.0,
+          "false_alarm_utterances": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "candidate": {
+          "utterances": 1,
+          "positive": 0,
+          "negative": 1,
+          "exact": 1,
+          "exact_match": 1.0,
+          "false_alarm_utterances": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "artificial_b_substitution": [
+        {
+          "lesson": "dv",
+          "sentence_index": 0,
+          "beta2_found_b": false,
+          "candidate_found_b": true
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 1,
+          "beta2_found_b": false,
+          "candidate_found_b": true
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 2,
+          "beta2_found_b": false,
+          "candidate_found_b": true
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 4,
+          "beta2_found_b": false,
+          "candidate_found_b": true
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 5,
+          "beta2_found_b": false,
+          "candidate_found_b": false
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 6,
+          "beta2_found_b": false,
+          "candidate_found_b": true
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 7,
+          "beta2_found_b": false,
+          "candidate_found_b": true
+        }
+      ],
+      "rows": [
+        {
+          "lesson": "koteon",
+          "sentence_index": 0,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 1,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 2,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 3,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 4,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "A",
+              "B"
+            ],
+            "candidate": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 5,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "A",
+              "B"
+            ],
+            "candidate": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 6,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 7,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 8,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "A",
+              "B"
+            ],
+            "candidate": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 9,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 10,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 11,
+          "expected": [
+            "a"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 12,
+          "expected": [
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 13,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 14,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "x"
+            ],
+            "candidate": [
+              "x"
+            ]
+          }
+        },
+        {
+          "lesson": "koteon",
+          "sentence_index": 15,
+          "expected": [
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "a",
+              "b"
+            ],
+            "candidate": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 1,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "a",
+              "b"
+            ],
+            "candidate": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 2,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "a",
+              "b"
+            ],
+            "candidate": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 3,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 4,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "a",
+              "b"
+            ],
+            "candidate": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 5,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "a",
+              "b"
+            ],
+            "candidate": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 6,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "b"
+            ],
+            "candidate": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 7,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "a",
+              "b"
+            ],
+            "candidate": [
+              "a",
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 8,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 9,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 10,
+          "expected": [
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [
+              "x"
+            ],
+            "candidate": [
+              "x"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "sentence_index": 11,
+          "expected": [],
+          "ignored": [],
+          "contains_by": true,
+          "b_case": "ordinary_by",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 0,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 1,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 2,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 3,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 4,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 5,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 6,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 7,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 8,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 9,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 10,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 11,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 12,
+          "expected": [
+            "a",
+            "b",
+            "c",
+            "x",
+            "x1",
+            "x2"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [
+              "c",
+              "x",
+              "x1",
+              "x2"
+            ],
+            "candidate": [
+              "b",
+              "c",
+              "x",
+              "x1",
+              "x2"
+            ]
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "sentence_index": 13,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 0,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 1,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 2,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 3,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 4,
+          "expected": [
+            "a",
+            "b",
+            "c",
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "other_b",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 5,
+          "expected": [
+            "a"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": [
+              "a"
+            ]
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 6,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 7,
+          "expected": [
+            "p",
+            "q",
+            "x"
+          ],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 8,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 9,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "sentence_index": 10,
+          "expected": [],
+          "ignored": [],
+          "contains_by": false,
+          "b_case": "absent",
+          "predictions": {
+            "beta2": [],
+            "candidate": []
+          }
+        }
+      ]
+    }
+  ],
+  "model_comparison": [
+    {
+      "sha256": "b67dfd9eeeca38fe4b7c3bf95faeda7d90e4850d82da4a78f6a9d972994c16bf",
+      "pooled": {
+        "utterances": 99,
+        "positive": 40,
+        "negative": 59,
+        "exact": 68,
+        "exact_match": 0.6868686868686869,
+        "false_alarm_utterances": 4,
+        "tp": 31,
+        "fp": 17,
+        "fn": 49,
+        "precision": 0.6458333333333334,
+        "recall": 0.3875,
+        "f1": 0.484375
+      },
+      "study_metrics": [
+        {
+          "utterances": 46,
+          "positive": 20,
+          "negative": 26,
+          "exact": 30,
+          "exact_match": 0.6521739130434783,
+          "false_alarm_utterances": 1,
+          "tp": 12,
+          "fp": 10,
+          "fn": 26,
+          "precision": 0.5454545454545454,
+          "recall": 0.3157894736842105,
+          "f1": 0.4
+        },
+        {
+          "utterances": 53,
+          "positive": 20,
+          "negative": 33,
+          "exact": 38,
+          "exact_match": 0.7169811320754716,
+          "false_alarm_utterances": 3,
+          "tp": 19,
+          "fp": 7,
+          "fn": 23,
+          "precision": 0.7307692307692307,
+          "recall": 0.4523809523809524,
+          "f1": 0.5588235294117647
+        }
+      ]
+    },
+    {
+      "sha256": "e664c74141680bcdb5cec790b01671bf372556f776a8f8674c3a0661ec0652b0",
+      "pooled": {
+        "utterances": 99,
+        "positive": 40,
+        "negative": 59,
+        "exact": 69,
+        "exact_match": 0.696969696969697,
+        "false_alarm_utterances": 4,
+        "tp": 34,
+        "fp": 18,
+        "fn": 46,
+        "precision": 0.6538461538461539,
+        "recall": 0.425,
+        "f1": 0.5151515151515151
+      },
+      "study_metrics": [
+        {
+          "utterances": 46,
+          "positive": 20,
+          "negative": 26,
+          "exact": 31,
+          "exact_match": 0.6739130434782609,
+          "false_alarm_utterances": 1,
+          "tp": 14,
+          "fp": 11,
+          "fn": 24,
+          "precision": 0.56,
+          "recall": 0.3684210526315789,
+          "f1": 0.4444444444444444
+        },
+        {
+          "utterances": 53,
+          "positive": 20,
+          "negative": 33,
+          "exact": 38,
+          "exact_match": 0.7169811320754716,
+          "false_alarm_utterances": 3,
+          "tp": 20,
+          "fp": 7,
+          "fn": 22,
+          "precision": 0.7407407407407407,
+          "recall": 0.47619047619047616,
+          "f1": 0.5797101449275363
+        }
+      ]
+    },
+    {
+      "sha256": "bbf3b0ec71fa7706546821e3bbf8506c86b0b98a8633ff46c6403934726db034",
+      "pooled": {
+        "utterances": 99,
+        "positive": 40,
+        "negative": 59,
+        "exact": 69,
+        "exact_match": 0.696969696969697,
+        "false_alarm_utterances": 4,
+        "tp": 34,
+        "fp": 18,
+        "fn": 46,
+        "precision": 0.6538461538461539,
+        "recall": 0.425,
+        "f1": 0.5151515151515151
+      },
+      "study_metrics": [
+        {
+          "utterances": 46,
+          "positive": 20,
+          "negative": 26,
+          "exact": 31,
+          "exact_match": 0.6739130434782609,
+          "false_alarm_utterances": 1,
+          "tp": 14,
+          "fp": 11,
+          "fn": 24,
+          "precision": 0.56,
+          "recall": 0.3684210526315789,
+          "f1": 0.4444444444444444
+        },
+        {
+          "utterances": 53,
+          "positive": 20,
+          "negative": 33,
+          "exact": 38,
+          "exact_match": 0.7169811320754716,
+          "false_alarm_utterances": 3,
+          "tp": 20,
+          "fp": 7,
+          "fn": 22,
+          "precision": 0.7407407407407407,
+          "recall": 0.47619047619047616,
+          "f1": 0.5797101449275363
+        }
+      ]
+    }
+  ],
+  "matched_frozen_c2_outputs": true,
+  "asr_by_diagnostics": [
+    {
+      "frozen_sha256": "a87227b61e24f77a42548ebd2c15635fca467e044b095ded1e99aacc0f737215",
+      "sources": [
+        {
+          "id": "bakanchikova",
+          "source": "https://rutube.ru/video/200a0e9e711d9cc6197672590eb52e82/",
+          "clip_start": 115,
+          "clip_end": 355,
+          "sentence_count": 32,
+          "media_sha256": "aace4f2d34194ee8094293d555d43de64a6aa794bfd4f304c81875d9398c5223",
+          "rows": []
+        },
+        {
+          "id": "klok",
+          "source": "https://rutube.ru/video/f82ceaa5cd91f9edea7377585c76656c/",
+          "clip_start": 90,
+          "clip_end": 330,
+          "sentence_count": 45,
+          "media_sha256": "b5fbdd27af438c83273aa3f6e65123e3ca171dc375f6eee4634d5641ec80c8bd",
+          "rows": []
+        },
+        {
+          "id": "schoolmath",
+          "source": "https://rutube.ru/video/b08cc71f85a4d0dadf9bcdb403fea1be/",
+          "clip_start": 230,
+          "clip_end": 470,
+          "sentence_count": 34,
+          "media_sha256": "e188f358c9abf04661f751231b6dd6cdbfddaca87f24d57380a5eff4d49e065f",
+          "rows": []
+        },
+        {
+          "id": "darkfox",
+          "source": "https://rutube.ru/video/546ea8583b61820d2875bee1d99cd6c5/",
+          "clip_start": 315,
+          "clip_end": 555,
+          "sentence_count": 30,
+          "media_sha256": "65baaf66f06c669459bb6c13d758b8e23b8c6a883ab6164aa984da7da6ebc1ec",
+          "rows": [
+            {
+              "sentence_index": 2,
+              "start": 11.12142857142857,
+              "text_sha256": "0532ef914ef968647b6cc17f45b7fd87bd0212607b7f8a5b64252f2c4b565753",
+              "tokens": [
+                "ordinary_by"
+              ],
+              "beta2_symbols": [],
+              "release_symbols": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "frozen_sha256": "3817c266c2d646ee05f4cdd5e369e3c9a7fa2558c517ccb8794849980e7a8fad",
+      "sources": [
+        {
+          "id": "koteon",
+          "source": "https://rutube.ru/video/4e61b92d4911e9c3f9cc7467b8576145/",
+          "clip_start": 0,
+          "clip_end": 480,
+          "sentence_count": 95,
+          "media_sha256": "c76f606914820bd31b431ca6517f69e3f838bb7f17f337de9576dbdfe24aa4c0",
+          "rows": [
+            {
+              "sentence_index": 25,
+              "start": 144.68,
+              "text_sha256": "5d50aa69f276247432ae86cb3a2a164fa826d78b28d90dda86ddfe88e2948b59",
+              "tokens": [
+                "ordinary_by"
+              ],
+              "beta2_symbols": [],
+              "release_symbols": []
+            }
+          ]
+        },
+        {
+          "id": "dv",
+          "source": "https://rutube.ru/video/d36bfe3c9c6281ec0a48225cfb8914d1/",
+          "clip_start": 0,
+          "clip_end": 480,
+          "sentence_count": 72,
+          "media_sha256": "aa3ae43b510a85cf27e38cadf3743c6ea65be4162ace2ec72c310d6fc86840e4",
+          "rows": [
+            {
+              "sentence_index": 11,
+              "start": 86.0,
+              "text_sha256": "cbbf04a4371831bf690b61904505d54b33ba28734376579592564219bf1788f9",
+              "tokens": [
+                "ordinary_by"
+              ],
+              "beta2_symbols": [],
+              "release_symbols": []
+            }
+          ]
+        },
+        {
+          "id": "kurochkina",
+          "source": "https://rutube.ru/video/c123b51dba45c4211c2fe6a1646490aa/",
+          "clip_start": 0,
+          "clip_end": 480,
+          "sentence_count": 75,
+          "media_sha256": "9f4990ccae3d61dd1909d8cd325df4626246b9753fa945500273e23b25f5fe72",
+          "rows": [
+            {
+              "sentence_index": 30,
+              "start": 221.67200000000003,
+              "text_sha256": "03e0a61d7fdaa7e4fec01360c6e88c3ab3de637763fa6bfa9369db99b6ec5af7",
+              "tokens": [
+                "ordinary_by",
+                "ordinary_by"
+              ],
+              "beta2_symbols": [],
+              "release_symbols": []
+            },
+            {
+              "sentence_index": 59,
+              "start": 364.34705882352944,
+              "text_sha256": "8400fac9706e4105761dda7a4583091f299feae0ef2a50c07b57e5970769210d",
+              "tokens": [
+                "ordinary_by"
+              ],
+              "beta2_symbols": [],
+              "release_symbols": []
+            }
+          ]
+        },
+        {
+          "id": "yourmath",
+          "source": "https://rutube.ru/video/18c02d8ad35596bc90bdcfe31c30beb8/",
+          "clip_start": 0,
+          "clip_end": 361,
+          "sentence_count": 57,
+          "media_sha256": "e993b87ce42b785e4bf7a99c54998707c7a4ba84cae007bbae2cbedbb4eab859",
+          "rows": []
+        }
+      ]
+    }
+  ],
+  "controlled_text_substitution": {
+    "rows": 11,
+    "beta2_recovered": 0,
+    "release_recovered": 8
+  },
+  "short_real_audio": {
+    "clip_count": 22,
+    "seconds": 196.0695625,
+    "asr_by_count": 0,
+    "lowercase_b_found": {
+      "beta2": 9,
+      "release": 14
+    },
+    "gold_sha256": "4dffb032f75dba7bcb680a2c32b7a8f6cdf6bdde83864aecf9613a562aa86c68"
+  }
+}

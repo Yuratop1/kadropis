@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "examples/variable-evaluation.json"
 FROZEN_MANIFEST = "1346c58b972c3c32bd0e2799d1417802b2d606e5458a7df0f3729c68a8ffc590"
-FROZEN_CANDIDATE = "a04a0e50719543db7400ed0308115eec9d51ef40a82f159869c073debab63af9"
+FROZEN_CANDIDATE = "bbf3b0ec71fa7706546821e3bbf8506c86b0b98a8633ff46c6403934726db034"
 EXPLICIT = re.compile(r"(?<!\w)[A-Za-z](?!\w)")
 VARIANTS = ("beta", "explicit_latin", "candidate")
 
@@ -85,7 +85,7 @@ def evaluate(cache_root, constructed_only, expected_candidate):
 
     cases: list[dict] = []
     for group, row, text in inputs:
-        predicted = recognize(text)
+        predicted = recognize(text, from_speech=(group == "natural"))
         if not isinstance(predicted, list) or not all(isinstance(s, str) for s in predicted):
             raise TypeError(f"Candidate must return list[str] for {row['id']}")
         cases.append({

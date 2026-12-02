@@ -151,7 +151,7 @@ class IntegrationTests(unittest.TestCase):
             with post(url + "/export", payload) as response:
                 article = response.read()
                 self.assertIn("Ручной тезис.".encode(), article)
-                self.assertNotIn("Распознаны обозначения".encode(), article)
+                self.assertNotIn("Переменные в реплике".encode(), article)
             with urllib.request.urlopen(url) as response:
                 self.assertEqual(json.load(response), selected)
             edits[0]["title"] = "слово " * 351

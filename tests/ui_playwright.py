@@ -167,6 +167,7 @@ class LessonUiTests(unittest.TestCase):
 
     def test_budget_mode_changes_by_native_radio_and_visible_label(self):
         page, _ = self.open_page()
+        page.locator("#upload-options summary").click()
         words = page.get_by_role("radio", name="Слова", exact=True)
         slides = page.get_by_role("radio", name="Слайды", exact=True)
         budget_label = page.locator("#budget-label")
@@ -183,6 +184,7 @@ class LessonUiTests(unittest.TestCase):
 
     def test_export_enforces_word_budget_and_submits_edits_in_each_format(self):
         page, api = self.open_page()
+        page.locator("#upload-options summary").click()
         words = page.locator('[name="mode"][value="words"]')
         words.press("Space")
         expect(words).to_be_checked()
@@ -235,6 +237,7 @@ class LessonUiTests(unittest.TestCase):
     def test_upload_passes_multipart_inputs_and_displays_server_error(self):
         page, api = self.open_page()
         api.create_error = "Выберите другой видеофайл"
+        page.locator("#upload-options summary").click()
         for selector, upload in (("#video", VIDEO), ("#subtitles", CAPTIONS), ("#material", NOTES)):
             page.locator(selector).set_input_files(upload)
             expect(page.locator(f"{selector}-filename")).to_contain_text(upload["name"])
@@ -250,6 +253,32 @@ class LessonUiTests(unittest.TestCase):
             "language": (None, language.encode()),
             "mode": (None, b"slides"),
             "budget": (None, budget.encode()),
+        }])
+
+    def test_speech_setup_hint_and_default_upload_without_subtitles(self):
+        page, api = self.open_page()
+        hint = page.locator("#transcript-hint")
+        options = page.locator("#upload-options")
+        expect(options.locator("#language")).to_be_hidden()
+        expect(hint).to_contain_text("Для видео без субтитров нужна разовая настройка распознавания")
+        expect(hint).to_contain_text("Инструкция в «Справке»")
+        page.get_by_role("button", name="Справка", exact=True).click()
+        expect(page.get_by_role("dialog").locator("code")).to_have_text(r".\setup-media.cmd -Speech")
+        page.keyboard.press("Escape")
+        options.locator("summary").click()
+        page.locator("#subtitles").set_input_files(CAPTIONS)
+        expect(hint).to_contain_text("будут использованы субтитры")
+        page.get_by_role("button", name="Убрать субтитры").click()
+        expect(hint).to_contain_text("разовая настройка")
+        options.locator("summary").click()
+        page.locator("#video").set_input_files(VIDEO)
+        page.get_by_role("button", name="Обработать видео").click()
+        expect(page.locator("#progress-bar")).to_have_js_property("value", 37)
+        self.assertEqual(api.created, [{
+            "video": ("lesson.mp4", VIDEO["buffer"]),
+            "language": (None, b"ru"),
+            "mode": (None, b"slides"),
+            "budget": (None, b"3"),
         }])
 
     def test_drag_drop_video_and_discard_it_without_sending_job(self):

@@ -61,8 +61,6 @@ function showScreen(step, moveFocus = true) {
       item.removeAttribute("aria-current");
     }
   }
-  const current = byId("breadcrumb-current");
-  if (current) current.textContent = stepNames[step];
   if (moveFocus) byId(`${step}-title`)?.focus();
 }
 
@@ -76,6 +74,14 @@ function syncBudgetButtons() {
   const [min, max] = budgetRules[activeMode];
   byId("budget-minus").disabled = budget.valueAsNumber <= min;
   byId("budget-plus").disabled = budget.valueAsNumber >= max;
+  updateUploadPreset();
+}
+
+function updateUploadPreset() {
+  const language = byId("language");
+  const caption = language.value === "auto" ? "Язык автоматически" : language.selectedOptions[0].textContent;
+  const unit = activeMode === "slides" ? "слайдов" : "слов";
+  byId("upload-preset").textContent = budget.value ? `${caption} · до ${budget.value} ${unit}` : caption;
 }
 
 function setBudgetMode(selectedMode) {
@@ -104,6 +110,11 @@ function updateFile(name) {
   const clear = document.querySelector(`[data-clear-file="${name}"]`);
   if (clear) clear.hidden = !file;
   if (name === "video") videoDrop.classList.toggle("has-file", Boolean(file));
+  if (name === "subtitles") {
+    byId("transcript-hint").textContent = file
+      ? "Для расшифровки будут использованы субтитры."
+      : "Для видео без субтитров нужна разовая настройка распознавания. Инструкция в «Справке».";
+  }
 }
 
 function serverError(data, fallback) {
@@ -209,6 +220,7 @@ async function submitLesson(demo) {
   const [min, max] = budgetRules[activeMode];
   if (!Number.isInteger(budget.valueAsNumber) || budget.valueAsNumber < min || budget.valueAsNumber > max) {
     setMessage("form-error", `Введите целое число от ${min} до ${max}.`);
+    byId("upload-options").open = true;
     budget.focus();
     return;
   }
@@ -220,6 +232,7 @@ async function submitLesson(demo) {
   const material = byId("material").files[0];
   if (!demo && material && !/\.txt$/i.test(material.name)) {
     setMessage("form-error", "Выберите заметки в формате TXT.");
+    byId("upload-options").open = true;
     byId("material").focus();
     return;
   }
@@ -316,10 +329,16 @@ function sectionCard(section, index) {
   addField(fields, "title", "Заголовок", "input", section.title, index);
   const bullets = addField(fields, "bullets", "Тезисы, каждый на новой строке", "textarea", section.bullets.join("\n"), index);
   bullets.rows = Math.min(9, Math.max(4, section.bullets.length + 1));
-  card.append(heading, fields);
+  card.append(heading);
 
   if (section.bullet_sources?.length) {
     const sources = makeElement("details", "section-bullet-sources");
+    const summary = makeElement("summary");
+    summary.append(makeElement("span", "", "Исходные тезисы"));
+    const found = [...new Set(section.bullet_sources.flatMap((source) => source.variables ?? []))];
+    if (found.length) {
+      summary.append(makeElement("code", "source-variables-overview", found.join(", ")));
+    }
     const list = makeElement("ul");
     section.bullet_sources.forEach((source, sourceIndex) => {
       const item = makeElement("li");
@@ -329,15 +348,16 @@ function sectionCard(section, index) {
       if (time.tagName === "BUTTON") time.setAttribute("aria-describedby", quote.id);
       item.append(time, quote);
       if (source.variables?.length) {
-        const symbols = makeElement("span", "source-variables", "Распознаны обозначения ");
+        const symbols = makeElement("span", "source-variables", "Переменные в реплике ");
         symbols.append(makeElement("code", "", source.variables.join(", ")));
         item.append(symbols);
       }
       list.append(item);
     });
-    sources.append(makeElement("summary", "", "Исходные тезисы"), list);
+    sources.append(summary, list);
     card.append(sources);
   }
+  card.append(fields);
 
   const frameUrl = localMediaUrl(section.frame?.url);
   if (frameUrl) {
@@ -515,6 +535,8 @@ byId("new-lesson").addEventListener("click", () => {
   video.removeAttribute("src");
   video.load();
   form.reset();
+  byId("upload-options").open = false;
+  byId("reselect-panel").open = false;
   delete editedBudgets.slides;
   delete editedBudgets.words;
   setBudgetMode(mode.value);
@@ -527,6 +549,7 @@ form.addEventListener("change", (event) => {
   setBudgetMode(mode.value);
 });
 budget.addEventListener("input", syncBudgetButtons);
+byId("language").addEventListener("change", updateUploadPreset);
 byId("budget-minus").addEventListener("click", () => adjustBudget(-1));
 byId("budget-plus").addEventListener("click", () => adjustBudget(1));
 

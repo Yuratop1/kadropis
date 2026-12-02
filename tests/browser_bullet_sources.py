@@ -27,7 +27,14 @@ with sync_playwright() as playwright:
     for index, section in enumerate(sections):
         card = page.locator(".section-card").nth(index)
         sources = card.locator(".section-bullet-sources")
-        summary = sources.get_by_text("Исходные тезисы", exact=True)
+        summary = sources.locator("summary")
+        overview = summary.locator(".source-variables-overview")
+        symbols = list(dict.fromkeys(symbol for source in section["bullet_sources"] for symbol in source.get("variables", [])))
+        if symbols:
+            expect(overview).to_have_text(", ".join(symbols))
+            expect(overview).to_be_visible()
+        else:
+            expect(overview).to_have_count(0)
         summary.focus(timeout=3000)
         summary.press("Enter")
         items = sources.get_by_role("listitem")

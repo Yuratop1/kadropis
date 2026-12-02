@@ -1,3 +1,5 @@
 # The frozen evaluation and Windows bundle verify the exact bytes of this model.
 variables.py -text
+examples/variable-live-evaluation.json -text
+examples/variable-live-replication.json -text
 *.pdf binary

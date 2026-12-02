@@ -58,6 +58,9 @@ def verify_ready(page):
 
 
 def reselect(page, mode, limit):
+    settings = page.locator("#reselect-panel")
+    if settings.get_attribute("open") is None:
+        settings.locator("summary").click()
     page.locator("#reselect-mode").select_option(mode)
     page.locator("#reselect-budget").fill(str(limit))
     page.get_by_role("button", name="Обновить отбор").click()
@@ -79,6 +82,7 @@ def exercise_demo(page, output):
     expect(titles.first).to_have_value(edited_title)
 
     second_card = page.locator(".section-card").nth(1)
+    expect(second_card.locator(".source-variables-overview")).to_be_visible()
     second_card.get_by_text("Исходные тезисы", exact=True).click()
     source = second_card.get_by_role("listitem").filter(has_text=EXPECTED_BULLETS[1])
     page.wait_for_function("document.querySelector('#lesson-video').readyState >= 1")
@@ -97,6 +101,8 @@ def exercise_demo(page, output):
     reselect(page, "slides", 3)
     expect(titles.first).to_have_value(edited_title)
     titles.first.fill(original_title)
+    page.get_by_role("link", name="К скачиванию").click()
+    expect(page.locator("#export-panel")).to_be_focused()
     print("Готовность 100%, правка после перезагрузки, переход к таймкоду и отбор 3 → 125 → 3 проверены.")
 
     for fmt in ("pptx", "docx", "html"):
@@ -110,10 +116,19 @@ def exercise_demo(page, output):
 
 def exercise_upload(page, project):
     page.locator("#new-lesson").click()
+    options = page.locator("#upload-options")
+    expect(options.locator("#language")).to_be_hidden()
+    expect(page.locator("#transcript-hint")).to_contain_text("Инструкция в «Справке».")
+    options.locator("summary").click()
+    expect(options.locator("#language")).to_be_visible()
+    page.locator("#budget-plus").click()
+    expect(page.locator("#upload-preset")).to_have_text("Русский · до 4 слайдов")
+    page.locator("#budget-minus").click()
     demo = project / "examples" / "demo"
     for input_id, filename in (("video", "video.mp4"), ("subtitles", "subtitles.srt"), ("material", "material.txt")):
         page.locator(f"#{input_id}").set_input_files(demo / filename)
         expect(page.locator(f"#{input_id}-filename")).to_contain_text(filename)
+    expect(page.locator("#transcript-hint")).to_have_text("Для расшифровки будут использованы субтитры.")
     page.locator("#start-button").click()
     verify_ready(page)
     count = page.locator("#sections .section-card").count()

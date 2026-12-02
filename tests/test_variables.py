@@ -36,6 +36,32 @@ class VariableRecognitionTest(unittest.TestCase):
         self.assertEqual(self.recognize(""), [])
         self.assertEqual(self.recognize("А теперь поговорим о погоде и климате."), [])
 
+    def test_recovers_b_only_in_mathematical_speech_slots(self):
+        from variables import recognize_variables
+
+        cases = {
+            "Число бы показывает, где прямая пересекает оси игрек.": ["b", "y"],
+            "В примере бы равно минус двум.": ["b"],
+            "Икс плюс бы.": ["x", "b"],
+            "Пусть коэффициент бы отрицателен.": ["b"],
+            "Число бы увеличилось, если бы поменяли коэффициент.": [],
+            "Мне хотелось бы получить формулу.": [],
+            "Так как бы это выглядело?": [],
+            "Это уравнение имеет хотя бы один корень.": [],
+            "Мы могли бы вычислить квадрат суммы.": [],
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(recognize_variables(text, from_speech=True), expected)
+        self.assertNotIn("b", recognize_variables("Коэффициент бы равен двум."))
+
+    def test_recovers_symbols_in_spoken_equation_context(self):
+        from variables import recognize_variables
+
+        self.assertEqual(recognize_variables("Прик с равном нулю игрек равно b.", from_speech=True), ["x", "y", "b"])
+        self.assertEqual(recognize_variables("Период равен два пи деленное на омега.", from_speech=True), ["ω"])
+        self.assertEqual(recognize_variables("Скорость составила 3 m/s, температура 20 °C.", from_speech=True), [])
+
 
 if __name__ == "__main__":
     unittest.main()
