@@ -54,6 +54,18 @@ class FormulaTranscripts(unittest.TestCase):
             ["X", "x", "a"],
         )
 
+    def test_reads_asr_capitalization_in_spoken_polynomials_and_quotients(self):
+        for text, expected in {
+            "Получается многочлен АX плюс B.": ["a", "x", "b"],
+            "Второй множитель AX плюс Б может равняться нулю.": ["a", "x", "b"],
+            "Делим -B на А.": ["b", "a"],
+            "Минус B, делённое на А.": ["b", "a"],
+            "Разность X и x равна нулю.": ["X", "x"],
+        }.items():
+            with self.subTest(text=text):
+                self.assertEqual(recognize_variables(text, from_speech=True), expected)
+        self.assertEqual(recognize_variables("X + B"), ["X", "B"])
+
     def test_reads_cyrillic_operands_in_spoken_arithmetic(self):
         for text, expected in {
             "А плюс Б равно С.": ["a", "b"],

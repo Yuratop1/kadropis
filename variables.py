@@ -116,6 +116,33 @@ _SPOKEN_PAIR_END = re.compile(
     r"(?:\s*\)?\s*$|[\s,)]*(?:в\s+квадрат|в\s+куб|умнож|дел[её]н|равн|плюс|минус))",
     re.IGNORECASE,
 )
+_SPOKEN_COEFFICIENT = r"(?:[aаbсcхx]|бэ|бе|б)"
+_SPOKEN_FACTOR = r"(?:[aаbб][xх]|икс|[xх])"
+_SPOKEN_POLYNOMIAL = re.compile(
+    rf"(?<!\w)(?P<factor>{_SPOKEN_FACTOR})\s+(?:плюс|минус)\s+(?P<constant>{_SPOKEN_COEFFICIENT})(?!\w)",
+    re.IGNORECASE,
+)
+_SPOKEN_QUOTIENT = re.compile(
+    rf"(?<!\w)(?:делим\s+(?:минус\s+|[-−]\s*)?(?P<dividend>{_SPOKEN_COEFFICIENT})\s+на"
+    rf"|(?:минус\s+|[-−]\s*)?(?P<numerator>{_SPOKEN_COEFFICIENT}),?\s+дел[её]нн\w*\s+на)"
+    rf"\s+(?P<denominator>{_SPOKEN_COEFFICIENT})(?!\w)",
+    re.IGNORECASE,
+)
+
+
+def _spoken_operands(clause: str) -> dict[int, tuple[str, ...]]:
+    operands = {}
+    for pattern in (_SPOKEN_POLYNOMIAL, _SPOKEN_QUOTIENT):
+        for expression in pattern.finditer(clause):
+            for name, value in expression.groupdict().items():
+                if not value:
+                    continue
+                folded = value.casefold()
+                normalized = {"бэ": "b", "бе": "b", "икс": "x"}.get(folded)
+                if normalized is None:
+                    normalized = folded.translate(_LOOKALIKES).replace("б", "b")
+                operands[expression.start(name)] = tuple(normalized)
+    return operands
 
 # Reproducible with python -m tools.train_variables. Feature order is the order in _features.
 _WEIGHTS = (-0.50263107, 0.96016375, 0.96016375, 1.05832896, 1.14518658, 0.2937607, -1.54285483, 0.12949126, 0.45108997, 0.41924154, 0.2852824, -0.56370882, 0.5954438, -0.80200744)
@@ -318,6 +345,7 @@ def recognize_variables(text: str, *, from_speech: bool = False) -> list[str]:
         matches = list(_TOKEN.finditer(clause))
         words = [match[0].lower().replace("ё", "е") for match in matches]
         designations = _enumerated_designations(words) if from_speech else set()
+        spoken_operands = _spoken_operands(clause) if from_speech else {}
         # Sentence capitalization in ASR can turn spoken operands into А and Б.
         cyrillic_operands = set()
         if from_speech:
@@ -335,6 +363,12 @@ def recognize_variables(text: str, *, from_speech: bool = False) -> list[str]:
                 continue
             left, right = words[max(0, i - 10):i], words[i + 1:i + 11]
             if from_speech:
+                # Speech recognizers often choose arbitrary capitalization for a
+                # recorded letter. Apply the algebra convention in explicit syntax.
+                if operands := spoken_operands.get(match.start()):
+                    for operand in operands:
+                        variables.setdefault(_spoken_symbol(operand, left), None)
+                    continue
                 # Names pronounced adjacent to «икс» occasionally become a single word.
                 if word in _LETTER_PRODUCTS and (
                     _PRODUCT_CUE.match(" ".join(right[:2]))

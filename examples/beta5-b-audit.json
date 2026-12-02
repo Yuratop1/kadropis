@@ -1,0 +1,428 @@
+{
+  "methods": {
+    "evaluation": "Диагностика ранее проверенных 133 реплик. Vosk Small 0.22 и GigaAM-v4 CTC E2E INT8 заново распознали PCM каждого исходного интервала. Faster-whisper Small распознал непрерывный фрагмент, слова отнесены к реплике по середине интервала. Метки опираются на отдельную расшифровку и кадры. Интерфейс не предоставил прямой аудиовход, ручное прослушивание не проводилось. Позднее сравнение с новыми записями проводится отдельно.",
+    "single_engine_extraction": "Во всех одиночных движках один текущий извлекатель. Для candidate_gigaam_pass сохранён Whisper Base, GigaAM пробуется вместо Vosk с той же фильтрацией. GigaAM и Vosk запущены на всех дорожках для диагностики, но candidate применяет штатный отбор.",
+    "sources": {
+      "gigaam": "https://k2-fsa.github.io/sherpa/onnx/pretrained_models/offline-ctc/nemo/gigaam-v4.html",
+      "faster_whisper": "https://github.com/SYSTRAN/faster-whisper",
+      "vosk": "https://alphacephei.com/vosk/models"
+    }
+  },
+  "all_variable_metrics": {
+    "beta4": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 101,
+      "exact_match": 0.7593984962406015,
+      "false_alarm_utterances": 1,
+      "tp": 43,
+      "fp": 16,
+      "fn": 40,
+      "precision": 0.7288135593220338,
+      "recall": 0.5180722891566265,
+      "f1": 0.6056338028169014
+    },
+    "candidate": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 105,
+      "exact_match": 0.7894736842105263,
+      "false_alarm_utterances": 1,
+      "tp": 53,
+      "fp": 13,
+      "fn": 30,
+      "precision": 0.803030303030303,
+      "recall": 0.6385542168674698,
+      "f1": 0.7114093959731543
+    },
+    "whisper_base": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 99,
+      "exact_match": 0.7443609022556391,
+      "false_alarm_utterances": 1,
+      "tp": 44,
+      "fp": 12,
+      "fn": 39,
+      "precision": 0.7857142857142857,
+      "recall": 0.5301204819277109,
+      "f1": 0.6330935251798561
+    },
+    "vosk_small": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 101,
+      "exact_match": 0.7593984962406015,
+      "false_alarm_utterances": 1,
+      "tp": 35,
+      "fp": 4,
+      "fn": 48,
+      "precision": 0.8974358974358975,
+      "recall": 0.42168674698795183,
+      "f1": 0.5737704918032787
+    },
+    "gigaam_v4": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 94,
+      "exact_match": 0.706766917293233,
+      "false_alarm_utterances": 3,
+      "tp": 43,
+      "fp": 23,
+      "fn": 40,
+      "precision": 0.6515151515151515,
+      "recall": 0.5180722891566265,
+      "f1": 0.5771812080536913
+    },
+    "faster_whisper_small": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 102,
+      "exact_match": 0.7669172932330827,
+      "false_alarm_utterances": 1,
+      "tp": 44,
+      "fp": 5,
+      "fn": 39,
+      "precision": 0.8979591836734694,
+      "recall": 0.5301204819277109,
+      "f1": 0.6666666666666666
+    },
+    "candidate_gigaam_pass": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 101,
+      "exact_match": 0.7593984962406015,
+      "false_alarm_utterances": 3,
+      "tp": 52,
+      "fp": 19,
+      "fn": 31,
+      "precision": 0.7323943661971831,
+      "recall": 0.6265060240963856,
+      "f1": 0.6753246753246753
+    }
+  },
+  "b_metrics": {
+    "beta4": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 124,
+      "exact_match": 0.9323308270676691,
+      "false_alarm_utterances": 2,
+      "tp": 4,
+      "fp": 2,
+      "fn": 7,
+      "precision": 0.6666666666666666,
+      "recall": 0.36363636363636365,
+      "f1": 0.47058823529411764
+    },
+    "candidate": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 128,
+      "exact_match": 0.9624060150375939,
+      "false_alarm_utterances": 2,
+      "tp": 8,
+      "fp": 2,
+      "fn": 3,
+      "precision": 0.8,
+      "recall": 0.7272727272727273,
+      "f1": 0.7619047619047619
+    },
+    "whisper_base": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 127,
+      "exact_match": 0.9548872180451128,
+      "false_alarm_utterances": 2,
+      "tp": 7,
+      "fp": 2,
+      "fn": 4,
+      "precision": 0.7777777777777778,
+      "recall": 0.6363636363636364,
+      "f1": 0.7
+    },
+    "vosk_small": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 124,
+      "exact_match": 0.9323308270676691,
+      "false_alarm_utterances": 0,
+      "tp": 2,
+      "fp": 0,
+      "fn": 9,
+      "precision": 1.0,
+      "recall": 0.18181818181818182,
+      "f1": 0.3076923076923077
+    },
+    "gigaam_v4": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 129,
+      "exact_match": 0.9699248120300752,
+      "false_alarm_utterances": 0,
+      "tp": 7,
+      "fp": 0,
+      "fn": 4,
+      "precision": 1.0,
+      "recall": 0.6363636363636364,
+      "f1": 0.7777777777777778
+    },
+    "faster_whisper_small": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 128,
+      "exact_match": 0.9624060150375939,
+      "false_alarm_utterances": 0,
+      "tp": 6,
+      "fp": 0,
+      "fn": 5,
+      "precision": 1.0,
+      "recall": 0.5454545454545454,
+      "f1": 0.7058823529411765
+    },
+    "candidate_gigaam_pass": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 129,
+      "exact_match": 0.9699248120300752,
+      "false_alarm_utterances": 2,
+      "tp": 9,
+      "fp": 2,
+      "fn": 2,
+      "precision": 0.8181818181818182,
+      "recall": 0.8181818181818182,
+      "f1": 0.8181818181818182
+    }
+  },
+  "misses": [
+    {
+      "lesson": "line-demonstration",
+      "sentence_index": 18,
+      "source_url": "https://rutube.ru/video/d350a67aa8512f48675ab5edc6bfb088/",
+      "row_seconds": [
+        154.43054545454544,
+        164.4
+      ],
+      "word_seconds": [
+        155.06,
+        155.44
+      ],
+      "source_word_seconds": [
+        170.06,
+        170.44
+      ],
+      "word_asr": "б.",
+      "whisper_base": "Причем под буквами х будем поднимать некоторые числа",
+      "vosk_excerpt": [
+        "старик слез",
+        "при чем буква века и боги поймать некоторые числа а и это будет независимая переменная"
+      ],
+      "faster_whisper_small": "плюс б",
+      "gigaam_v4": "А кс плюс б. Причём под буквами к и б\" будем понимать некоторые числа, а икс — это будет независимая переменная",
+      "beta4_vosk_stage_eligible": true,
+      "beta4_detected": [
+        "x"
+      ],
+      "candidate_detects_b": false,
+      "category": "boundary",
+      "detail": "В Base формула с x+b стоит в предыдущей реплике. По таймкодам Small звук «плюс б» уже относится к следующему интервалу, который Vosk передаёт неразборчиво. GigaAM сохраняет оператор и букву."
+    },
+    {
+      "lesson": "quadratic-b",
+      "sentence_index": 13,
+      "source_url": "https://rutube.ru/video/f0ab1ce15583b1e6d9e012c5ed3a1070/",
+      "row_seconds": [
+        73.82,
+        79.21600000000001
+      ],
+      "word_seconds": [
+        77.82,
+        78.3
+      ],
+      "source_word_seconds": [
+        112.82,
+        113.3
+      ],
+      "word_asr": "бх",
+      "whisper_base": "X квадрат плюс боя X равно 0",
+      "vosk_excerpt": [
+        "второй неполное квадратные уравнения",
+        "плюс в боец равно нулю"
+      ],
+      "faster_whisper_small": "плюс бх равно",
+      "gigaam_v4": "Второе неполное квадратное уравнение: а x квадрат плюс б ик равно нулю.",
+      "beta4_vosk_stage_eligible": true,
+      "beta4_detected": [
+        "X"
+      ],
+      "candidate_detects_b": false,
+      "category": "fused_sound",
+      "detail": "Base заменяет первый звук произведения b·x на «боя X», Vosk сливает произнесённые буквы в «боец». Small и GigaAM дают производные «бх» и «б ик». Сохранение формы x само по себе не подтверждает b."
+    },
+    {
+      "lesson": "quadratic-b",
+      "sentence_index": 15,
+      "source_url": "https://rutube.ru/video/f0ab1ce15583b1e6d9e012c5ed3a1070/",
+      "row_seconds": [
+        81.42615384615385,
+        84.86
+      ],
+      "word_seconds": [
+        83.24,
+        83.36
+      ],
+      "source_word_seconds": [
+        118.24,
+        118.36
+      ],
+      "word_asr": "b",
+      "whisper_base": "и боицы равнялись 0",
+      "vosk_excerpt": [
+        "ну а здесь у меня и боится и равнялись нулю"
+      ],
+      "faster_whisper_small": "b и c равнялись",
+      "gigaam_v4": "Нулю. А здесь у меня и Б и Ц равнялись нулю",
+      "beta4_vosk_stage_eligible": true,
+      "beta4_detected": [],
+      "candidate_detects_b": false,
+      "category": "fused_list",
+      "detail": "В быстром перечислении двух названий Base и Vosk соединяют их в «боицы» и «боится». Small и GigaAM дают раздельные b и c."
+    },
+    {
+      "lesson": "quadratic-b",
+      "sentence_index": 21,
+      "source_url": "https://rutube.ru/video/f0ab1ce15583b1e6d9e012c5ed3a1070/",
+      "row_seconds": [
+        109.53910112359551,
+        116.84556701030928
+      ],
+      "word_seconds": [
+        116.14,
+        116.52
+      ],
+      "source_word_seconds": [
+        151.14,
+        151.52
+      ],
+      "word_asr": "б.",
+      "whisper_base": "многочлен, а X плюс B",
+      "vosk_excerpt": [
+        "в деле о каждая слагаемые на него скобках получается многочлен а плюс б"
+      ],
+      "faster_whisper_small": "ах плюс б",
+      "gigaam_v4": "Делю каждое слагаемое на него. В скобках получается многочлен а x плюс б",
+      "beta4_vosk_stage_eligible": true,
+      "beta4_detected": [
+        "B",
+        "X"
+      ],
+      "candidate_detects_b": true,
+      "category": "case",
+      "detail": "Base записал устный операнд в формуле как заглавную B. Извлекатель beta.4 счёл этот регистр значимым."
+    },
+    {
+      "lesson": "quadratic-b",
+      "sentence_index": 26,
+      "source_url": "https://rutube.ru/video/f0ab1ce15583b1e6d9e012c5ed3a1070/",
+      "row_seconds": [
+        136.97096774193548,
+        141.4225806451613
+      ],
+      "word_seconds": [
+        139.52,
+        139.86
+      ],
+      "source_word_seconds": [
+        174.52,
+        174.86
+      ],
+      "word_asr": "б",
+      "whisper_base": "множитель АX плюс B может равняться 0",
+      "vosk_excerpt": [
+        "или второй множитель а икс",
+        "может равняться"
+      ],
+      "faster_whisper_small": "а х плюс б",
+      "gigaam_v4": "Или второй множитель а x плюс b может равняться",
+      "beta4_vosk_stage_eligible": true,
+      "beta4_detected": [],
+      "candidate_detects_b": true,
+      "category": "mixed_notation",
+      "detail": "Оба операнда есть в Base, но сочетание АX плюс B смешивает кириллицу, латиницу и устный оператор. Извлекатель beta.4 пропускает выражение."
+    },
+    {
+      "lesson": "quadratic-b",
+      "sentence_index": 32,
+      "source_url": "https://rutube.ru/video/f0ab1ce15583b1e6d9e012c5ed3a1070/",
+      "row_seconds": [
+        159.90689655172415,
+        164.91636363636366
+      ],
+      "word_seconds": [
+        163.74,
+        164.04
+      ],
+      "source_word_seconds": [
+        198.74,
+        199.04
+      ],
+      "word_asr": "B",
+      "whisper_base": "делим -B на А",
+      "vosk_excerpt": [
+        "находим неизвестным но уже тире делим минус на"
+      ],
+      "faster_whisper_small": "делим минус B на A",
+      "gigaam_v4": "Находим неизвестный множитель, делим минус б на",
+      "beta4_vosk_stage_eligible": false,
+      "beta4_detected": [],
+      "candidate_detects_b": true,
+      "category": "division",
+      "detail": "Base выдаёт «делим -B на А». Beta.4 не распознаёт эту конструкцию деления и не запускает Vosk для такой реплики."
+    },
+    {
+      "lesson": "quadratic-b",
+      "sentence_index": 33,
+      "source_url": "https://rutube.ru/video/f0ab1ce15583b1e6d9e012c5ed3a1070/",
+      "row_seconds": [
+        164.91636363636366,
+        168.65045454545455
+      ],
+      "word_seconds": [
+        166.98,
+        167.22
+      ],
+      "source_word_seconds": [
+        201.98,
+        202.22
+      ],
+      "word_asr": "B",
+      "whisper_base": "-B деленное на А",
+      "vosk_excerpt": [
+        "а и получается минут делённое на а"
+      ],
+      "faster_whisper_small": "минус B делённое на A",
+      "gigaam_v4": "А, и получается минус б, делённое на А",
+      "beta4_vosk_stage_eligible": true,
+      "beta4_detected": [
+        "B"
+      ],
+      "candidate_detects_b": true,
+      "category": "case_division",
+      "detail": "Base выдаёт «-B деленное на А». Beta.4 возвращает заглавную B и не связывает знаменатель с делением."
+    }
+  ]
+}
