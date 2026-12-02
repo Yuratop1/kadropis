@@ -1,0 +1,2694 @@
+{
+  "baseline_commit": "e705acbe21a26e63b9ab7c391eec8deedee222e4",
+  "reference_sha256": "bc6d0765492e67835c3fd6be3d30cfd4cb91e22ab09e6627b2c2c63cc9db9b07",
+  "inputs": {
+    "linear-equations": {
+      "audio_sha256": "0680064d6e384008602d0afd96b7c36501466bc7f097dead3f29099b57ae146b",
+      "lesson_sha256": "42a8a21f8d47410864b29ae57def6d3bb68275aca80c05802670e35560f4b848"
+    },
+    "proportionality": {
+      "audio_sha256": "236cd7e559f69c311d153958527dc9ed4209fd0ff3dc938c7f536cc8afd32e46",
+      "lesson_sha256": "67f8c59383db4d79b32857935ad439a9f5966fbf3322557f48d6f78c8abaea93"
+    },
+    "ohm": {
+      "audio_sha256": "8185e4458f646e4ce91bc28a99aae1436943cb587ab8d70c842fb75c5dc39f16",
+      "lesson_sha256": "f7559c9ff2619764172d8c08adcc621561f0da6682cd8a9acbf39e6032315a02"
+    },
+    "climate": {
+      "audio_sha256": "3e23fd06f20a8b2395c02d5ffcb2540b88e9d2ffb998163cdb7cf48a4c8f37cd",
+      "lesson_sha256": "e982bfb11d617b9aa855bd532d03257f086e512e00f9aa4fbe391a631390b7d1"
+    }
+  },
+  "candidate_sha256": {
+    "selection.py": "adabd3438874f41cad4af33f48837ff681cfad2e83fb166b50fda5c404d0e19f",
+    "variables.py": "ef673e8914da5d6d88a4176d56b9a8e271601fdc1ad685b638b44be5533b7c46",
+    "tools/media/russian_variables.py": "520cae3115d8dfe1fb3d3088a260a341cb594e570fea29144b0802f3e8af434a"
+  },
+  "all_variables": {
+    "beta4": {
+      "utterances": 126,
+      "positive": 39,
+      "negative": 87,
+      "exact": 106,
+      "exact_match": 0.8412698412698413,
+      "false_alarm_utterances": 0,
+      "tp": 53,
+      "fp": 5,
+      "fn": 18,
+      "precision": 0.9137931034482759,
+      "recall": 0.7464788732394366,
+      "f1": 0.8217054263565892
+    },
+    "candidate": {
+      "utterances": 126,
+      "positive": 39,
+      "negative": 87,
+      "exact": 107,
+      "exact_match": 0.8492063492063492,
+      "false_alarm_utterances": 0,
+      "tp": 54,
+      "fp": 5,
+      "fn": 17,
+      "precision": 0.9152542372881356,
+      "recall": 0.7605633802816901,
+      "f1": 0.8307692307692308
+    }
+  },
+  "lowercase_b": {
+    "beta4": {
+      "utterances": 126,
+      "positive": 12,
+      "negative": 114,
+      "exact": 123,
+      "exact_match": 0.9761904761904762,
+      "false_alarm_utterances": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    },
+    "candidate": {
+      "utterances": 126,
+      "positive": 12,
+      "negative": 114,
+      "exact": 123,
+      "exact_match": 0.9761904761904762,
+      "false_alarm_utterances": 0,
+      "tp": 9,
+      "fp": 0,
+      "fn": 3,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    }
+  },
+  "variables_per_lesson": {
+    "linear-equations": {
+      "beta4": {
+        "utterances": 32,
+        "positive": 20,
+        "negative": 12,
+        "exact": 23,
+        "exact_match": 0.71875,
+        "false_alarm_utterances": 0,
+        "tp": 28,
+        "fp": 1,
+        "fn": 9,
+        "precision": 0.9655172413793104,
+        "recall": 0.7567567567567568,
+        "f1": 0.8484848484848485
+      },
+      "candidate": {
+        "utterances": 32,
+        "positive": 20,
+        "negative": 12,
+        "exact": 24,
+        "exact_match": 0.75,
+        "false_alarm_utterances": 0,
+        "tp": 29,
+        "fp": 1,
+        "fn": 8,
+        "precision": 0.9666666666666667,
+        "recall": 0.7837837837837838,
+        "f1": 0.8656716417910447
+      }
+    },
+    "proportionality": {
+      "beta4": {
+        "utterances": 31,
+        "positive": 18,
+        "negative": 13,
+        "exact": 21,
+        "exact_match": 0.6774193548387096,
+        "false_alarm_utterances": 0,
+        "tp": 23,
+        "fp": 4,
+        "fn": 7,
+        "precision": 0.8518518518518519,
+        "recall": 0.7666666666666667,
+        "f1": 0.8070175438596491
+      },
+      "candidate": {
+        "utterances": 31,
+        "positive": 18,
+        "negative": 13,
+        "exact": 21,
+        "exact_match": 0.6774193548387096,
+        "false_alarm_utterances": 0,
+        "tp": 23,
+        "fp": 4,
+        "fn": 7,
+        "precision": 0.8518518518518519,
+        "recall": 0.7666666666666667,
+        "f1": 0.8070175438596491
+      }
+    },
+    "ohm": {
+      "beta4": {
+        "utterances": 24,
+        "positive": 1,
+        "negative": 23,
+        "exact": 23,
+        "exact_match": 0.9583333333333334,
+        "false_alarm_utterances": 0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "candidate": {
+        "utterances": 24,
+        "positive": 1,
+        "negative": 23,
+        "exact": 23,
+        "exact_match": 0.9583333333333334,
+        "false_alarm_utterances": 0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      }
+    },
+    "climate": {
+      "beta4": {
+        "utterances": 39,
+        "positive": 0,
+        "negative": 39,
+        "exact": 39,
+        "exact_match": 1.0,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "candidate": {
+        "utterances": 39,
+        "positive": 0,
+        "negative": 39,
+        "exact": 39,
+        "exact_match": 1.0,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    }
+  },
+  "particle_only": {
+    "rows": 2,
+    "false_b": {
+      "beta4": 0,
+      "candidate": 0
+    }
+  },
+  "variable_predictions": [
+    {
+      "lesson": "linear-equations",
+      "index": 0,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 1,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 2,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 3,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 4,
+      "expected": [
+        "a",
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "a",
+          "b",
+          "x"
+        ],
+        "candidate": [
+          "a",
+          "b",
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 5,
+      "expected": [
+        "a",
+        "b"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "a",
+          "b"
+        ],
+        "candidate": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 6,
+      "expected": [
+        "a",
+        "b"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "a",
+          "b"
+        ],
+        "candidate": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 7,
+      "expected": [
+        "a",
+        "b"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "a"
+        ],
+        "candidate": [
+          "a"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 8,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 9,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 10,
+      "expected": [
+        "a",
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "a",
+          "b",
+          "c",
+          "x"
+        ],
+        "candidate": [
+          "a",
+          "b",
+          "c",
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 11,
+      "expected": [
+        "a",
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "b",
+          "x"
+        ],
+        "candidate": [
+          "b",
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 12,
+      "expected": [
+        "a",
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "b",
+          "x"
+        ],
+        "candidate": [
+          "b",
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 13,
+      "expected": [
+        "a"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 14,
+      "expected": [
+        "a",
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "b",
+          "x"
+        ],
+        "candidate": [
+          "a",
+          "b",
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 15,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 16,
+      "expected": [
+        "a",
+        "b"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "a",
+          "b"
+        ],
+        "candidate": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 17,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 18,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 19,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 20,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 21,
+      "expected": [
+        "a",
+        "b"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "a"
+        ],
+        "candidate": [
+          "a"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 22,
+      "expected": [
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [
+          "b",
+          "x"
+        ],
+        "candidate": [
+          "b",
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 23,
+      "expected": [
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 24,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 25,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 26,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 27,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 28,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 29,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 30,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "index": 31,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 0,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 1,
+      "expected": [
+        "k",
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "k",
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "k",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 2,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 3,
+      "expected": [
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 4,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 5,
+      "expected": [
+        "k",
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "y"
+        ],
+        "candidate": [
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 6,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 7,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 8,
+      "expected": [
+        "k",
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "k",
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "k",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 9,
+      "expected": [
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "y"
+        ],
+        "candidate": [
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 10,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 11,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x",
+          "x5"
+        ],
+        "candidate": [
+          "x",
+          "x5"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 12,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 13,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 14,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 15,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 16,
+      "expected": [
+        "k",
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": "particle",
+      "predictions": {
+        "beta4": [
+          "k",
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "k",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 17,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 18,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 19,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 20,
+      "expected": [
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 21,
+      "expected": [
+        "k",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "k"
+        ],
+        "candidate": [
+          "k"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 22,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 23,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 24,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 25,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 26,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 27,
+      "expected": [
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 28,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 29,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "index": 30,
+      "expected": [
+        "x"
+      ],
+      "ignored": [
+        "y"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 0,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 1,
+      "expected": [
+        "R",
+        "S",
+        "l",
+        "ρ"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [
+          "l",
+          "ρ"
+        ],
+        "candidate": [
+          "l",
+          "ρ"
+        ]
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 2,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 3,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 4,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 5,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 6,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 7,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 8,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 9,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 10,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 11,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 12,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 13,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 14,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 15,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 16,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 17,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 18,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 19,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 20,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 21,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 22,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "ohm",
+      "index": 23,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 0,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 1,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 2,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 3,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 4,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 5,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 6,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 7,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 8,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 9,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 10,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 11,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 12,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 13,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 14,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 15,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 16,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 17,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 18,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 19,
+      "expected": [],
+      "ignored": [],
+      "b_role": "particle",
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 20,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 21,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 22,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 23,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 24,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 25,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 26,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 27,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 28,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 29,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 30,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 31,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 32,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 33,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 34,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 35,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 36,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 37,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "climate",
+      "index": 38,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta4": [],
+        "candidate": []
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "lesson": "linear-equations",
+      "mode": "words",
+      "budget": 55,
+      "topics": 6,
+      "beta4": {
+        "words": 55,
+        "sections": 1,
+        "source_indices": [
+          0,
+          11,
+          13,
+          26
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          5
+        ]
+      },
+      "candidate": {
+        "words": 55,
+        "sections": 1,
+        "source_indices": [
+          11,
+          16,
+          22,
+          26
+        ],
+        "covered_intervals": [
+          1,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "mode": "words",
+      "budget": 125,
+      "topics": 6,
+      "beta4": {
+        "words": 123,
+        "sections": 1,
+        "source_indices": [
+          0,
+          1,
+          10,
+          11,
+          22,
+          26,
+          30
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          4,
+          5
+        ]
+      },
+      "candidate": {
+        "words": 125,
+        "sections": 1,
+        "source_indices": [
+          4,
+          5,
+          10,
+          11,
+          13,
+          16,
+          20,
+          22,
+          26,
+          31
+        ],
+        "covered_intervals": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 6,
+      "candidate": {
+        "words": 59,
+        "sections": 1,
+        "source_indices": [
+          10,
+          11,
+          26
+        ],
+        "covered_intervals": [
+          1,
+          5
+        ]
+      },
+      "beta4": {
+        "words": 59,
+        "sections": 1,
+        "source_indices": [
+          10,
+          11,
+          26
+        ],
+        "covered_intervals": [
+          1,
+          5
+        ]
+      }
+    },
+    {
+      "lesson": "linear-equations",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 6,
+      "candidate": {
+        "words": 345,
+        "sections": 8,
+        "source_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "beta4": {
+        "words": 345,
+        "sections": 8,
+        "source_indices": [
+          0,
+          1,
+          3,
+          4,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "mode": "words",
+      "budget": 55,
+      "topics": 5,
+      "candidate": {
+        "words": 52,
+        "sections": 2,
+        "source_indices": [
+          0,
+          5,
+          12,
+          21,
+          27
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "beta4": {
+        "words": 52,
+        "sections": 2,
+        "source_indices": [
+          0,
+          5,
+          12,
+          21,
+          27
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "mode": "words",
+      "budget": 125,
+      "topics": 5,
+      "beta4": {
+        "words": 122,
+        "sections": 2,
+        "source_indices": [
+          0,
+          1,
+          3,
+          5,
+          6,
+          12,
+          14,
+          16,
+          21,
+          27
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "candidate": {
+        "words": 123,
+        "sections": 2,
+        "source_indices": [
+          0,
+          1,
+          5,
+          6,
+          9,
+          12,
+          14,
+          16,
+          21,
+          27
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 5,
+      "candidate": {
+        "words": 30,
+        "sections": 1,
+        "source_indices": [
+          5,
+          21,
+          26
+        ],
+        "covered_intervals": [
+          1,
+          3,
+          4
+        ]
+      },
+      "beta4": {
+        "words": 30,
+        "sections": 1,
+        "source_indices": [
+          5,
+          21,
+          26
+        ],
+        "covered_intervals": [
+          1,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "lesson": "proportionality",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 5,
+      "candidate": {
+        "words": 307,
+        "sections": 8,
+        "source_indices": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "beta4": {
+        "words": 307,
+        "sections": 8,
+        "source_indices": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          17,
+          19,
+          20,
+          21,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "lesson": "ohm",
+      "mode": "words",
+      "budget": 55,
+      "topics": 4,
+      "candidate": {
+        "words": 55,
+        "sections": 3,
+        "source_indices": [
+          4,
+          12,
+          16,
+          17,
+          19
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "beta4": {
+        "words": 55,
+        "sections": 3,
+        "source_indices": [
+          4,
+          12,
+          16,
+          17,
+          19
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "ohm",
+      "mode": "words",
+      "budget": 125,
+      "topics": 4,
+      "candidate": {
+        "words": 123,
+        "sections": 3,
+        "source_indices": [
+          4,
+          6,
+          12,
+          14,
+          16,
+          17,
+          18,
+          19,
+          22
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "beta4": {
+        "words": 120,
+        "sections": 3,
+        "source_indices": [
+          1,
+          4,
+          6,
+          10,
+          14,
+          17,
+          19,
+          22
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "ohm",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 4,
+      "beta4": {
+        "words": 43,
+        "sections": 1,
+        "source_indices": [
+          4,
+          17,
+          22
+        ],
+        "covered_intervals": [
+          0,
+          2,
+          3
+        ]
+      },
+      "candidate": {
+        "words": 43,
+        "sections": 1,
+        "source_indices": [
+          4,
+          17,
+          22
+        ],
+        "covered_intervals": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "ohm",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 4,
+      "candidate": {
+        "words": 304,
+        "sections": 8,
+        "source_indices": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "beta4": {
+        "words": 304,
+        "sections": 8,
+        "source_indices": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "climate",
+      "mode": "words",
+      "budget": 55,
+      "topics": 5,
+      "beta4": {
+        "words": 55,
+        "sections": 1,
+        "source_indices": [
+          5,
+          10,
+          13,
+          16,
+          21,
+          33
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          4
+        ]
+      },
+      "candidate": {
+        "words": 53,
+        "sections": 1,
+        "source_indices": [
+          6,
+          16,
+          33
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "lesson": "climate",
+      "mode": "words",
+      "budget": 125,
+      "topics": 5,
+      "beta4": {
+        "words": 124,
+        "sections": 1,
+        "source_indices": [
+          2,
+          5,
+          10,
+          14,
+          16,
+          19,
+          21,
+          28,
+          33,
+          37
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "candidate": {
+        "words": 125,
+        "sections": 1,
+        "source_indices": [
+          2,
+          5,
+          6,
+          10,
+          11,
+          16,
+          21,
+          28,
+          33,
+          37
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "lesson": "climate",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 5,
+      "candidate": {
+        "words": 26,
+        "sections": 1,
+        "source_indices": [
+          5,
+          10,
+          16
+        ],
+        "covered_intervals": [
+          0,
+          1
+        ]
+      },
+      "beta4": {
+        "words": 26,
+        "sections": 1,
+        "source_indices": [
+          5,
+          10,
+          16
+        ],
+        "covered_intervals": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "lesson": "climate",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 5,
+      "candidate": {
+        "words": 322,
+        "sections": 8,
+        "source_indices": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          18,
+          19,
+          20,
+          21,
+          25,
+          28,
+          31,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "beta4": {
+        "words": 322,
+        "sections": 8,
+        "source_indices": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          18,
+          19,
+          20,
+          21,
+          25,
+          28,
+          31,
+          33,
+          34,
+          36,
+          37,
+          38
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

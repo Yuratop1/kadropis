@@ -1,0 +1,271 @@
+{
+  "method": "Blinded agent reviews of source-aligned texts against predeclared key ideas. Indices start at zero.",
+  "totals": {
+    "55": {
+      "beta4": {
+        "possible": 20,
+        "covered": [
+          4,
+          0
+        ]
+      },
+      "candidate": {
+        "possible": 20,
+        "covered": [
+          5,
+          2
+        ]
+      }
+    },
+    "125": {
+      "beta4": {
+        "possible": 20,
+        "covered": [
+          11,
+          7
+        ]
+      },
+      "candidate": {
+        "possible": 20,
+        "covered": [
+          11,
+          8
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "lesson": "climate",
+      "budget": 55,
+      "method": "beta4",
+      "topics": 5,
+      "covered_by_reviewer": [
+        [
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "lesson": "climate",
+      "budget": 55,
+      "method": "candidate",
+      "topics": 5,
+      "covered_by_reviewer": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "lesson": "climate",
+      "budget": 125,
+      "method": "beta4",
+      "topics": 5,
+      "covered_by_reviewer": [
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "lesson": "climate",
+      "budget": 125,
+      "method": "candidate",
+      "topics": 5,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "lesson": "linear-equations",
+      "budget": 55,
+      "method": "beta4",
+      "topics": 6,
+      "covered_by_reviewer": [
+        [
+          1
+        ],
+        []
+      ]
+    },
+    {
+      "lesson": "linear-equations",
+      "budget": 55,
+      "method": "candidate",
+      "topics": 6,
+      "covered_by_reviewer": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "linear-equations",
+      "budget": 125,
+      "method": "beta4",
+      "topics": 6,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          5
+        ],
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "lesson": "linear-equations",
+      "budget": 125,
+      "method": "candidate",
+      "topics": 6,
+      "covered_by_reviewer": [
+        [
+          1,
+          3
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "ohm",
+      "budget": 55,
+      "method": "beta4",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [],
+        []
+      ]
+    },
+    {
+      "lesson": "ohm",
+      "budget": 55,
+      "method": "candidate",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [],
+        []
+      ]
+    },
+    {
+      "lesson": "ohm",
+      "budget": 125,
+      "method": "beta4",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          1
+        ],
+        [
+          0
+        ]
+      ]
+    },
+    {
+      "lesson": "ohm",
+      "budget": 125,
+      "method": "candidate",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "lesson": "proportionality",
+      "budget": 55,
+      "method": "beta4",
+      "topics": 5,
+      "covered_by_reviewer": [
+        [
+          1,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "lesson": "proportionality",
+      "budget": 55,
+      "method": "candidate",
+      "topics": 5,
+      "covered_by_reviewer": [
+        [
+          1,
+          3
+        ],
+        []
+      ]
+    },
+    {
+      "lesson": "proportionality",
+      "budget": 125,
+      "method": "beta4",
+      "topics": 5,
+      "covered_by_reviewer": [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "lesson": "proportionality",
+      "budget": 125,
+      "method": "candidate",
+      "topics": 5,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    }
+  ]
+}

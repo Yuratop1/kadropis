@@ -1,0 +1,246 @@
+{
+  "method": "Blinded agent reviews of source-aligned texts against predeclared key ideas. Indices start at zero.",
+  "totals": {
+    "55": {
+      "beta4": {
+        "possible": 18,
+        "covered": [
+          9
+        ]
+      },
+      "candidate": {
+        "possible": 18,
+        "covered": [
+          12
+        ]
+      }
+    },
+    "125": {
+      "beta4": {
+        "possible": 18,
+        "covered": [
+          15
+        ]
+      },
+      "candidate": {
+        "possible": 18,
+        "covered": [
+          15
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "lesson": "particles",
+      "budget": 55,
+      "method": "beta4",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "lesson": "particles",
+      "budget": 55,
+      "method": "candidate",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "particles",
+      "budget": 125,
+      "method": "beta4",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "particles",
+      "budget": 125,
+      "method": "candidate",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "quadratic-root",
+      "budget": 55,
+      "method": "beta4",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "quadratic-root",
+      "budget": 55,
+      "method": "candidate",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "quadratic-root",
+      "budget": 125,
+      "method": "beta4",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "quadratic-root",
+      "budget": 125,
+      "method": "candidate",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "square-completion",
+      "budget": 55,
+      "method": "beta4",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "square-completion",
+      "budget": 55,
+      "method": "candidate",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "square-completion",
+      "budget": 125,
+      "method": "beta4",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "square-completion",
+      "budget": 125,
+      "method": "candidate",
+      "topics": 4,
+      "covered_by_reviewer": [
+        [
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "vieta",
+      "budget": 55,
+      "method": "beta4",
+      "topics": 6,
+      "covered_by_reviewer": [
+        [
+          2
+        ]
+      ]
+    },
+    {
+      "lesson": "vieta",
+      "budget": 55,
+      "method": "candidate",
+      "topics": 6,
+      "covered_by_reviewer": [
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "lesson": "vieta",
+      "budget": 125,
+      "method": "beta4",
+      "topics": 6,
+      "covered_by_reviewer": [
+        [
+          1,
+          2,
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "lesson": "vieta",
+      "budget": 125,
+      "method": "candidate",
+      "topics": 6,
+      "covered_by_reviewer": [
+        [
+          1,
+          2,
+          3,
+          5
+        ]
+      ]
+    }
+  ]
+}
