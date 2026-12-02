@@ -1,0 +1,1315 @@
+{
+  "protocol": {
+    "sampling": "До сравнения зафиксированы четыре основных источника и резерв урока русского языка. Для каждого заранее выбрано одно непрерывное 180-секундное окно. Адреса проверены на повторы по опубликованным и локальным прежним корпусам. Все четыре основных окна включены. Вход — видео и звук без дорожек субтитров, проверено ffprobe и кадрами.",
+    "reference": "Два разметчика использовали альтернативную пословную расшифровку faster-whisper Small и видеокадры. Whisper Base задаёт только интервалы реплик. Ответы beta.4 и кандидата скрыты. Ручного прослушивания не было. Учитываются произнесённые переменные и параметры, с регистром и индексом. Буквенные метки заданий исключены. Спорные обозначения исключаются симметрично. b_role обозначает букву b, частицу «бы» или обе роли.",
+    "window_exclusions": [
+      {
+        "id": "particles-alternate",
+        "url": "https://rutube.ru/video/c36d89470a276fc2ee0a3b048a96299f/",
+        "source_start_seconds": 45,
+        "planned_duration_seconds": 180,
+        "reason": "Заранее предусмотренный резерв. Основной фрагмент русского языка загружен и прошёл проверку."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "quadratic-root",
+      "title": "Квадратные уравнения за 9 минут: дискриминант и решение с нуля",
+      "author": "Ремонтные шутки",
+      "url": "https://rutube.ru/video/d1a1c970bc3edcd94f662fe9086c6684/",
+      "source_start_seconds": 15,
+      "duration": 180.000023,
+      "audio_sha256": "f470a5336afb37861d3e91d7100b5dedfb8361d52d5c4daa478021bd0bc8d352",
+      "lesson_sha256": "1c11a1642fcddaa0780ff286b659dc43c6608da8d6b4aeaf1eba2ebdcf7c4c8f",
+      "topics": [
+        {
+          "start": 12.81,
+          "end": 62.47,
+          "description": "В квадратном уравнении переменная возводится во вторую степень. Общий вид ax² + bx + c = 0."
+        },
+        {
+          "start": 62.47,
+          "end": 90,
+          "description": "Неполное квадратное уравнение отличается отсутствием линейного члена или свободного члена. Для полного уравнения применяют дискриминант."
+        },
+        {
+          "start": 90,
+          "end": 146,
+          "description": "Дискриминант рассчитывается по формуле D = b² − 4ac. Его знак определяет число корней, положительный дискриминант даёт два корня."
+        },
+        {
+          "start": 146,
+          "end": 179.98,
+          "description": "При положительном дискриминанте корни получают делением −b ± √D на 2a."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 12.805000000000001,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 12.805000000000001,
+          "end": 33.48,
+          "expected": [
+            "a"
+          ],
+          "uncertain": [
+            "x"
+          ]
+        },
+        {
+          "index": 2,
+          "start": 33.48,
+          "end": 46.40826086956522,
+          "expected": [
+            "b",
+            "c",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 3,
+          "start": 46.40826086956522,
+          "end": 62.46585365853659,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 62.46585365853659,
+          "end": 78.6,
+          "expected": [
+            "b",
+            "c"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 5,
+          "start": 78.6,
+          "end": 93.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 93.0,
+          "end": 116.72,
+          "expected": [
+            "D",
+            "a",
+            "b",
+            "c"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 7,
+          "start": 116.72,
+          "end": 140.4,
+          "expected": [
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 8,
+          "start": 140.4,
+          "end": 149.44,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 149.44,
+          "end": 166.12,
+          "expected": [
+            "b",
+            "D"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 10,
+          "start": 166.12,
+          "end": 179.98,
+          "expected": [
+            "a"
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "id": "vieta",
+      "title": "1.5.3 Теорема Виета.",
+      "author": "Ремонтный клуб",
+      "url": "https://rutube.ru/video/a59850ab09c56a72eb62b7fae2aff8b2/",
+      "source_start_seconds": 65,
+      "duration": 180.0,
+      "audio_sha256": "b82fb9b28de7eec89995ca5f6b582065be864167db3b63017582ecdab3cd8e37",
+      "lesson_sha256": "bf0989d93d6fb79759ea1231eb8ad3ca56aa55c97032b6ba81c7fd11d28c00d0",
+      "topics": [
+        {
+          "start": 0,
+          "end": 25,
+          "description": "Первый пример. Сумма квадратов корней равна x_1² + x_2² = 1 − (−10) = 11. Такой расчёт позволяет обойтись без нахождения каждого корня через дискриминант."
+        },
+        {
+          "start": 30,
+          "end": 59.1,
+          "description": "Второй пример. После приведения обратных квадратов корней a и b к общему знаменателю числитель равен a² + b², а знаменатель равен a²b²."
+        },
+        {
+          "start": 59.5,
+          "end": 105.1,
+          "description": "По теореме Виета a + b = 8 и ab = 7. Квадрат первой суммы даёт a² + 2ab + b² = 64. Вычитая удвоенное произведение 2ab = 14, получают числитель a² + b² = 50."
+        },
+        {
+          "start": 110.9,
+          "end": 139.96,
+          "description": "Квадрат произведения корней ab = 7 даёт знаменатель a²b² = 49. Подстановка даёт дробь 50/49, то есть 1 и 1/49, вариант A."
+        },
+        {
+          "start": 143.06,
+          "end": 166.22,
+          "description": "В третьем примере сумму кубов x_1³ + x_2³ раскладывают на два множителя, x_1 + x_2 и x_1² − x_1x_2 + x_2²."
+        },
+        {
+          "start": 173.82,
+          "end": 180,
+          "description": "В третьем примере переходят к теореме Виета и получают сумму корней x_1 + x_2 = −1."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 7.0,
+          "expected": [
+            "x_1",
+            "x_2"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 7.0,
+          "end": 11.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 11.0,
+          "end": 15.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 15.0,
+          "end": 22.0,
+          "expected": [
+            "x_1",
+            "x_2"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 22.0,
+          "end": 26.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 30.0,
+          "end": 30.789473684210527,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 30.789473684210527,
+          "end": 32.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 32.0,
+          "end": 35.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 8,
+          "start": 35.0,
+          "end": 37.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 37.0,
+          "end": 40.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 40.0,
+          "end": 43.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 43.0,
+          "end": 47.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 47.0,
+          "end": 51.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 13,
+          "start": 51.0,
+          "end": 56.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 14,
+          "start": 56.0,
+          "end": 60.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 15,
+          "start": 60.0,
+          "end": 62.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 62.0,
+          "end": 64.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 17,
+          "start": 64.0,
+          "end": 69.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [
+            "a_1",
+            "x_1"
+          ],
+          "b_role": "letter"
+        },
+        {
+          "index": 18,
+          "start": 69.0,
+          "end": 75.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 19,
+          "start": 75.0,
+          "end": 77.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 20,
+          "start": 77.0,
+          "end": 82.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 82.0,
+          "end": 87.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 22,
+          "start": 87.0,
+          "end": 94.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 23,
+          "start": 94.0,
+          "end": 96.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 24,
+          "start": 96.0,
+          "end": 102.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 25,
+          "start": 102.0,
+          "end": 106.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 26,
+          "start": 106.0,
+          "end": 110.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 27,
+          "start": 110.0,
+          "end": 113.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 28,
+          "start": 113.0,
+          "end": 115.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 29,
+          "start": 115.0,
+          "end": 117.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 30,
+          "start": 117.0,
+          "end": 120.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 31,
+          "start": 120.0,
+          "end": 123.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 32,
+          "start": 123.0,
+          "end": 130.0,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 33,
+          "start": 130.0,
+          "end": 133.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 34,
+          "start": 133.0,
+          "end": 137.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 35,
+          "start": 137.0,
+          "end": 140.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 36,
+          "start": 140.0,
+          "end": 142.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 37,
+          "start": 142.0,
+          "end": 148.0,
+          "expected": [
+            "x_1",
+            "x_2"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 38,
+          "start": 148.0,
+          "end": 152.0,
+          "expected": [
+            "x_1",
+            "x_2"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 39,
+          "start": 152.0,
+          "end": 153.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 40,
+          "start": 153.0,
+          "end": 157.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 41,
+          "start": 157.0,
+          "end": 160.0,
+          "expected": [
+            "x_1",
+            "x_2"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 42,
+          "start": 160.0,
+          "end": 166.0,
+          "expected": [
+            "x_1",
+            "x_2"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 43,
+          "start": 166.0,
+          "end": 171.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 44,
+          "start": 171.0,
+          "end": 172.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 45,
+          "start": 172.0,
+          "end": 173.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 46,
+          "start": 173.0,
+          "end": 174.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 47,
+          "start": 174.0,
+          "end": 177.0,
+          "expected": [
+            "x_1",
+            "x_2"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 48,
+          "start": 177.0,
+          "end": 180.0,
+          "expected": [
+            "x_1"
+          ],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "id": "particles",
+      "title": "7 класс. Русский язык. Урок о частицах в русском языке",
+      "author": "Уроки от «Алгоритма»",
+      "url": "https://rutube.ru/video/cb0572b80bfa97cf9f3b04362d6c34af/",
+      "source_start_seconds": 250,
+      "duration": 180.0,
+      "audio_sha256": "90922ad6f82fc27da6666c332f8f4d83f0bff2aa2c22b02cffbd1cb3d4dd9f7b",
+      "lesson_sha256": "80f32329b1141d19a01165f7b1065dfeca68a30165ae8acbca6d6784bb45866c",
+      "topics": [
+        {
+          "start": 0,
+          "end": 30,
+          "description": "Отрицательные частицы могут выражать отрицание, а двойное отрицание может давать утверждение."
+        },
+        {
+          "start": 30,
+          "end": 61,
+          "description": "Частицы бывают смысловыми и формообразующими. Формообразующие частицы помогают выразить, например, условное наклонение глагола."
+        },
+        {
+          "start": 61,
+          "end": 103.34,
+          "description": "Условное наклонение описывает действие, возможное при условии. Частица бы пишется раздельно, например носил бы."
+        },
+        {
+          "start": 104.02,
+          "end": 180,
+          "description": "Повелительное наклонение выражает просьбу или приказ. Частицы да, давай, пусть и пускай позволяют выразить его при помощи дополнительного слова."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 1.4305882352941175,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 1.4305882352941175,
+          "end": 11.3404,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 11.3404,
+          "end": 20.982545454545455,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 20.982545454545455,
+          "end": 27.221176470588233,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 27.221176470588233,
+          "end": 30.454285714285714,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 30.454285714285714,
+          "end": 35.54407407407407,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 35.54407407407407,
+          "end": 38.437407407407406,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 38.437407407407406,
+          "end": 46.36064516129032,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 46.36064516129032,
+          "end": 48.53806451612903,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 48.53806451612903,
+          "end": 50.28,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 50.28,
+          "end": 54.42,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 54.42,
+          "end": 58.90862745098039,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 58.90862745098039,
+          "end": 61.11411764705882,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 61.11411764705882,
+          "end": 68.91846153846153,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 14,
+          "start": 68.91846153846153,
+          "end": 72.36461538461539,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 15,
+          "start": 72.36461538461539,
+          "end": 77.69555555555556,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 16,
+          "start": 77.69555555555556,
+          "end": 80.21510204081633,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 17,
+          "start": 80.21510204081633,
+          "end": 84.95684210526316,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 84.95684210526316,
+          "end": 90.64491803278688,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 19,
+          "start": 90.64491803278688,
+          "end": 95.16206896551724,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 20,
+          "start": 95.16206896551724,
+          "end": 100.78615384615385,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 21,
+          "start": 100.78615384615385,
+          "end": 103.34235294117647,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 22,
+          "start": 103.34235294117647,
+          "end": 104.02,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 23,
+          "start": 104.02,
+          "end": 106.9,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 24,
+          "start": 106.9,
+          "end": 111.37225806451613,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 25,
+          "start": 111.37225806451613,
+          "end": 119.01438596491228,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 26,
+          "start": 119.01438596491228,
+          "end": 123.01755102040816,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 27,
+          "start": 123.01755102040816,
+          "end": 126.9,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 28,
+          "start": 126.9,
+          "end": 133.98,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 29,
+          "start": 133.98,
+          "end": 136.14,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 30,
+          "start": 136.14,
+          "end": 140.172,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 31,
+          "start": 140.172,
+          "end": 147.32888888888888,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 32,
+          "start": 147.32888888888888,
+          "end": 154.56943396226413,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 33,
+          "start": 154.56943396226413,
+          "end": 160.039375,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 34,
+          "start": 160.039375,
+          "end": 164.62800000000001,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 35,
+          "start": 164.62800000000001,
+          "end": 168.00666666666666,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 36,
+          "start": 168.00666666666666,
+          "end": 171.564,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 37,
+          "start": 171.564,
+          "end": 180.0,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        }
+      ]
+    },
+    {
+      "id": "square-completion",
+      "title": "Урок №8.1 - Полный квадрат. Формула дискриминанта",
+      "author": "Ars_Magna | ОГЭ и ЕГЭ по математике",
+      "url": "https://rutube.ru/video/8ea011911eaf8e577cda9e15b3eaf5d6/",
+      "source_start_seconds": 290,
+      "duration": 180.0,
+      "audio_sha256": "b922f8a77918c2c619632f82bc7dc0d4c9f53e6720e86aab57d68574d57c6589",
+      "lesson_sha256": "8d8597feba604b9f391a6b0df3d09e355cc8074c4ed4854e0b7ead6de79a6167",
+      "topics": [
+        {
+          "start": 0,
+          "end": 41,
+          "description": "Квадрат суммы и квадрат разности можно читать в обратную сторону. Знак среднего члена определяет знак между слагаемыми в скобках, а квадраты крайних слагаемых положительны."
+        },
+        {
+          "start": 41,
+          "end": 64,
+          "description": "Развёртывание (5x − 3)² даёт квадрат первого, минус удвоенное произведение, плюс квадрат второго."
+        },
+        {
+          "start": 64,
+          "end": 128,
+          "description": "Чтобы свернуть полный квадрат, извлекают корни из крайних слагаемых и выбирают знак по среднему члену. В примере получаются 5x и 3, поэтому выходит (5x − 3)²."
+        },
+        {
+          "start": 128,
+          "end": 180,
+          "description": "Корней крайних слагаемых и знака недостаточно для произвольного трёхчлена. Простые примеры сворачиваются, а у трёхчлена x² + 4x − 3 свободный член не образует нужный квадрат."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 8.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 8.0,
+          "end": 12.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 12.0,
+          "end": 17.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 17.0,
+          "end": 22.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 22.0,
+          "end": 27.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 27.0,
+          "end": 32.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 32.0,
+          "end": 38.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 38.0,
+          "end": 41.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 41.0,
+          "end": 44.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 44.0,
+          "end": 47.0,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 47.0,
+          "end": 52.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 52.0,
+          "end": 61.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 61.0,
+          "end": 64.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 64.0,
+          "end": 73.0,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 14,
+          "start": 73.0,
+          "end": 79.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 15,
+          "start": 79.0,
+          "end": 81.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 81.0,
+          "end": 84.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 17,
+          "start": 84.0,
+          "end": 86.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 86.0,
+          "end": 91.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 19,
+          "start": 91.0,
+          "end": 95.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 20,
+          "start": 95.0,
+          "end": 98.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 98.0,
+          "end": 100.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 22,
+          "start": 100.0,
+          "end": 105.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 23,
+          "start": 105.0,
+          "end": 109.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 24,
+          "start": 109.0,
+          "end": 111.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 25,
+          "start": 111.0,
+          "end": 113.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 26,
+          "start": 113.0,
+          "end": 116.0,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 27,
+          "start": 116.0,
+          "end": 120.0,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 28,
+          "start": 120.0,
+          "end": 123.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 29,
+          "start": 123.0,
+          "end": 126.0,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 30,
+          "start": 126.0,
+          "end": 128.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 31,
+          "start": 128.0,
+          "end": 135.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 32,
+          "start": 135.0,
+          "end": 140.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 33,
+          "start": 140.0,
+          "end": 143.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 34,
+          "start": 143.0,
+          "end": 145.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 35,
+          "start": 145.0,
+          "end": 148.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 36,
+          "start": 148.0,
+          "end": 151.0,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 37,
+          "start": 151.0,
+          "end": 153.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 38,
+          "start": 153.0,
+          "end": 155.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 39,
+          "start": 155.0,
+          "end": 158.0,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 40,
+          "start": 158.0,
+          "end": 161.0,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 41,
+          "start": 161.0,
+          "end": 164.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 42,
+          "start": 164.0,
+          "end": 166.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 43,
+          "start": 166.0,
+          "end": 168.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 44,
+          "start": 168.0,
+          "end": 170.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 45,
+          "start": 170.0,
+          "end": 173.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 46,
+          "start": 173.0,
+          "end": 176.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 47,
+          "start": 176.0,
+          "end": 180.0,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    }
+  ]
+}
