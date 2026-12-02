@@ -1,0 +1,1295 @@
+{
+  "protocol": {
+    "sampling": "Начало и длительность зафиксированы до расшифровки, новых преподавателей искали по теме школьных формул. Включены все полностью полученные и независимо размеченные окна. Субтитры не использовались.",
+    "reference": "Разметка реплик по альтернативной расшифровке faster-whisper Small и кадрам. Первичный Whisper Base задаёт только интервалы реплик, ответы извлекателей скрыты. Буквенные метки городов, точек или заданий отдельно от формулы не считаются переменными. Регистр и индексы различаются. Сомнительные обозначения исключаются из подсчёта по указанным репликам. b_role помечает строчную b и частицу «бы» там, где их можно различить.",
+    "window_exclusions": [
+      {
+        "id": "quadratic",
+        "url": "https://rutube.ru/video/fd7aef89490cd8650baf9f46dda88686/",
+        "source_start_seconds": 8,
+        "planned_duration_seconds": 210,
+        "reason": "CDN прервал загрузку до завершения заданного окна."
+      },
+      {
+        "id": "quadratic-c",
+        "url": "https://rutube.ru/video/3d2faf6f6a682a812c291b57be147fde/",
+        "source_start_seconds": 5,
+        "planned_duration_seconds": 120,
+        "reason": "В исходное видео встроены субтитры."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "line-school",
+      "title": "Алгебра 7 класс. Линейная функция и ее график.",
+      "author": "Учимся вместе",
+      "url": "https://rutube.ru/video/000b153170af61f933b58a2d3c6f08e6/",
+      "source_start_seconds": 10,
+      "duration": 190.1001,
+      "audio_sha256": "573abbc76a01abc1768846f62b97002ec36a63be9cadc95f47b59437cb15971a",
+      "lesson_sha256": "23a7c7554a37debde87e789b892ba0d70da91f96e0d1b8f753c505ad772673c2",
+      "topics": [
+        {
+          "start": 0,
+          "end": 26.44,
+          "description": "Определение линейной функции y = kx + b, где x — независимый аргумент, y — зависимая величина, k и b — числа."
+        },
+        {
+          "start": 26.44,
+          "end": 88,
+          "description": "Подстановка x в формулу y = 2x + 3 даёт точки (0, 3) и (2, 7)."
+        },
+        {
+          "start": 88,
+          "end": 104.1,
+          "description": "График линейной функции — прямая."
+        },
+        {
+          "start": 104.1,
+          "end": 190.01,
+          "description": "Для y = 3x + 1 рассчитывают пять значений, отмечают точки на координатной плоскости и проводят прямую."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 23.48,
+          "expected": [
+            "x",
+            "y",
+            "k",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 1,
+          "start": 23.48,
+          "end": 26.44258064516129,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 26.44258064516129,
+          "end": 35.78,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 35.78,
+          "end": 57.04,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 57.04,
+          "end": 80.08,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 80.08,
+          "end": 102.28,
+          "expected": [
+            "x",
+            "y",
+            "k",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 6,
+          "start": 102.28,
+          "end": 104.09632653061225,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 104.09632653061225,
+          "end": 124.48,
+          "expected": [
+            "y"
+          ],
+          "uncertain": [
+            "Y",
+            "n"
+          ]
+        },
+        {
+          "index": 8,
+          "start": 124.48,
+          "end": 141.58,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 141.58,
+          "end": 158.82,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 158.82,
+          "end": 179.48,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 179.48,
+          "end": 190.01,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "id": "line-webinar",
+      "title": "7 класс. Алгебра. Вебинар: Линейная функция и график",
+      "author": "Уроки от «Алгоритма»",
+      "url": "https://rutube.ru/video/a97019d4f9acd971eb91af4fe056755c/",
+      "source_start_seconds": 30,
+      "duration": 185.1,
+      "audio_sha256": "4ec541e2425bef12f7491557d4f7cbdf7354e88e115cc32639a288d85389d316",
+      "lesson_sha256": "597a173d0781a06fe99f79246046b3f2c996abd30c19fd342c09a6a7bd1ed1ff",
+      "topics": [
+        {
+          "start": 0,
+          "end": 21,
+          "description": "Линейная функция и линейное уравнение — разные понятия, хотя их стандартные формы похожи."
+        },
+        {
+          "start": 21,
+          "end": 53,
+          "description": "План вебинара: определение линейной функции, её стандартный вид и зависимость графика от коэффициентов."
+        },
+        {
+          "start": 53,
+          "end": 134,
+          "description": "Мотоциклист стартует в A, а наблюдение начинается в B, после уже пройденного расстояния S₀."
+        },
+        {
+          "start": 134,
+          "end": 185,
+          "description": "Чтобы найти общий путь к C, к начальному расстоянию прибавляют путь от B до C, вычисленный как произведение скорости v на время t."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 5.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 5.0,
+          "end": 13.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 13.0,
+          "end": 18.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 18.0,
+          "end": 21.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 21.0,
+          "end": 31.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 31.0,
+          "end": 34.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 34.0,
+          "end": 42.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 42.0,
+          "end": 48.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 48.0,
+          "end": 53.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 53.0,
+          "end": 60.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 60.0,
+          "end": 68.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 68.0,
+          "end": 70.83870967741936,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 70.83870967741936,
+          "end": 79.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 79.0,
+          "end": 81.43478260869566,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 14,
+          "start": 81.43478260869566,
+          "end": 85.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 15,
+          "start": 85.0,
+          "end": 91.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 91.0,
+          "end": 94.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 17,
+          "start": 94.0,
+          "end": 95.75,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 95.75,
+          "end": 97.22368421052632,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 19,
+          "start": 97.22368421052632,
+          "end": 101.0,
+          "expected": [
+            "S_0"
+          ],
+          "uncertain": [
+            "S0"
+          ]
+        },
+        {
+          "index": 20,
+          "start": 101.0,
+          "end": 102.07865168539325,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 102.07865168539325,
+          "end": 103.29213483146067,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 22,
+          "start": 103.29213483146067,
+          "end": 107.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 23,
+          "start": 107.0,
+          "end": 110.76851851851852,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 24,
+          "start": 110.76851851851852,
+          "end": 118.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 25,
+          "start": 118.0,
+          "end": 120.18181818181819,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 26,
+          "start": 120.18181818181819,
+          "end": 125.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 27,
+          "start": 125.0,
+          "end": 129.61946902654867,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 28,
+          "start": 129.61946902654867,
+          "end": 134.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 29,
+          "start": 134.0,
+          "end": 139.67741935483872,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 30,
+          "start": 139.67741935483872,
+          "end": 145.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 31,
+          "start": 145.0,
+          "end": 152.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 32,
+          "start": 152.0,
+          "end": 154.61818181818182,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 33,
+          "start": 154.61818181818182,
+          "end": 160.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 34,
+          "start": 160.0,
+          "end": 166.0,
+          "expected": [
+            "v"
+          ],
+          "uncertain": [
+            "V"
+          ]
+        },
+        {
+          "index": 35,
+          "start": 166.0,
+          "end": 174.0,
+          "expected": [
+            "v",
+            "t"
+          ],
+          "uncertain": [
+            "V"
+          ]
+        },
+        {
+          "index": 36,
+          "start": 174.0,
+          "end": 181.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 37,
+          "start": 181.0,
+          "end": 185.0,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "id": "line-theory",
+      "title": "ВСЕ про ЛИНЕЙНЫЕ ФУНКЦИИ в математике! / Как БЫСТРО строить ГРАФИКИ ЛИНЕЙНЫХ ФУНКЦИЙ?",
+      "author": "Мир Программы",
+      "url": "https://rutube.ru/video/1d31c48e7d79fddc474956e6c6832394/",
+      "source_start_seconds": 18,
+      "duration": 195.213,
+      "audio_sha256": "b4ac9bbce634e5f8ee8fa42ead49ae4376f3e4b9de8e5d5747af7ddfadd2864a",
+      "lesson_sha256": "f53a04c8a55cf95c5054abdd0615106c37ec292fd083026a3ac6cb381a992e24",
+      "topics": [
+        {
+          "start": 0,
+          "end": 54.53,
+          "description": "Определение функции: x независимая переменная, y зависимая, одному x соответствует одно y"
+        },
+        {
+          "start": 54.53,
+          "end": 97.94,
+          "description": "Линейная функция y=kx+b, график прямая, k и b коэффициенты"
+        },
+        {
+          "start": 97.94,
+          "end": 161.82,
+          "description": "Вычисление значения функции подстановкой: для y=2x+3 при x=1 получаем 5"
+        },
+        {
+          "start": 161.82,
+          "end": 195.01,
+          "description": "Набор координат x и y даёт график, для линейной функции это прямая"
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 5.6,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 1,
+          "start": 5.6,
+          "end": 14.453333333333333,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 14.453333333333333,
+          "end": 25.0995,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 25.0995,
+          "end": 36.352,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 36.352,
+          "end": 40.09481481481482,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 40.09481481481482,
+          "end": 48.84722891566265,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 48.84722891566265,
+          "end": 54.53446808510638,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 54.53446808510638,
+          "end": 65.05422222222222,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 65.05422222222222,
+          "end": 68.37473684210526,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 68.37473684210526,
+          "end": 71.34153846153846,
+          "expected": [
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 71.34153846153846,
+          "end": 85.4740425531915,
+          "expected": [
+            "b",
+            "k",
+            "x",
+            "y"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 11,
+          "start": 85.4740425531915,
+          "end": 92.68510638297873,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 92.68510638297873,
+          "end": 97.94173913043478,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 97.94173913043478,
+          "end": 115.04,
+          "expected": [
+            "b",
+            "k",
+            "y"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 14,
+          "start": 115.04,
+          "end": 120.0125,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 15,
+          "start": 120.0125,
+          "end": 130.91358024691357,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 130.91358024691357,
+          "end": 138.5548051948052,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 17,
+          "start": 138.5548051948052,
+          "end": 144.57348314606742,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 144.57348314606742,
+          "end": 149.64651162790696,
+          "expected": [
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 19,
+          "start": 149.64651162790696,
+          "end": 155.48584269662922,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 20,
+          "start": 155.48584269662922,
+          "end": 158.13213483146066,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 158.13213483146066,
+          "end": 161.8240909090909,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 22,
+          "start": 161.8240909090909,
+          "end": 178.4618181818182,
+          "expected": [
+            "x"
+          ],
+          "uncertain": [
+            "y"
+          ]
+        },
+        {
+          "index": 23,
+          "start": 178.4618181818182,
+          "end": 185.29123595505618,
+          "expected": [
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 24,
+          "start": 185.29123595505618,
+          "end": 189.56666666666666,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 25,
+          "start": 189.56666666666666,
+          "end": 195.01,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "id": "line-demonstration",
+      "title": "ЛИНЕЙНАЯ ФУНКЦИЯ И ЕЕ ГРАФИК. Видеоурок | АЛГЕБРА 7 класс",
+      "author": "Алгебра и графики для 10 класса",
+      "url": "https://rutube.ru/video/d350a67aa8512f48675ab5edc6bfb088/",
+      "source_start_seconds": 15,
+      "duration": 180.2,
+      "audio_sha256": "59d87a83597ba3c86981f226813d3078882fdb155312f718142032e6ad34eb8d",
+      "lesson_sha256": "2e6be48de88a29ac202c1985a75a9594370db53117dfd6b3b75764ff694668e7",
+      "topics": [
+        {
+          "start": 0,
+          "end": 24.24,
+          "description": "Введение в линейную функцию как распространённую зависимость"
+        },
+        {
+          "start": 24.24,
+          "end": 81.28,
+          "description": "Расстояние от города при движении: начальные 40 км плюс 80 км за каждый час, S=80t+40"
+        },
+        {
+          "start": 81.28,
+          "end": 130.76,
+          "description": "Покупка овощей: исходная сумма равна стоимости пяти килограммов плюс остаток денег"
+        },
+        {
+          "start": 130.76,
+          "end": 179.64,
+          "description": "Общая форма y=kx+b и роль независимой переменной и двух чисел"
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 2.025274725274725,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 2.025274725274725,
+          "end": 15.107692307692307,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 15.107692307692307,
+          "end": 21.143132530120482,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 21.143132530120482,
+          "end": 24.24,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 24.24,
+          "end": 39.028837209302324,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 39.028837209302324,
+          "end": 44.972631578947365,
+          "expected": [
+            "t"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 44.972631578947365,
+          "end": 58.889230769230764,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 58.889230769230764,
+          "end": 64.64307692307692,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 64.64307692307692,
+          "end": 73.89037037037036,
+          "expected": [
+            "S",
+            "t"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 73.89037037037036,
+          "end": 81.28,
+          "expected": [
+            "S",
+            "t"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 81.28,
+          "end": 84.41191489361702,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 84.41191489361702,
+          "end": 97.15921568627451,
+          "expected": [
+            "N"
+          ],
+          "uncertain": [
+            "C",
+            "c",
+            "s",
+            "S"
+          ]
+        },
+        {
+          "index": 12,
+          "start": 97.15921568627451,
+          "end": 100.47529411764705,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 100.47529411764705,
+          "end": 115.22615384615384,
+          "expected": [
+            "n"
+          ],
+          "uncertain": [
+            "C",
+            "c",
+            "s",
+            "S"
+          ]
+        },
+        {
+          "index": 14,
+          "start": 115.22615384615384,
+          "end": 130.75574468085105,
+          "expected": [
+            "N",
+            "n"
+          ],
+          "uncertain": [
+            "C",
+            "c",
+            "s",
+            "S"
+          ]
+        },
+        {
+          "index": 15,
+          "start": 130.75574468085105,
+          "end": 137.9061224489796,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 137.9061224489796,
+          "end": 147.92000000000002,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 17,
+          "start": 147.92000000000002,
+          "end": 154.43054545454544,
+          "expected": [
+            "k",
+            "x",
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 154.43054545454544,
+          "end": 164.4,
+          "expected": [
+            "b",
+            "x"
+          ],
+          "uncertain": [
+            "k"
+          ],
+          "b_role": "letter"
+        },
+        {
+          "index": 19,
+          "start": 164.4,
+          "end": 179.64,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "id": "quadratic-b",
+      "title": "Как решать неполные квадратные уравнения. Алгебра 8 класс",
+      "author": "Математика от Баканчиковой",
+      "url": "https://rutube.ru/video/f0ab1ce15583b1e6d9e012c5ed3a1070/",
+      "source_start_seconds": 35,
+      "duration": 175.00127,
+      "audio_sha256": "0581c61d7da93e0a724334a0b4584925c5319b9e16fd6b2aac5b8864507d50fe",
+      "lesson_sha256": "e3d017cb49e88a32182445e811b09fb8be9ba5c570288a782a7a0408b8b2c9a4",
+      "topics": [
+        {
+          "start": 0,
+          "end": 32.7,
+          "description": "У неполного уравнения ax²=0 единственный корень x=0, поскольку a ненулевой"
+        },
+        {
+          "start": 32.7,
+          "end": 68.32,
+          "description": "Пример с отрицательным коэффициентом: -7x²=0, деление на -7 даёт x²=0"
+        },
+        {
+          "start": 73.82,
+          "end": 116.85,
+          "description": "Второй вид неполного уравнения ax²+bx=0, выносим общий множитель x"
+        },
+        {
+          "start": 116.85,
+          "end": 175,
+          "description": "Произведение равно нулю, если равен нулю множитель. Корни второго вида x=0 и x=-b/a"
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 1.6335000000000002,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 1.6335000000000002,
+          "end": 2.97,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 2.97,
+          "end": 8.464500000000001,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 8.464500000000001,
+          "end": 13.275,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 13.275,
+          "end": 17.8475,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 17.8475,
+          "end": 29.063,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 6,
+          "start": 29.063,
+          "end": 32.702790697674416,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 32.702790697674416,
+          "end": 39.92558139534884,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 39.92558139534884,
+          "end": 48.67857142857143,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 48.67857142857143,
+          "end": 53.67643564356436,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 53.67643564356436,
+          "end": 61.19366336633664,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 61.19366336633664,
+          "end": 66.01599999999999,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 66.01599999999999,
+          "end": 68.32,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 73.82,
+          "end": 79.21600000000001,
+          "expected": [
+            "a",
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 14,
+          "start": 79.21600000000001,
+          "end": 81.42615384615385,
+          "expected": [
+            "c"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 15,
+          "start": 81.42615384615385,
+          "end": 84.86,
+          "expected": [
+            "b",
+            "c"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 16,
+          "start": 84.86,
+          "end": 94.94831683168317,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 17,
+          "start": 94.94831683168317,
+          "end": 100.1289156626506,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 100.1289156626506,
+          "end": 104.1077108433735,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 19,
+          "start": 104.1077108433735,
+          "end": 107.36022471910113,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 20,
+          "start": 107.36022471910113,
+          "end": 109.53910112359551,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 109.53910112359551,
+          "end": 116.84556701030928,
+          "expected": [
+            "a",
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 22,
+          "start": 116.84556701030928,
+          "end": 124.95484536082473,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 23,
+          "start": 124.95484536082473,
+          "end": 127.72181818181818,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 24,
+          "start": 127.72181818181818,
+          "end": 131.84545454545454,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 25,
+          "start": 131.84545454545454,
+          "end": 136.97096774193548,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 26,
+          "start": 136.97096774193548,
+          "end": 141.4225806451613,
+          "expected": [
+            "a",
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 27,
+          "start": 141.4225806451613,
+          "end": 143.14808510638298,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 28,
+          "start": 143.14808510638298,
+          "end": 148.94255319148937,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 29,
+          "start": 148.94255319148937,
+          "end": 153.68068965517242,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 30,
+          "start": 153.68068965517242,
+          "end": 156.7096551724138,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 31,
+          "start": 156.7096551724138,
+          "end": 159.90689655172415,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 32,
+          "start": 159.90689655172415,
+          "end": 164.91636363636366,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 33,
+          "start": 164.91636363636366,
+          "end": 168.65045454545455,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 34,
+          "start": 168.65045454545455,
+          "end": 169.49363636363637,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 35,
+          "start": 169.49363636363637,
+          "end": 174.72714285714287,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 36,
+          "start": 174.72714285714287,
+          "end": 175.0,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    }
+  ]
+}
