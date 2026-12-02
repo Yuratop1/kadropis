@@ -888,12 +888,14 @@ class _Choice:
     def fill(self):
         """Represent new topics first, then maximize marginal value per budget unit."""
         while True:
-            # Reserve the cheapest complete representative (including its heading)
-            # for each remaining topic before spending spare words on a stronger cue.
+            # Reserve a representative and its heading for each remaining topic
+            # before spending spare words on details.
             minima: dict[int, int] = {}
-            if self.mode == "words" and not self.prefer_standalone:
+            if self.mode == "words":
                 for i, topic in enumerate(self.ids):
-                    if not self.counts[topic] and self.allows(i):
+                    if not self.counts[topic] and self.allows(i) and (
+                        not self.prefer_standalone or self.priorities[i] > 0
+                    ):
                         minima[topic] = min(
                             minima.get(topic, self.budget), self.cost(i)
                         )
@@ -914,15 +916,20 @@ class _Choice:
                     uncovered
                     and minima
                     and spare >= 0
+                    and self.ids[i] in minima
                     and cost - minima[self.ids[i]] > spare
                 ):
                     continue
                 # With too few words for all topics, first fit as many as possible.
                 if self.prefer_standalone:
-                    value = gain
+                    priority = self.priorities[i]
+                    # Scarce words should buy complete representatives of more topics.
+                    rank = -cost if uncovered and spare < 0 else priority
+                    new_content = not self.coverage_counts[self.coverage_ids[i]]
+                    key = (priority > 0, uncovered, new_content, rank, gain, -cost)
                 else:
                     value = -cost if uncovered and spare < 0 else gain / max(1, cost)
-                key = (self.priorities[i], uncovered, not self.coverage_counts[self.coverage_ids[i]], value, gain)
+                    key = (0, uncovered, not self.coverage_counts[self.coverage_ids[i]], value, gain)
                 if best_key is None or key > best_key:
                     best, best_key = i, key
             if best is None:
@@ -933,7 +940,7 @@ class _Choice:
         """Find improving one-for-one exchanges under the same hard constraints."""
         while True:
             best_swap = None
-            best_key = (0, 0, 0, 1e-9)
+            best_key = (0, 0, 0, 0, 1e-9) if self.prefer_standalone else (0, 0, 0, 1e-9)
             remaining = sorted(set(range(len(self.ids))) - self.selected)
             for old in sorted(self.selected):
                 self.change(old, -1)
@@ -944,8 +951,13 @@ class _Choice:
                     if self.allows(new):
                         coverage = int(not self.counts[self.ids[new]]) - int(lost_topic)
                         content = int(not self.coverage_counts[self.coverage_ids[new]]) - int(lost_content)
-                        key = (self.priorities[new] - self.priorities[old], coverage, content,
-                               self.gain(new) - old_gain)
+                        priority = self.priorities[new] - self.priorities[old]
+                        gain = self.gain(new) - old_gain
+                        if self.prefer_standalone:
+                            standalone = int(self.priorities[new] > 0) - int(self.priorities[old] > 0)
+                            key = (standalone, coverage, content, priority, gain)
+                        else:
+                            key = (priority, coverage, content, gain)
                         if key > best_key:
                             best_swap, best_key = (old, new), key
                 self.change(old, 1)
@@ -1034,6 +1046,9 @@ _RU_ARTICLE_META = re.compile(
     r"|^давайте\b[^.!?:]{0,80}\b(?:рассмотрим|разберем|проверим это|поговорим)\b"
 )
 _RU_OPEN_CLAUSE = re.compile(r"(?:[,;:]|\b(?:по отношению|к|от|из|для|потому что))\s*$")
+_RU_ARTICLE_BARE_RESULT = re.compile(
+    r"^(?:(?:и|а|но|также|тоже|тогда)\s+)*(?:рав(?:ен|на|но|ны)|получается)\s"
+)
 _RU_NAMED_DEFINITION = re.compile(
     r"^(?!(?:если|как|тут|здесь|там|это|то есть|вот|ну)\b)"
     r"(?:[\w-]+\s+){0,6}[\w-]+\s*[-—–]\s*это\s+[\w-]+"
@@ -1084,6 +1099,7 @@ def _article_priority(text, quality):
         phrase for phrase in pairwise(words) if any(len(word) > 2 and word not in _STOP for word in phrase)
     )
     if (quality == -1.0 or _RU_FRAGMENT.search(normalized) or _RU_OPEN_CLAUSE.search(normalized)
+            or _RU_ARTICLE_BARE_RESULT.match(normalized)
             or max(repeat_counts.values(), default=0) >= 3):
         return -1
     if quality == -0.28:
@@ -1269,6 +1285,16 @@ def _select(lesson, mode, budget, model, uniform, include_context):
             section_cuts = _expanded_slide_cuts(sentences, cuts, budget, neighbors, quality)
     if use_cues:
         section_cuts = _sentence_safe_cuts(sentences, section_cuts)
+    if russian_article and use_whisper:
+        # A long detected topic can contain multiple concepts worth keeping in an
+        # article. Use weaker transitions to spread its extracts within the section.
+        subtopic_threshold = 0.52 if budget < 100 else 0.48
+        article_cuts = _ranked_cuts(
+            lesson["duration"], candidates, threshold=subtopic_threshold,
+            spacing=24, edge=20, seconds_per_cut=70,
+        )
+        coverage_cuts = sorted(set(section_cuts) | set(article_cuts))
+        coverage_ids = [bisect_right(coverage_cuts, sentence["start"]) for sentence in sentences]
     max_title_words = (
         1 if mode == "words" and budget < 8 * (len(section_cuts) + 1) else 3
     )

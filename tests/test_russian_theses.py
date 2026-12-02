@@ -87,6 +87,45 @@ class RussianThesisTests(unittest.TestCase):
         self.assertEqual(section["bullets"], [rule])
         self.assertLessEqual(word_count([section]), 13)
 
+    def test_short_article_reserves_words_for_all_major_topics(self):
+        area = "Площадь круга растёт с квадратом его радиуса."
+        volume = "Объём шара растёт с кубом радиуса."
+        lesson = spoken_lesson([
+            (
+                "Равнобедренный треугольник — это треугольник, в котором две стороны имеют одну и ту же "
+                "длину, а углы, лежащие напротив этих двух сторон, равны между собой."
+            ),
+            (
+                "Равносторонний треугольник — это треугольник, у которого все три стороны имеют "
+                "одинаковую длину, а каждый внутренний угол всегда равен шестидесяти градусам."
+            ),
+            "Углы при основании равнобедренного треугольника равны.",
+            "Теперь рассмотрим площадь круга.",
+            area,
+            "Перейдём к объёму шара.",
+            volume,
+        ])
+        lesson["duration"] = 135
+        for sentence, start in zip(lesson["sentences"], (4, 17, 26, 48, 57, 91, 105), strict=True):
+            sentence.update(start=start, end=start + 4)
+
+        for budget in (55, 125):
+            with self.subTest(budget=budget):
+                result = select(lesson, "words", budget)
+                self.assertEqual(result["boundaries"], [48, 91])
+                self.assertEqual(len(result["sections"]), 3)
+                sources = [item for section in result["sections"] for item in section["bullet_sources"]]
+                self.assertIn(sources[0], lesson["sentences"][:3])
+                self.assertEqual([s["text"] for s in sources[-2:]], [area, volume])
+                self.assertEqual(sources, [s for s in lesson["sentences"] if s in sources])
+                self.assertLessEqual(word_count(result["sections"]), budget)
+
+    def test_short_article_drops_subjectless_equality(self):
+        rule = "Квадратный корень из сорока девяти равен семи."
+        lesson = spoken_lesson([rule, "Также равен 5.7."])
+        (section,) = select(lesson, "words", 55)["sections"]
+        self.assertEqual(section["bullets"], [rule])
+
     def test_short_summary_distinguishes_a_definition_from_incidental_eto(self):
         definition = "Изотопы — это атомы одного элемента с разным числом нейтронов."
         lesson = spoken_lesson([
