@@ -94,7 +94,7 @@ def compare(reference, cache, comparison, review_dir, *, topics_only=False):
     selectors = {"beta3": published_module("selection")["select"], "candidate": select}
     cases, summaries, panels, inputs = [], [], [], {}
     key = {}
-    rng = random.Random(241213)
+    rng = random.Random(f"{checksum(reference)}:{checksum(ROOT / 'selection.py')}")
     for ref in spec["lessons"]:
         directory = cache / ref["id"]
         audio, source = directory / "audio.wav", directory / "lesson.json"

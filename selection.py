@@ -893,12 +893,11 @@ class _Choice:
             minima: dict[int, int] = {}
             if self.mode == "words":
                 for i, topic in enumerate(self.ids):
-                    if not self.counts[topic] and self.allows(i) and (
+                    group = self.coverage_ids[i] if self.prefer_standalone else topic
+                    if not self.coverage_counts[group] and self.allows(i) and (
                         not self.prefer_standalone or self.priorities[i] > 0
                     ):
-                        minima[topic] = min(
-                            minima.get(topic, self.budget), self.cost(i)
-                        )
+                        minima[group] = min(minima.get(group, self.budget), self.cost(i))
             spare = self.budget - self.spent - sum(minima.values())
             best = None
             best_key = None
@@ -908,24 +907,24 @@ class _Choice:
                 if self.prefer_standalone and self.priorities[i] == 0 and self.selected:
                     continue
                 uncovered = not self.counts[self.ids[i]]
+                group = self.coverage_ids[i] if self.prefer_standalone else self.ids[i]
+                new_content = not self.coverage_counts[group]
                 gain = self.gain(i)
                 if not uncovered and gain <= 1e-10:
                     continue
                 cost = self.cost(i)
                 if (
-                    uncovered
-                    and minima
+                    new_content
                     and spare >= 0
-                    and self.ids[i] in minima
-                    and cost - minima[self.ids[i]] > spare
+                    and group in minima
+                    and cost - minima[group] > spare
                 ):
                     continue
                 # With too few words for all topics, first fit as many as possible.
                 if self.prefer_standalone:
                     priority = self.priorities[i]
                     # Scarce words should buy complete representatives of more topics.
-                    rank = -cost if uncovered and spare < 0 else priority
-                    new_content = not self.coverage_counts[self.coverage_ids[i]]
+                    rank = -cost if new_content and spare < 0 else priority
                     key = (priority > 0, uncovered, new_content, rank, gain, -cost)
                 else:
                     value = -cost if uncovered and spare < 0 else gain / max(1, cost)
@@ -1114,6 +1113,30 @@ def _article_priority(text, quality):
     return 1 if quality > 0 else 0
 
 
+_ARTICLE_SENTENCE_BREAK = re.compile(
+    r"(?<=[.!?])\s+(?=[А-ЯЁA-Z])"
+    r"|[,;]\s+(?i:(?:пойд[её]м|ид[её]м|двигаемся)\s+дальше)[,;]\s+",
+)
+
+
+def _article_extracts(sentences):
+    """Keep distinct standalone sentences with the clock of their source utterance."""
+    extracts = []
+    sources = []
+    for i, sentence in enumerate(sentences):
+        text = sentence["text"]
+        parts = _ARTICLE_SENTENCE_BREAK.split(text) if len(_WORD.findall(text)) > 12 else [text]
+        if len(parts) > 1:
+            parts = [
+                part for part in parts
+                if _article_priority(part, _russian_thesis_quality(part)) > 0
+            ]
+        for part in parts or [text]:
+            extracts.append(dict(sentence, text=part))
+            sources.append(i)
+    return extracts, sources
+
+
 def _expanded_slide_cuts(sentences, cuts, budget, neighbors, quality):
     """Split chapters at sentence starts that expose distinct, standalone details."""
     starts = [sentence["start"] for sentence in sentences]
@@ -1271,6 +1294,11 @@ def _select(lesson, mode, budget, model, uniform, include_context):
             "В уроке нет предложений." if not sentences else "Задан нулевой лимит."
         )
         return result
+    sources = sentences
+    source_ids = range(len(sources))
+    use_extracts = russian_article and lesson["transcript_source"] == "whisper"
+    if use_extracts:
+        sentences, source_ids = _article_extracts(sources)
     vectors = _vectors([s["text"] for s in sentences])
     neighbors = _similarities(sentences, vectors)
     quality = [_russian_thesis_quality(sentence["text"]) for sentence in sentences] if russian_text else []
@@ -1288,20 +1316,28 @@ def _select(lesson, mode, budget, model, uniform, include_context):
     if russian_article and use_whisper:
         # A long detected topic can contain multiple concepts worth keeping in an
         # article. Use weaker transitions to spread its extracts within the section.
-        subtopic_threshold = 0.52 if budget < 100 else 0.48
+        subtopic_threshold = 0.55 if budget < 100 else 0.51
         article_cuts = _ranked_cuts(
             lesson["duration"], candidates, threshold=subtopic_threshold,
             spacing=24, edge=20, seconds_per_cut=70,
         )
         coverage_cuts = sorted(set(section_cuts) | set(article_cuts))
+        max_span, max_parts = (50, 2) if budget < 100 else (30, 3)
+        additional_cuts = []
+        for left, right in pairwise([0, *coverage_cuts, lesson["duration"]]):
+            length = right - left
+            parts = min(max_parts, math.ceil(length / max_span))
+            additional_cuts.extend(left + length * i / parts for i in range(1, parts))
+        coverage_cuts = sorted([*coverage_cuts, *additional_cuts])
         coverage_ids = [bisect_right(coverage_cuts, sentence["start"]) for sentence in sentences]
     max_title_words = (
         1 if mode == "words" and budget < 8 * (len(section_cuts) + 1) else 3
     )
+    scores = [0.0] * len(sentences) if uniform else [_score(f, model) for f in _features(lesson)]
+    if use_extracts:
+        scores = [scores[i] for i in source_ids]
+        lesson = dict(lesson, sentences=sentences)
     topics, ids = _topics(lesson, section_cuts, vectors, uniform, max_title_words)
-    scores = (
-        [0.0] * len(ids) if uniform else [_score(f, model) for f in _features(lesson)]
-    )
     excluded = set()
     if russian or russian_article:
         scores = [score + adjustment for score, adjustment in zip(scores, quality)]
@@ -1348,7 +1384,7 @@ def _select(lesson, mode, budget, model, uniform, include_context):
                     "end": max(topic.end, max(s["end"] for s in selected)),
                     "title": title,
                     "bullets": [s["text"] for s in selected],
-                    "bullet_sources": [s.copy() for s in selected],
+                    "bullet_sources": [sources[source_ids[i]].copy() for i in members],
                     "frame": _choose_frame(topic.frames, selected),
                 }
             )

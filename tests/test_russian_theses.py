@@ -126,6 +126,18 @@ class RussianThesisTests(unittest.TestCase):
         (section,) = select(lesson, "words", 55)["sections"]
         self.assertEqual(section["bullets"], [rule])
 
+    def test_short_article_extract_preserves_full_audio_utterance(self):
+        rule = "Площадь круга растёт с квадратом его радиуса."
+        lesson = spoken_lesson([
+            f"Рассмотрим, что дальше будет на уроке. {rule} Теперь посмотрим другой пример."
+        ])
+        source = lesson["sentences"][0]
+        source["speech_variables"] = ["r"]
+        (section,) = select(lesson, "words", 12)["sections"]
+        self.assertEqual(section["bullets"], [rule])
+        self.assertEqual(section["bullet_sources"], [source])
+        self.assertLessEqual(word_count([section]), 12)
+
     def test_short_summary_distinguishes_a_definition_from_incidental_eto(self):
         definition = "Изотопы — это атомы одного элемента с разным числом нейтронов."
         lesson = spoken_lesson([
