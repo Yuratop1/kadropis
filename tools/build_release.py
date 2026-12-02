@@ -10,7 +10,7 @@ from urllib.request import urlopen
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCT = "Kadropis-0.1.0-beta.1-windows-x64"
+PRODUCT = "Kadropis-0.1.0-beta.2-windows-x64"
 PYTHON_ZIP = "python-3.14.10-embed-amd64.zip"
 PYTHON_HASH = "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
 WHEELS = {
@@ -22,7 +22,7 @@ WHEELS = {
     "xlsxwriter-3.3.4-py3-none-any.whl": "da62fecb24fdd0f003c874c86109b9e1245ae89533052745ab85a085eb2b04d7",
 }
 APP_FILES = (
-    "app.py", "studio.py", "uploads.py", "selection.py", "media_pipeline.py", "exporters.py",
+    "app.py", "studio.py", "uploads.py", "selection.py", "variables.py", "media_pipeline.py", "exporters.py",
     "tools/media/frames.py", "tools/media/speech.py", "web/app.js", "web/styles.css", "web/index.html",
     "start.cmd", "run.ps1", "setup-media.cmd", "setup-media.ps1", "requirements.txt",
     "docs/media.md", "docs/media-setup-windows.md",

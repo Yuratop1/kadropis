@@ -191,6 +191,7 @@ class Jobs:
 
     def _select(self, key, prepared, mode, budget, progress=None):
         from selection import select
+        from variables import recognize_variables
 
         lesson, material, source = prepared
         if progress:
@@ -206,6 +207,10 @@ class Jobs:
         root = (self.storage / key).resolve()
         for sec in sections:
             sec["extras"] = []
+            for source_bullet in sec.get("bullet_sources", []):
+                variables = recognize_variables(source_bullet["text"])
+                if variables:
+                    source_bullet["variables"] = variables
             frame = sec.get("frame")
             if frame:
                 path = (root / frame["path"]).resolve()

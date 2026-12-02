@@ -177,6 +177,8 @@ button.section-time, .section-time button, .section-media button { color: var(--
 .section-bullet-sources ul { margin: 8px 0 0; padding-left: 20px; }
 .section-bullet-sources li { margin: 4px 0; }
 .section-bullet-sources .section-time { display: inline-block; margin-right: 8px; }
+.source-variables { display: block; color: var(--muted); font-size: 13px; }
+.source-variables code { color: var(--ink); }
 .section-media { margin: 16px 0 0; }
 .section-media img { display: block; max-width: 100%; max-height: 280px; border-radius: 6px; object-fit: contain; }
 .section-media figcaption, .extra-source { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }

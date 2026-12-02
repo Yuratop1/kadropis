@@ -328,6 +328,11 @@ function sectionCard(section, index) {
       const time = timeControl(`${formatTime(source.start)}–${formatTime(source.end)}`, source.start);
       if (time.tagName === "BUTTON") time.setAttribute("aria-describedby", quote.id);
       item.append(time, quote);
+      if (source.variables?.length) {
+        const symbols = makeElement("span", "source-variables", "Распознаны обозначения ");
+        symbols.append(makeElement("code", "", source.variables.join(", ")));
+        item.append(symbols);
+      }
       list.append(item);
     });
     sources.append(makeElement("summary", "", "Исходные тезисы"), list);

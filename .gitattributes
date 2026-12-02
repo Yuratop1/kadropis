@@ -1,0 +1,3 @@
+# The frozen evaluation and Windows bundle verify the exact bytes of this model.
+variables.py -text
+*.pdf binary

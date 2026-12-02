@@ -111,12 +111,14 @@ class IntegrationTests(unittest.TestCase):
                 first = json.load(response)
             self.assertEqual(first["status"], "ready", first)
             self.assertEqual(first.get("selection_revision"), 1)
+            self.assert_variable_sources(first)
 
             with post(url + "/reselect", {"mode": "words", "budget": 350, "selection_revision": 1}) as response:
                 selected = json.load(response)
             self.assertEqual((selected["mode"], selected["budget"], selected["selection_revision"]),
                              ("words", 350, 2))
             self.assertEqual(selected["video_url"], first["video_url"])
+            self.assert_variable_sources(selected)
             self.assertTrue(any(s["extras"] for s in selected["sections"]))
             frame = next(s["frame"] for s in selected["sections"] if s["frame"])
             with urllib.request.urlopen(base + frame["url"]) as response:
@@ -147,13 +149,28 @@ class IntegrationTests(unittest.TestCase):
             failure.exception.close()
             payload["selection_revision"] = 2
             with post(url + "/export", payload) as response:
-                self.assertIn("Ручной тезис.".encode(), response.read())
+                article = response.read()
+                self.assertIn("Ручной тезис.".encode(), article)
+                self.assertNotIn("Распознаны обозначения".encode(), article)
+            with urllib.request.urlopen(url) as response:
+                self.assertEqual(json.load(response), selected)
             edits[0]["title"] = "слово " * 351
             with self.assertRaises(urllib.error.HTTPError) as failure:
                 post(url + "/export", payload)
             self.assertEqual(failure.exception.code, 400)
             failure.exception.close()
             extract.assert_called_once()
+
+    def assert_variable_sources(self, state):
+        marked = False
+        for section in state["sections"]:
+            sources = section["bullet_sources"]
+            self.assertEqual([source["text"] for source in sources], section["bullets"])
+            for source in sources:
+                if source["text"] == "При x = 0 получаем y = b.":
+                    self.assertEqual(source["variables"], ["x", "y", "b"])
+                    marked = True
+        self.assertTrue(marked)
 
     def test_initial_empty_selection_is_editable_and_can_be_retried(self):
         with server() as (http, base):

@@ -1,0 +1,170 @@
+{
+  "lesson": "examples/demo/video.mp4",
+  "video_sha256": "e7d3f41b334af93d45d8eff302f8ac20411f268f41283f3056de663f48c61a8a",
+  "asr": "whisper.cpp b5907, multilingual Base, ru, full video without subtitles",
+  "alignment": "Each ASR segment was mapped to the source utterance with maximum time overlap. Symbols extracted independently per segment were unioned per utterance.",
+  "model_sha256": "a04a0e50719543db7400ed0308115eec9d51ef40a82f159869c073debab63af9",
+  "rows": [
+    {
+      "start": 0.0,
+      "end": 4.221,
+      "subtitle": "График линейной функции — прямая.",
+      "gold": [],
+      "asr_segments": [
+        "График линейной функции - прямая."
+      ],
+      "from_subtitle": [],
+      "from_asr": []
+    },
+    {
+      "start": 4.471,
+      "end": 11.068,
+      "subtitle": "В формуле y = kx + b число k задаёт наклон прямой.",
+      "gold": [
+        "y",
+        "k",
+        "x",
+        "b"
+      ],
+      "asr_segments": [
+        "В формуле игрек равно x+b число коза дает наклон прямой."
+      ],
+      "from_subtitle": [
+        "y",
+        "b",
+        "k"
+      ],
+      "from_asr": [
+        "y",
+        "x",
+        "b"
+      ]
+    },
+    {
+      "start": 11.318,
+      "end": 18.54,
+      "subtitle": "Если k = 2, при увеличении x на один y увеличивается на два.",
+      "gold": [
+        "k",
+        "x",
+        "y"
+      ],
+      "asr_segments": [
+        "Если коровно двум, при увеличении x на 1 игрек увеличивается на 2."
+      ],
+      "from_subtitle": [
+        "k"
+      ],
+      "from_asr": [
+        "x"
+      ]
+    },
+    {
+      "start": 19.49,
+      "end": 25.311,
+      "subtitle": "Число b показывает, где прямая пересекает ось y.",
+      "gold": [
+        "b",
+        "y"
+      ],
+      "asr_segments": [
+        "Число бы показывает, где прямая пересекает оси игрек."
+      ],
+      "from_subtitle": [],
+      "from_asr": []
+    },
+    {
+      "start": 25.561,
+      "end": 30.192,
+      "subtitle": "При x = 0 получаем y = b.",
+      "gold": [
+        "x",
+        "y",
+        "b"
+      ],
+      "asr_segments": [
+        "Прик с равном нулю получаем игрек равно b."
+      ],
+      "from_subtitle": [
+        "x",
+        "y",
+        "b"
+      ],
+      "from_asr": [
+        "y",
+        "b"
+      ]
+    },
+    {
+      "start": 30.442,
+      "end": 39.146,
+      "subtitle": "В нашем примере b = 1, поэтому пересечение — в точке с координатами ноль и один.",
+      "gold": [
+        "b"
+      ],
+      "asr_segments": [
+        "В нашем примере бы равно 1, поэтому пересечении в точке с координатами 0 и 1."
+      ],
+      "from_subtitle": [
+        "b"
+      ],
+      "from_asr": []
+    },
+    {
+      "start": 40.096,
+      "end": 44.941,
+      "subtitle": "Для построения прямой достаточно двух точек.",
+      "gold": [],
+      "asr_segments": [
+        "Для построения прямой достаточно двух точек."
+      ],
+      "from_subtitle": [],
+      "from_asr": []
+    },
+    {
+      "start": 45.191,
+      "end": 54.522,
+      "subtitle": "При x = 0 получаем y = 1, а при x = 1 получаем y = 3.",
+      "gold": [
+        "x",
+        "y"
+      ],
+      "asr_segments": [
+        "Прик с равном нулю получаем игрек равно 1,",
+        "а Прик с равном 1 получаем игрек равно 3."
+      ],
+      "from_subtitle": [
+        "x",
+        "y"
+      ],
+      "from_asr": [
+        "y"
+      ]
+    },
+    {
+      "start": 54.772,
+      "end": 59.413,
+      "subtitle": "Отметим обе точки и проведём через них прямую.",
+      "gold": [],
+      "asr_segments": [
+        "Отметим обе точки и проведем через них прямую."
+      ],
+      "from_subtitle": [],
+      "from_asr": []
+    }
+  ],
+  "metrics": {
+    "from_asr": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 8,
+      "f1": 0.6363636363636364
+    },
+    "from_subtitle": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 5,
+      "f1": 0.8
+    }
+  }
+}

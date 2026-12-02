@@ -1,0 +1,1342 @@
+{
+  "manifest_sha256": "1346c58b972c3c32bd0e2799d1417802b2d606e5458a7df0f3729c68a8ffc590",
+  "manifest_lf_sha256": "1346c58b972c3c32bd0e2799d1417802b2d606e5458a7df0f3729c68a8ffc590",
+  "candidate_sha256": "a04a0e50719543db7400ed0308115eec9d51ef40a82f159869c073debab63af9",
+  "unit": "Unique case-sensitive symbol per utterance. Micro P/R/F1. Exact match includes negatives.",
+  "undefined_metrics": null,
+  "baselines": {
+    "beta": "No structured extraction: empty symbol set for every utterance.",
+    "explicit_latin": "(?<!\\w)[A-Za-z](?!\\w)"
+  },
+  "scores": {
+    "constructed": {
+      "beta": {
+        "utterances": 36,
+        "positive": 24,
+        "negative": 12,
+        "exact": 12,
+        "exact_match": 0.3333333333333333,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 35,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "explicit_latin": {
+        "utterances": 36,
+        "positive": 24,
+        "negative": 12,
+        "exact": 18,
+        "exact_match": 0.5,
+        "false_alarm_utterances": 4,
+        "tp": 19,
+        "fp": 8,
+        "fn": 16,
+        "precision": 0.7037037037037037,
+        "recall": 0.5428571428571428,
+        "f1": 0.6129032258064516
+      },
+      "candidate": {
+        "utterances": 36,
+        "positive": 24,
+        "negative": 12,
+        "exact": 30,
+        "exact_match": 0.8333333333333334,
+        "false_alarm_utterances": 0,
+        "tp": 30,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.9375,
+        "recall": 0.8571428571428571,
+        "f1": 0.8955223880597015
+      }
+    },
+    "natural": {
+      "beta": {
+        "utterances": 29,
+        "positive": 12,
+        "negative": 17,
+        "exact": 17,
+        "exact_match": 0.5862068965517241,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 17,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "explicit_latin": {
+        "utterances": 29,
+        "positive": 12,
+        "negative": 17,
+        "exact": 22,
+        "exact_match": 0.7586206896551724,
+        "false_alarm_utterances": 0,
+        "tp": 9,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.5294117647058824,
+        "f1": 0.6923076923076923
+      },
+      "candidate": {
+        "utterances": 29,
+        "positive": 12,
+        "negative": 17,
+        "exact": 22,
+        "exact_match": 0.7586206896551724,
+        "false_alarm_utterances": 1,
+        "tp": 12,
+        "fp": 2,
+        "fn": 5,
+        "precision": 0.8571428571428571,
+        "recall": 0.7058823529411765,
+        "f1": 0.7741935483870968
+      }
+    },
+    "all": {
+      "beta": {
+        "utterances": 65,
+        "positive": 36,
+        "negative": 29,
+        "exact": 29,
+        "exact_match": 0.4461538461538462,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 52,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "explicit_latin": {
+        "utterances": 65,
+        "positive": 36,
+        "negative": 29,
+        "exact": 40,
+        "exact_match": 0.6153846153846154,
+        "false_alarm_utterances": 4,
+        "tp": 28,
+        "fp": 8,
+        "fn": 24,
+        "precision": 0.7777777777777778,
+        "recall": 0.5384615384615384,
+        "f1": 0.6363636363636364
+      },
+      "candidate": {
+        "utterances": 65,
+        "positive": 36,
+        "negative": 29,
+        "exact": 52,
+        "exact_match": 0.8,
+        "false_alarm_utterances": 1,
+        "tp": 42,
+        "fp": 4,
+        "fn": 10,
+        "precision": 0.9130434782608695,
+        "recall": 0.8076923076923077,
+        "f1": 0.8571428571428571
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "natural-ru-angle-cpp-004",
+      "group": "natural",
+      "tags": [
+        "spoken",
+        "greek",
+        "math"
+      ],
+      "expected": [
+        "α"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "α"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-angle-cpp-018",
+      "group": "natural",
+      "tags": [
+        "math-constant",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "π"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-angle-cpp-025",
+      "group": "natural",
+      "tags": [
+        "spoken",
+        "greek",
+        "math"
+      ],
+      "expected": [
+        "β"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "β"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-angle-cpp-037",
+      "group": "natural",
+      "tags": [
+        "spoken",
+        "greek",
+        "math",
+        "multiple"
+      ],
+      "expected": [
+        "α",
+        "β"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "α"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-angle-cpp-043",
+      "group": "natural",
+      "tags": [
+        "spoken",
+        "greek",
+        "math-constant",
+        "math"
+      ],
+      "expected": [
+        "α"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "α",
+          "π"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-roots-002",
+      "group": "natural",
+      "tags": [
+        "explicit",
+        "case",
+        "math",
+        "repeat"
+      ],
+      "expected": [
+        "A"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "A"
+        ],
+        "candidate": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-roots-004",
+      "group": "natural",
+      "tags": [
+        "math-negative",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-roots-018",
+      "group": "natural",
+      "tags": [
+        "explicit",
+        "math",
+        "multiple",
+        "repeat"
+      ],
+      "expected": [
+        "a",
+        "b"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "a",
+          "b"
+        ],
+        "candidate": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-roots-025",
+      "group": "natural",
+      "tags": [
+        "math-negative",
+        "unnamed",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-roots-035",
+      "group": "natural",
+      "tags": [
+        "explicit",
+        "math",
+        "multiple",
+        "repeat"
+      ],
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "a",
+          "b",
+          "c"
+        ],
+        "candidate": [
+          "a",
+          "b",
+          "c"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-mechanics-041",
+      "group": "natural",
+      "tags": [
+        "explicit",
+        "physics",
+        "multiple",
+        "case"
+      ],
+      "expected": [
+        "S",
+        "T"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "S",
+          "T"
+        ],
+        "candidate": [
+          "S"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-mechanics-042",
+      "group": "natural",
+      "tags": [
+        "physics",
+        "unnamed",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-mechanics-050",
+      "group": "natural",
+      "tags": [
+        "physics",
+        "units",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-mechanics-055",
+      "group": "natural",
+      "tags": [
+        "physics",
+        "units",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-mechanics-087",
+      "group": "natural",
+      "tags": [
+        "explicit",
+        "physics",
+        "case"
+      ],
+      "expected": [
+        "R"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "R"
+        ],
+        "candidate": [
+          "R"
+        ]
+      }
+    },
+    {
+      "id": "natural-ru-holdout-second-dynamics-010",
+      "group": "natural",
+      "tags": [
+        "physics",
+        "unnamed",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-holdout-second-dynamics-012",
+      "group": "natural",
+      "tags": [
+        "physics",
+        "missing-designation",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-holdout-second-dynamics-019",
+      "group": "natural",
+      "tags": [
+        "nonmath",
+        "morphology-negative",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-holdout-second-diophantine-004",
+      "group": "natural",
+      "tags": [
+        "math-negative",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-holdout-second-diophantine-017",
+      "group": "natural",
+      "tags": [
+        "corrupted-token",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-holdout-second-diophantine-042",
+      "group": "natural",
+      "tags": [
+        "spoken",
+        "greek",
+        "math",
+        "repeat",
+        "asr-noise"
+      ],
+      "expected": [
+        "α"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-boundaries-2-hartley-008",
+      "group": "natural",
+      "tags": [
+        "spoken",
+        "case",
+        "designation",
+        "asr-noise"
+      ],
+      "expected": [
+        "N"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-boundaries-2-hartley-013",
+      "group": "natural",
+      "tags": [
+        "spoken",
+        "case",
+        "designation",
+        "ambiguity"
+      ],
+      "expected": [
+        "i"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-boundaries-2-hartley-043",
+      "group": "natural",
+      "tags": [
+        "orthographic-letter",
+        "nonmath",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-conditions-001",
+      "group": "natural",
+      "tags": [
+        "nonmath",
+        "latin-word",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-conditions-007",
+      "group": "natural",
+      "tags": [
+        "nonmath",
+        "latin-word",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-geo-next-conditions-009",
+      "group": "natural",
+      "tags": [
+        "math-negative",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-boundaries-final-weather-006",
+      "group": "natural",
+      "tags": [
+        "physics",
+        "unnamed",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "natural-ru-boundaries-final-weather-011",
+      "group": "natural",
+      "tags": [
+        "nonmath",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c01",
+      "group": "constructed",
+      "tags": [
+        "explicit",
+        "repeat"
+      ],
+      "expected": [
+        "x"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "c02",
+      "group": "constructed",
+      "tags": [
+        "explicit",
+        "multiple"
+      ],
+      "expected": [
+        "x",
+        "y"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "c03",
+      "group": "constructed",
+      "tags": [
+        "explicit",
+        "case",
+        "multiple"
+      ],
+      "expected": [
+        "X",
+        "x"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "X",
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "c04",
+      "group": "constructed",
+      "tags": [
+        "explicit",
+        "formula",
+        "multiple"
+      ],
+      "expected": [
+        "x",
+        "y"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "c05",
+      "group": "constructed",
+      "tags": [
+        "explicit"
+      ],
+      "expected": [
+        "k"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "k"
+        ],
+        "candidate": [
+          "k"
+        ]
+      }
+    },
+    {
+      "id": "c06",
+      "group": "constructed",
+      "tags": [
+        "spoken"
+      ],
+      "expected": [
+        "x"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "c07",
+      "group": "constructed",
+      "tags": [
+        "spoken"
+      ],
+      "expected": [
+        "y"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "c08",
+      "group": "constructed",
+      "tags": [
+        "spoken",
+        "inflected",
+        "repeat",
+        "multiple"
+      ],
+      "expected": [
+        "x",
+        "y"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "c09",
+      "group": "constructed",
+      "tags": [
+        "spoken",
+        "inflected"
+      ],
+      "expected": [
+        "y"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "group": "constructed",
+      "tags": [
+        "spoken",
+        "case",
+        "multiple"
+      ],
+      "expected": [
+        "X",
+        "x"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "X"
+        ]
+      }
+    },
+    {
+      "id": "c11",
+      "group": "constructed",
+      "tags": [
+        "explicit",
+        "spoken",
+        "multiple"
+      ],
+      "expected": [
+        "x",
+        "y"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "c12",
+      "group": "constructed",
+      "tags": [
+        "explicit",
+        "spoken",
+        "repeat"
+      ],
+      "expected": [
+        "x"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "c13",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "explicit"
+      ],
+      "expected": [
+        "m"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "m"
+        ],
+        "candidate": [
+          "m"
+        ]
+      }
+    },
+    {
+      "id": "c14",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "spoken"
+      ],
+      "expected": [
+        "m"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "m"
+        ]
+      }
+    },
+    {
+      "id": "c15",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "spoken",
+        "multiple"
+      ],
+      "expected": [
+        "v",
+        "t"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "t",
+          "v"
+        ]
+      }
+    },
+    {
+      "id": "c16",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "spoken",
+        "case"
+      ],
+      "expected": [
+        "F"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "f"
+        ]
+      }
+    },
+    {
+      "id": "c17",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "explicit",
+        "multiple"
+      ],
+      "expected": [
+        "s",
+        "t",
+        "v"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "s",
+          "t",
+          "v"
+        ],
+        "candidate": [
+          "s",
+          "t",
+          "v"
+        ]
+      }
+    },
+    {
+      "id": "c18",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "explicit",
+        "case",
+        "multiple"
+      ],
+      "expected": [
+        "T",
+        "t"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "T",
+          "t"
+        ],
+        "candidate": [
+          "T",
+          "t"
+        ]
+      }
+    },
+    {
+      "id": "c19",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "explicit",
+        "nonstandard"
+      ],
+      "expected": [
+        "q"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "q"
+        ],
+        "candidate": [
+          "q"
+        ]
+      }
+    },
+    {
+      "id": "c20",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "explicit",
+        "units",
+        "ambiguity"
+      ],
+      "expected": [
+        "v"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "m",
+          "s",
+          "v"
+        ],
+        "candidate": [
+          "v"
+        ]
+      }
+    },
+    {
+      "id": "c21",
+      "group": "constructed",
+      "tags": [
+        "spoken",
+        "greek",
+        "multiple"
+      ],
+      "expected": [
+        "α",
+        "β"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": [
+          "α",
+          "β"
+        ]
+      }
+    },
+    {
+      "id": "c22",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "unnamed",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c23",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "unnamed",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c24",
+      "group": "constructed",
+      "tags": [
+        "units",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "m"
+        ],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c25",
+      "group": "constructed",
+      "tags": [
+        "geometry_labels",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "A",
+          "B"
+        ],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c26",
+      "group": "constructed",
+      "tags": [
+        "label",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "C"
+        ],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c27",
+      "group": "constructed",
+      "tags": [
+        "metalinguistic",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c28",
+      "group": "constructed",
+      "tags": [
+        "greek",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c29",
+      "group": "constructed",
+      "tags": [
+        "acronym",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c30",
+      "group": "constructed",
+      "tags": [
+        "function_words",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c31",
+      "group": "constructed",
+      "tags": [
+        "label",
+        "ambiguity",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "C"
+        ],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c32",
+      "group": "constructed",
+      "tags": [
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c33",
+      "group": "constructed",
+      "tags": [
+        "explicit",
+        "geometry_labels",
+        "ambiguity"
+      ],
+      "expected": [
+        "y"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [
+          "A",
+          "y"
+        ],
+        "candidate": [
+          "A",
+          "y"
+        ]
+      }
+    },
+    {
+      "id": "c34",
+      "group": "constructed",
+      "tags": [
+        "physics",
+        "spoken",
+        "case",
+        "ambiguity"
+      ],
+      "expected": [
+        "a"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c35",
+      "group": "constructed",
+      "tags": [
+        "spoken",
+        "function_words",
+        "ambiguity",
+        "repeat"
+      ],
+      "expected": [
+        "a"
+      ],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    },
+    {
+      "id": "c36",
+      "group": "constructed",
+      "tags": [
+        "embedded_latin",
+        "negative"
+      ],
+      "expected": [],
+      "predictions": {
+        "beta": [],
+        "explicit_latin": [],
+        "candidate": []
+      }
+    }
+  ]
+}

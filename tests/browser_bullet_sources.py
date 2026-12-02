@@ -23,6 +23,7 @@ with sync_playwright() as playwright:
     assert page.locator("#progress-bar").evaluate("bar => bar.value") == 100
     page.wait_for_function("document.querySelector('video').readyState >= 2")
     checked_seek = False
+    checked_symbols = False
     for index, section in enumerate(sections):
         card = page.locator(".section-card").nth(index)
         sources = card.locator(".section-bullet-sources")
@@ -37,7 +38,15 @@ with sync_playwright() as playwright:
         for item_index, original in enumerate(section["bullets"]):
             item = items.nth(item_index)
             expect(item.get_by_text(original, exact=True)).to_be_visible()
-            start = section["bullet_sources"][item_index]["start"]
+            source = section["bullet_sources"][item_index]
+            annotation = item.locator(".source-variables")
+            if source.get("variables"):
+                expect(annotation).to_be_visible()
+                expect(annotation.locator("code")).to_have_text(", ".join(source["variables"]))
+                checked_symbols = True
+            else:
+                expect(annotation).to_have_count(0)
+            start = source["start"]
             if not checked_seek and start > 0:
                 seek = item.get_by_role("button", name="Перейти к", exact=False)
                 expect(seek).to_have_accessible_description(original)
@@ -50,6 +59,7 @@ with sync_playwright() as playwright:
                 expect(page.locator("video")).to_be_focused()
                 checked_seek = True
     assert checked_seek
+    assert checked_symbols
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     browser.close()
     print("Original bullet sources and keyboard seek verified on the demo video.")
