@@ -1,0 +1,619 @@
+{
+  "protocol_sha256": "cf8743e057778bf4b57900ddaf15e0fed88558e2d3e619d260b69d38acabc25c",
+  "candidate_sha256": "c8e18c52a6d650cee5cf91020577e7426376259488b660a3ab59c9c24b04e085",
+  "trained_method": "L2 logistic regression with sparse per-engine word and local character features. Vocabulary keeps features occurring in at least two training rows. Threshold and penalty selected using leave-one-lesson-out predictions inside training only.",
+  "annotation_sources": [
+    "examples/variable-live-evaluation.json",
+    "examples/variable-live-replication.json",
+    "examples/ru-dec3-reference.json"
+  ],
+  "replication_notes": "Reported scores are diagnostic. Both cohorts predate the fresh release holdout, and frozen rules were refined on them. The logistic classifier sees labels only in its training cohort. The same teacher (Баканчикова) is removed from training for each direction. The older cohort contributes five known particle-only cases. No exact normalized two-ASR-text pair occurs across splits after deduplication.",
+  "directions": {
+    "earlier_to_dec3": {
+      "train_rows": 94,
+      "test_rows": 133,
+      "train_positive": 20,
+      "test_positive": 11,
+      "train_by_lesson": {
+        "darkfox": 12,
+        "dv": 13,
+        "klok": 17,
+        "koteon": 17,
+        "kurochkina": 16,
+        "schoolmath": 8,
+        "yourmath": 11
+      },
+      "test_by_lesson": {
+        "line-demonstration": 20,
+        "line-school": 12,
+        "line-theory": 26,
+        "line-webinar": 38,
+        "quadratic-b": 37
+      },
+      "excluded_train_same_author": "bakanchikova",
+      "train_exact_cross_group_duplicates": 0,
+      "penalty": 0.2,
+      "threshold": 0.3,
+      "vocabulary": 1792,
+      "training_lolo": {
+        "utterances": 94,
+        "positive": 20,
+        "negative": 74,
+        "exact": 82,
+        "exact_match": 0.8723404255319149,
+        "false_alarm_utterances": 4,
+        "tp": 12,
+        "fp": 4,
+        "fn": 8,
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666666
+      },
+      "test": {
+        "model": {
+          "utterances": 133,
+          "positive": 11,
+          "negative": 122,
+          "exact": 123,
+          "exact_match": 0.924812030075188,
+          "false_alarm_utterances": 3,
+          "tp": 4,
+          "fp": 3,
+          "fn": 7,
+          "precision": 0.5714285714285714,
+          "recall": 0.36363636363636365,
+          "f1": 0.4444444444444444
+        },
+        "frozen_rules": {
+          "utterances": 133,
+          "positive": 11,
+          "negative": 122,
+          "exact": 128,
+          "exact_match": 0.9624060150375939,
+          "false_alarm_utterances": 2,
+          "tp": 8,
+          "fp": 2,
+          "fn": 3,
+          "precision": 0.8,
+          "recall": 0.7272727272727273,
+          "f1": 0.7619047619047619
+        }
+      },
+      "errors": [
+        {
+          "lesson": "line-demonstration",
+          "index": 17,
+          "expected": [],
+          "score": 0.333873,
+          "predictions": {
+            "model": [
+              "b"
+            ],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "line-demonstration",
+          "index": 18,
+          "expected": [
+            "b"
+          ],
+          "score": 0.138829,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "line-school",
+          "index": 0,
+          "expected": [
+            "b"
+          ],
+          "score": 0.286433,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "line-theory",
+          "index": 9,
+          "expected": [],
+          "score": 0.301589,
+          "predictions": {
+            "model": [
+              "b"
+            ],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "line-theory",
+          "index": 13,
+          "expected": [
+            "b"
+          ],
+          "score": 0.289205,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "line-webinar",
+          "index": 34,
+          "expected": [],
+          "score": 0.313984,
+          "predictions": {
+            "model": [
+              "b"
+            ],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "quadratic-b",
+          "index": 13,
+          "expected": [
+            "b"
+          ],
+          "score": 0.16624,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "quadratic-b",
+          "index": 15,
+          "expected": [
+            "b"
+          ],
+          "score": 0.140902,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "quadratic-b",
+          "index": 26,
+          "expected": [
+            "b"
+          ],
+          "score": 0.288812,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "quadratic-b",
+          "index": 33,
+          "expected": [
+            "b"
+          ],
+          "score": 0.283566,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        }
+      ],
+      "strongest_positive": [
+        "base:signal:written_b",
+        "vosk:signal:after_op",
+        "vosk:signal:by",
+        "base:signal:be_syllable",
+        "base:signal:fused_bx",
+        "base:signal:after_op"
+      ],
+      "strongest_negative": [
+        "vosk:signal:algebra",
+        "base:signal:by",
+        "base:w:если",
+        "vosk:w:в",
+        "base:w:на",
+        "vosk:w:на"
+      ]
+    },
+    "dec3_to_earlier": {
+      "train_rows": 96,
+      "test_rows": 104,
+      "train_positive": 5,
+      "test_positive": 22,
+      "train_by_lesson": {
+        "line-demonstration": 20,
+        "line-school": 12,
+        "line-theory": 26,
+        "line-webinar": 38
+      },
+      "test_by_lesson": {
+        "bakanchikova": 10,
+        "darkfox": 12,
+        "dv": 13,
+        "klok": 17,
+        "koteon": 17,
+        "kurochkina": 16,
+        "schoolmath": 8,
+        "yourmath": 11
+      },
+      "excluded_train_same_author": "quadratic-b",
+      "train_exact_cross_group_duplicates": 0,
+      "penalty": 0.2,
+      "threshold": 0.7,
+      "vocabulary": 1264,
+      "training_lolo": {
+        "utterances": 96,
+        "positive": 5,
+        "negative": 91,
+        "exact": 91,
+        "exact_match": 0.9479166666666666,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "test": {
+        "model": {
+          "utterances": 104,
+          "positive": 22,
+          "negative": 82,
+          "exact": 82,
+          "exact_match": 0.7884615384615384,
+          "false_alarm_utterances": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 22,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "frozen_rules": {
+          "utterances": 104,
+          "positive": 22,
+          "negative": 82,
+          "exact": 98,
+          "exact_match": 0.9423076923076923,
+          "false_alarm_utterances": 0,
+          "tp": 16,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.7272727272727273,
+          "f1": 0.8421052631578947
+        }
+      },
+      "errors": [
+        {
+          "lesson": "bakanchikova",
+          "index": 0,
+          "expected": [
+            "b"
+          ],
+          "score": 0.145914,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "bakanchikova",
+          "index": 6,
+          "expected": [
+            "b"
+          ],
+          "score": 0.162277,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "klok",
+          "index": 3,
+          "expected": [
+            "b"
+          ],
+          "score": 0.06329,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "index": 7,
+          "expected": [
+            "b"
+          ],
+          "score": 0.116662,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "klok",
+          "index": 12,
+          "expected": [
+            "b"
+          ],
+          "score": 0.162655,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "index": 0,
+          "expected": [
+            "b"
+          ],
+          "score": 0.156829,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "darkfox",
+          "index": 1,
+          "expected": [
+            "b"
+          ],
+          "score": 0.079761,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "koteon",
+          "index": 4,
+          "expected": [
+            "b"
+          ],
+          "score": 0.179201,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "index": 6,
+          "expected": [
+            "b"
+          ],
+          "score": 0.046901,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "koteon",
+          "index": 7,
+          "expected": [
+            "b"
+          ],
+          "score": 0.090649,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "koteon",
+          "index": 9,
+          "expected": [
+            "b"
+          ],
+          "score": 0.027628,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "koteon",
+          "index": 10,
+          "expected": [
+            "b"
+          ],
+          "score": 0.078469,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "koteon",
+          "index": 12,
+          "expected": [
+            "b"
+          ],
+          "score": 0.03544,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        },
+        {
+          "lesson": "dv",
+          "index": 0,
+          "expected": [
+            "b"
+          ],
+          "score": 0.253649,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "index": 1,
+          "expected": [
+            "b"
+          ],
+          "score": 0.201888,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "index": 2,
+          "expected": [
+            "b"
+          ],
+          "score": 0.181357,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "index": 4,
+          "expected": [
+            "b"
+          ],
+          "score": 0.138884,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "index": 5,
+          "expected": [
+            "b"
+          ],
+          "score": 0.067444,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "index": 6,
+          "expected": [
+            "b"
+          ],
+          "score": 0.165686,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "dv",
+          "index": 7,
+          "expected": [
+            "b"
+          ],
+          "score": 0.296511,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "kurochkina",
+          "index": 12,
+          "expected": [
+            "b"
+          ],
+          "score": 0.064435,
+          "predictions": {
+            "model": [],
+            "frozen_rules": [
+              "b"
+            ]
+          }
+        },
+        {
+          "lesson": "yourmath",
+          "index": 4,
+          "expected": [
+            "b"
+          ],
+          "score": 0.052754,
+          "predictions": {
+            "model": [],
+            "frozen_rules": []
+          }
+        }
+      ],
+      "strongest_positive": [
+        "base:signal:written_b",
+        "vosk:signal:after_op",
+        "vosk:signal:be_syllable",
+        "vosk:w:переменная",
+        "base:w:x",
+        "base:w:переменная"
+      ],
+      "strongest_negative": [
+        "base:w:вот",
+        "vosk:w:вот",
+        "base:w:он",
+        "vosk:w:он",
+        "base:w:2",
+        "vosk:w:два"
+      ]
+    }
+  }
+}

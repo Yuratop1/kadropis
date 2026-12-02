@@ -1,0 +1,202 @@
+{
+  "data": "examples/ru-dec3-topics-reference.json",
+  "kind": "Development / comparison of inference methods; one blinded agent; 15 topics per length",
+  "model": "cointegrated/rubert-tiny2, Vuy ONNX b30bfc9ab0662a1996b61c89c97e04dd90904d9d",
+  "onnx_sha256": "39dcd6f039c9dfa269795259cec99ca85c75a2002ba72efe186b8068a8d7ad03",
+  "sumy": "0.14.0",
+  "rows": [
+    {
+      "lesson": "atmosphere",
+      "budget": 55,
+      "method": "sumy_lexrank",
+      "covered": [
+        3,
+        4
+      ],
+      "words": 52
+    },
+    {
+      "lesson": "atmosphere",
+      "budget": 55,
+      "method": "rubert_mmr",
+      "covered": [
+        2,
+        3
+      ],
+      "words": 55
+    },
+    {
+      "lesson": "atmosphere",
+      "budget": 55,
+      "method": "beta4",
+      "covered": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "words": 53
+    },
+    {
+      "lesson": "atmosphere",
+      "budget": 125,
+      "method": "sumy_lexrank",
+      "covered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "words": 124
+    },
+    {
+      "lesson": "atmosphere",
+      "budget": 125,
+      "method": "rubert_mmr",
+      "covered": [
+        2,
+        3
+      ],
+      "words": 123
+    },
+    {
+      "lesson": "atmosphere",
+      "budget": 125,
+      "method": "beta4",
+      "covered": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "words": 124
+    },
+    {
+      "lesson": "buoyancy",
+      "budget": 55,
+      "method": "sumy_lexrank",
+      "covered": [
+        1,
+        2
+      ],
+      "words": 55
+    },
+    {
+      "lesson": "buoyancy",
+      "budget": 55,
+      "method": "rubert_mmr",
+      "covered": [
+        2
+      ],
+      "words": 55
+    },
+    {
+      "lesson": "buoyancy",
+      "budget": 55,
+      "method": "beta4",
+      "covered": [
+        4
+      ],
+      "words": 55
+    },
+    {
+      "lesson": "buoyancy",
+      "budget": 125,
+      "method": "sumy_lexrank",
+      "covered": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "words": 125
+    },
+    {
+      "lesson": "buoyancy",
+      "budget": 125,
+      "method": "rubert_mmr",
+      "covered": [
+        0,
+        1,
+        2
+      ],
+      "words": 123
+    },
+    {
+      "lesson": "buoyancy",
+      "budget": 125,
+      "method": "beta4",
+      "covered": [
+        1,
+        4
+      ],
+      "words": 125
+    },
+    {
+      "lesson": "introductory-words-alt",
+      "budget": 55,
+      "method": "sumy_lexrank",
+      "covered": [
+        2,
+        4
+      ],
+      "words": 55
+    },
+    {
+      "lesson": "introductory-words-alt",
+      "budget": 55,
+      "method": "rubert_mmr",
+      "covered": [
+        1
+      ],
+      "words": 55
+    },
+    {
+      "lesson": "introductory-words-alt",
+      "budget": 55,
+      "method": "beta4",
+      "covered": [
+        0
+      ],
+      "words": 53
+    },
+    {
+      "lesson": "introductory-words-alt",
+      "budget": 125,
+      "method": "sumy_lexrank",
+      "covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "words": 125
+    },
+    {
+      "lesson": "introductory-words-alt",
+      "budget": 125,
+      "method": "rubert_mmr",
+      "covered": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "words": 125
+    },
+    {
+      "lesson": "introductory-words-alt",
+      "budget": 125,
+      "method": "beta4",
+      "covered": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "words": 125
+    }
+  ]
+}
