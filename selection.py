@@ -1064,6 +1064,9 @@ _RU_ARTICLE_LOGISTICS = re.compile(
     r"можно\s+заметить\s+\w+\s+следств|"
     r"(?:мы\s+)?(?:тоже\s+)?(?:выпишем|изобразим|осмотрим)\b|"
     r"это\s+мы\s+\w+\s+с\s+помощью|"
+    r"может\s+быть\s+кому-то\s+известно|"
+    r"(?:я\s+надеюсь|мы\s+же\s+знаем),?\s+(?:вы\s+помните|чем\s+равно)|"
+    r"так\s+это\s+было\s+\w+\s+действие|"
     r"\w+\s+хорошо\s+видн\w*\s+в\s+следующем)"
 )
 _RU_ARTICLE_REFERENT = re.compile(
@@ -1076,7 +1079,17 @@ _RU_ARTICLE_RELATION = re.compile(
     r"больше\s+чем|пропорциональн\w+|приводит\s+к|характеризу\w*|"
     r"защища\w*\s+от|выража\w*|отлича\w*\s+от|направлен\w*\s+(?:вверх|вниз)|"
     r"уменьша\w*|увеличива\w*|раст[её]т|пада\w*|возраста\w*|снижа\w*|"
+    r"образу(?:ет|ют|ется|ются)|вызыва\w*|"
     r"мож(?:но|ем)\s+убрать|смысл\w*\s+(?:не\s+)?меня\w*)\b"
+)
+_RU_ARTICLE_CONSTRAINT = re.compile(
+    r"\b(?:не\s+всегда\s+можно|(?:необходимо|нужно)\s+проверить|"
+    r"(?:работает|выполняется|верно)\s+только\s+(?:если|при)|"
+    r"можно\s+только\s+(?:если|при))\s+(?:[\w-]+\s+){2}[\w-]+",
+    re.IGNORECASE,
+)
+_RU_ARTICLE_OPERATION_RESULT = re.compile(
+    r"\b(?:получа(?:ем|ется)|найдем|вычисл\w*)\s+(?:[-–−(]?\d|[a-z][_^=+*/])"
 )
 _RU_ARTICLE_REPORT = re.compile(
     r"\b(?:мож(?:но|ем)\s+(?:отсюда\s+)?(?:сказать|заметить|сделать\s+(?:и\s+)?вывод)|"
@@ -1132,12 +1145,19 @@ def _article_priority(text, quality):
             or _RU_ARTICLE_BARE_RESULT.match(normalized) or _RU_ARTICLE_LOGISTICS.match(normalized)
             or max(repeat_counts.values(), default=0) >= 3):
         return -1
+    if _RU_ARTICLE_CONSTRAINT.search(normalized):
+        return 3
     if quality == -0.28 or _RU_ARTICLE_REFERENT.match(normalized):
         return 0
     fact = quality == 0.20 or _RU_ARTICLE_FACT.search(normalized)
     if _RU_ARTICLE_META.search(normalized) and not re.search(r"[:—]\s*\S", normalized):
         return -1
     if _RU_NAMED_DEFINITION.search(normalized):
+        return 3
+    # A worked step earns weight when the result follows an explicit operation.
+    operation = _RU_ARTICLE_OPERATION_RESULT.search(normalized)
+    if operation and re.search(r"\b(?:корень|подкорн\w*|умнож\w*|деленн\w*|вычита\w*)\b",
+                               normalized[:operation.start()]):
         return 3
     if len(words) >= 5 and _RU_ARTICLE_RELATION.search(normalized):
         return 3
@@ -1173,6 +1193,11 @@ def _article_extracts(sentences):
                 if len(_WORD.findall(claim)) >= 5 and _article_priority(claim, _russian_thesis_quality(claim)) >= 2:
                     extract = claim
                     break
+            # A useful condition or operation can follow a verbal aside in the same ASR sentence.
+            constraint = _RU_ARTICLE_CONSTRAINT.search(extract)
+            if (constraint and constraint[0].casefold().startswith("не всегда можно")
+                    and re.search(r"[,;:]\s*$", extract[:constraint.start()])):
+                extract = extract[constraint.start():]
             extracts.append(dict(sentence, text=extract))
             sources.append(i)
     return extracts, sources

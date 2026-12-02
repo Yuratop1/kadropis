@@ -5,7 +5,11 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from tools.media.russian_variables import additional_symbols, refine_variables
+from tools.media.russian_variables import (
+    additional_symbols,
+    needs_second_pass,
+    refine_variables,
+)
 
 
 class RussianSpeechRefinementTest(unittest.TestCase):
@@ -23,6 +27,13 @@ class RussianSpeechRefinementTest(unittest.TestCase):
         self.assertEqual(additional_symbols("B и C – это коэффициенты.", ["бы и це это коэффициенты"]), [])
         self.assertEqual(additional_symbols("Пусть коэффициент А равен нулю.", ["икс плюс це равно нулю"]), [])
         self.assertEqual(additional_symbols("Привет всем!", ["икс в квадрате"]), [])
+
+    def test_two_recognizers_agree_on_root_naming_context(self):
+        primary = "Покажем через a^2"
+        self.assertTrue(needs_second_pass(primary))
+        self.assertIn("b", additional_symbols(primary, ["покажем через а и б"]))
+        self.assertNotIn("b", additional_symbols(primary, ["как бы это показать"]))
+        self.assertNotIn("b", additional_symbols("Это корни дерева", ["а и б это корни"]))
 
     def test_model_failure_leaves_primary_transcript_usable(self):
         rows = [{"start": 0.1, "end": 0.5, "text": "Б — коэффициент уравнения."}]

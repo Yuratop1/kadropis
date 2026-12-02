@@ -101,7 +101,7 @@ _CONDITIONAL_PAST = re.compile(
     r"(?:показыва|задава|обознача|характеризова|означа|меня|изменя|определя|увеличива|уменьша|помога|"
     r"станови|оста|повлия|сдвига|выража|описыва|находи|име|бы)(?:л|ла|ло|ли|лся|лась|лось|лись)"
 )
-_PREPOSITION_COMPLEMENT = re.compile(r"(?:точност|погрешност|помощ|учет|точк|начал)\w*")
+_PREPOSITION_COMPLEMENT = re.compile(r"(?:точност|погрешност|помощ|учет|точк|начал)\w*|квадрата")
 _SPOKEN_CYRILLIC_PAIR = re.compile(
     r"(?<![\w«\"])([аб])\s+(?:плюс|минус)\s+([аб]|бэ|бы|бе)(?![\w»\"])",
     re.IGNORECASE,
@@ -117,7 +117,7 @@ _SPOKEN_PAIR_END = re.compile(
     re.IGNORECASE,
 )
 _SPOKEN_COEFFICIENT = r"(?:[aаbсcхx]|бэ|бе|б)"
-_SPOKEN_FACTOR = r"(?:[aаbб][xх]|икс|[xх])"
+_SPOKEN_FACTOR = r"(?:[aаbбkк][xх]|икс|[xх])"
 _SPOKEN_POLYNOMIAL = re.compile(
     rf"(?<!\w)(?P<factor>{_SPOKEN_FACTOR})\s+(?:плюс|минус)\s+(?P<constant>{_SPOKEN_COEFFICIENT})(?!\w)",
     re.IGNORECASE,
@@ -326,6 +326,9 @@ def _enumerated_designations(words: list[str]) -> set[int]:
 def _written_factors(token: str, left: list[str], right: list[str]) -> tuple[str, ...]:
     if not _EXPRESSION_SIGN.intersection(left[-2:] + right[:1]) and not (
         left and _LEFT_RELATION.search(" ".join(left[-2:]))
+    ) and not (
+        len(left) > 0 and left[-1].isdigit()
+        and _RELATION.match(" ".join(right[2:] if right[:2] in (["у", "нас"], ["у", "меня"]) else right))
     ):
         return ()
     token = token.translate(_LOOKALIKES)
@@ -418,6 +421,8 @@ def recognize_variables(text: str, *, from_speech: bool = False) -> list[str]:
             cyrillic = bool(_CYRILLIC.fullmatch(token))
             if _WRITTEN.fullmatch(token) or cyrillic:
                 symbol = token.translate(_LOOKALIKES)
+                if from_speech and symbol == "d" and any(w.startswith("дискриминант") for w in chain(left, right)):
+                    symbol = _spoken_symbol("D", left) if not (left and _LOWERCASE.fullmatch(left[-1])) else "d"
                 equation = _written_equation(matches, i, clause)
                 if equation or (equation is False and not cyrillic and (
                     len(words) == 1 or _score(_features(left, right, symbol)) >= 0

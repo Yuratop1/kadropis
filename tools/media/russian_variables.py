@@ -26,6 +26,16 @@ _FORMULA_CUE = re.compile(
     re.IGNORECASE,
 )
 _WRITTEN_CUE = re.compile(r"[=+×÷]|\((?:[a-zа-яё])\)", re.IGNORECASE)
+_A_COEFFICIENT = r"(?:a(?:[_^]\d+)?|а[_^]\d+)"
+_PAIR_PRIMARY = re.compile(
+    rf"\b(?:через\s+{_A_COEFFICIENT}\b|{_A_COEFFICIENT}\s+(?:это\s+)?корн[ияе]\w*\b)",
+    re.IGNORECASE,
+)
+_PAIR_SECONDARY = re.compile(
+    r"\b(?:через\s+[aа]\s+и\s+(?:[bб]|бэ|бе)\b"
+    r"|[aа]\s+и\s+(?:[bб]|бэ|бе)\s+(?:это\s+)?корн[ияе]\w*\b)",
+    re.IGNORECASE,
+)
 _B_LIST = re.compile(
     r"\bбы\s+и\s+(?:цэ|це|ц|си|[cс])\s+(?:[—–-]\s*)?(?:(?:это|его|е[её]|их)\s+)?коэффициент\w*\b",
     re.IGNORECASE,
@@ -44,7 +54,7 @@ _RUSSIAN = re.compile("[а-яё]", re.IGNORECASE)
 
 
 def needs_second_pass(text: str) -> bool:
-    return bool(_FORMULA_CUE.search(text) or _WRITTEN_CUE.search(text))
+    return bool(_FORMULA_CUE.search(text) or _WRITTEN_CUE.search(text) or _PAIR_PRIMARY.search(text))
 
 
 def additional_symbols(primary: str, alternatives: list[str]) -> list[str]:
@@ -55,7 +65,11 @@ def additional_symbols(primary: str, alternatives: list[str]) -> list[str]:
     seen = {symbol.casefold() for symbol in primary_symbols}
     additions = {}
     b_evidence = _B_CONTEXT.search(primary)
+    pair_evidence = _PAIR_PRIMARY.search(primary)
     for text in alternatives:
+        if pair_evidence and "b" not in seen and _PAIR_SECONDARY.search(text):
+            additions["b"] = None
+            seen.add("b")
         # A named coefficient list or expression provides a role for the sound.
         if b_evidence:
             text = _B_LIST.sub(lambda match: "бэ" + match[0][2:], text)

@@ -161,6 +161,20 @@ class RussianThesisTests(unittest.TestCase):
         (section,) = select(lesson, "words", 12)["sections"]
         self.assertEqual(section["bullets"], [lesson["sentences"][0]["text"]])
 
+    def test_short_article_retains_the_operation_and_the_limit_of_the_method(self):
+        computation = "Из 25 извлекаем квадратный корень и получаем 5."
+        limit = "не всегда можно извлечь корень из свободного члена."
+        complete = f"С предыдущим выражением этот приём сработал, {limit}"
+        lesson = spoken_lesson([
+            "Может быть кому-то известно, но это на опережение.",
+            computation,
+            "Так это было первое действие, а потом будет второе.",
+            complete,
+        ])
+        (section,) = select(lesson, "words", 20)["sections"]
+        self.assertEqual(section["bullets"], [computation, limit])
+        self.assertEqual(section["bullet_sources"], [lesson["sentences"][1], lesson["sentences"][3]])
+
     def test_short_summary_distinguishes_a_definition_from_incidental_eto(self):
         definition = "Изотопы — это атомы одного элемента с разным числом нейтронов."
         lesson = spoken_lesson([

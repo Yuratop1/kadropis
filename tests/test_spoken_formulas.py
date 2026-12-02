@@ -48,6 +48,15 @@ class FormulaTranscripts(unittest.TestCase):
             ["y", "k", "x", "b"],
         )
 
+    def test_reads_number_and_two_factors_before_spoken_relation(self):
+        self.assertEqual(recognize_variables("Тогда 2ab у нас равно восьми.", from_speech=True), ["a", "b"])
+        self.assertEqual(recognize_variables("Взяли 2 шт.", from_speech=True), [])
+        self.assertEqual(recognize_variables("Линейная функция: y равно КX плюс B.", from_speech=True), ["y", "k", "x", "b"])
+
+    def test_distinguishes_discriminant_and_cyrillic_preposition(self):
+        self.assertEqual(recognize_variables("Найдём дискриминант d, затем вычтем с квадрата b.", from_speech=True),
+                         ["D", "b"])
+
     def test_case_and_russian_equal_sign(self):
         self.assertEqual(
             recognize_variables("Разность X и x равна нулю. Здесь а равно трём.", from_speech=True),
