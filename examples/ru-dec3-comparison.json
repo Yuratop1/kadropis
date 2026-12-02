@@ -1,0 +1,2903 @@
+{
+  "baseline_commit": "e74820b5e8e81fc8ae2769ce62fe5f7a5130b8ed",
+  "reference_sha256": "f741a6bf0b4859a6d0cd3ae06a257da0d41f38f48d6dd52715cc6f9c0d362823",
+  "inputs": {
+    "line-school": {
+      "audio_sha256": "573abbc76a01abc1768846f62b97002ec36a63be9cadc95f47b59437cb15971a",
+      "lesson_sha256": "23a7c7554a37debde87e789b892ba0d70da91f96e0d1b8f753c505ad772673c2"
+    },
+    "line-webinar": {
+      "audio_sha256": "4ec541e2425bef12f7491557d4f7cbdf7354e88e115cc32639a288d85389d316",
+      "lesson_sha256": "597a173d0781a06fe99f79246046b3f2c996abd30c19fd342c09a6a7bd1ed1ff"
+    },
+    "line-theory": {
+      "audio_sha256": "b4ac9bbce634e5f8ee8fa42ead49ae4376f3e4b9de8e5d5747af7ddfadd2864a",
+      "lesson_sha256": "f53a04c8a55cf95c5054abdd0615106c37ec292fd083026a3ac6cb381a992e24"
+    },
+    "line-demonstration": {
+      "audio_sha256": "59d87a83597ba3c86981f226813d3078882fdb155312f718142032e6ad34eb8d",
+      "lesson_sha256": "2e6be48de88a29ac202c1985a75a9594370db53117dfd6b3b75764ff694668e7"
+    },
+    "quadratic-b": {
+      "audio_sha256": "0581c61d7da93e0a724334a0b4584925c5319b9e16fd6b2aac5b8864507d50fe",
+      "lesson_sha256": "e3d017cb49e88a32182445e811b09fb8be9ba5c570288a782a7a0408b8b2c9a4"
+    }
+  },
+  "candidate_sha256": {
+    "selection.py": "6eecd6471d620527cb8ab5dbf50fcae286150026ebb2a89275818519998ddc51",
+    "variables.py": "b114b61dd961f690f08cda30aae79efb02e1924b0bf0b60ac361f433942f74b2",
+    "tools/media/russian_variables.py": "718dc474a367f666c0b42af1a2363c336e366a23bf7c4d316e50a54d3a5499a8"
+  },
+  "all_variables": {
+    "beta3": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 96,
+      "exact_match": 0.7218045112781954,
+      "false_alarm_utterances": 1,
+      "tp": 35,
+      "fp": 15,
+      "fn": 48,
+      "precision": 0.7,
+      "recall": 0.42168674698795183,
+      "f1": 0.5263157894736842
+    },
+    "candidate": {
+      "utterances": 133,
+      "positive": 45,
+      "negative": 88,
+      "exact": 101,
+      "exact_match": 0.7593984962406015,
+      "false_alarm_utterances": 1,
+      "tp": 43,
+      "fp": 16,
+      "fn": 40,
+      "precision": 0.7288135593220338,
+      "recall": 0.5180722891566265,
+      "f1": 0.6056338028169014
+    }
+  },
+  "lowercase_b": {
+    "beta3": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 123,
+      "exact_match": 0.924812030075188,
+      "false_alarm_utterances": 2,
+      "tp": 3,
+      "fp": 2,
+      "fn": 8,
+      "precision": 0.6,
+      "recall": 0.2727272727272727,
+      "f1": 0.375
+    },
+    "candidate": {
+      "utterances": 133,
+      "positive": 11,
+      "negative": 122,
+      "exact": 124,
+      "exact_match": 0.9323308270676691,
+      "false_alarm_utterances": 2,
+      "tp": 4,
+      "fp": 2,
+      "fn": 7,
+      "precision": 0.6666666666666666,
+      "recall": 0.36363636363636365,
+      "f1": 0.47058823529411764
+    }
+  },
+  "variables_per_lesson": {
+    "line-school": {
+      "beta3": {
+        "utterances": 12,
+        "positive": 8,
+        "negative": 4,
+        "exact": 7,
+        "exact_match": 0.5833333333333334,
+        "false_alarm_utterances": 0,
+        "tp": 13,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.6842105263157895,
+        "f1": 0.8125
+      },
+      "candidate": {
+        "utterances": 12,
+        "positive": 8,
+        "negative": 4,
+        "exact": 10,
+        "exact_match": 0.8333333333333334,
+        "false_alarm_utterances": 0,
+        "tp": 18,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9473684210526315,
+        "recall": 0.9473684210526315,
+        "f1": 0.9473684210526315
+      }
+    },
+    "line-webinar": {
+      "beta3": {
+        "utterances": 38,
+        "positive": 3,
+        "negative": 35,
+        "exact": 35,
+        "exact_match": 0.9210526315789473,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "candidate": {
+        "utterances": 38,
+        "positive": 3,
+        "negative": 35,
+        "exact": 35,
+        "exact_match": 0.9210526315789473,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "line-theory": {
+      "beta3": {
+        "utterances": 26,
+        "positive": 12,
+        "negative": 14,
+        "exact": 16,
+        "exact_match": 0.6153846153846154,
+        "false_alarm_utterances": 1,
+        "tp": 14,
+        "fp": 6,
+        "fn": 9,
+        "precision": 0.7,
+        "recall": 0.6086956521739131,
+        "f1": 0.6511627906976745
+      },
+      "candidate": {
+        "utterances": 26,
+        "positive": 12,
+        "negative": 14,
+        "exact": 18,
+        "exact_match": 0.6923076923076923,
+        "false_alarm_utterances": 1,
+        "tp": 17,
+        "fp": 6,
+        "fn": 6,
+        "precision": 0.7391304347826086,
+        "recall": 0.7391304347826086,
+        "f1": 0.7391304347826086
+      }
+    },
+    "line-demonstration": {
+      "beta3": {
+        "utterances": 20,
+        "positive": 8,
+        "negative": 12,
+        "exact": 13,
+        "exact_match": 0.65,
+        "false_alarm_utterances": 0,
+        "tp": 5,
+        "fp": 2,
+        "fn": 9,
+        "precision": 0.7142857142857143,
+        "recall": 0.35714285714285715,
+        "f1": 0.47619047619047616
+      },
+      "candidate": {
+        "utterances": 20,
+        "positive": 8,
+        "negative": 12,
+        "exact": 13,
+        "exact_match": 0.65,
+        "false_alarm_utterances": 0,
+        "tp": 5,
+        "fp": 2,
+        "fn": 9,
+        "precision": 0.7142857142857143,
+        "recall": 0.35714285714285715,
+        "f1": 0.47619047619047616
+      }
+    },
+    "quadratic-b": {
+      "beta3": {
+        "utterances": 37,
+        "positive": 14,
+        "negative": 23,
+        "exact": 25,
+        "exact_match": 0.6756756756756757,
+        "false_alarm_utterances": 0,
+        "tp": 3,
+        "fp": 7,
+        "fn": 20,
+        "precision": 0.3,
+        "recall": 0.13043478260869565,
+        "f1": 0.18181818181818182
+      },
+      "candidate": {
+        "utterances": 37,
+        "positive": 14,
+        "negative": 23,
+        "exact": 25,
+        "exact_match": 0.6756756756756757,
+        "false_alarm_utterances": 0,
+        "tp": 3,
+        "fp": 7,
+        "fn": 20,
+        "precision": 0.3,
+        "recall": 0.13043478260869565,
+        "f1": 0.18181818181818182
+      }
+    }
+  },
+  "particle_only": {
+    "rows": 3,
+    "false_b": {
+      "beta3": 0,
+      "candidate": 0
+    }
+  },
+  "variable_predictions": [
+    {
+      "lesson": "line-school",
+      "index": 0,
+      "expected": [
+        "b",
+        "k",
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [
+          "b",
+          "x"
+        ],
+        "candidate": [
+          "a",
+          "b",
+          "k",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 1,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 2,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 3,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 4,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 5,
+      "expected": [
+        "b",
+        "k",
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [
+          "b",
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "b",
+          "k",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 6,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 7,
+      "expected": [
+        "y"
+      ],
+      "ignored": [
+        "Y",
+        "n"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "y"
+        ],
+        "candidate": [
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 8,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 9,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 10,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "index": 11,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 0,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 1,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 2,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 3,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 4,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 5,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 6,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 7,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 8,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 9,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 10,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 11,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 12,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 13,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 14,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 15,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 16,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 17,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 18,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 19,
+      "expected": [
+        "S_0"
+      ],
+      "ignored": [
+        "S0"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 20,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 21,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 22,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 23,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 24,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 25,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 26,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 27,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 28,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 29,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 30,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 31,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 32,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 33,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 34,
+      "expected": [
+        "v"
+      ],
+      "ignored": [
+        "V"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 35,
+      "expected": [
+        "t",
+        "v"
+      ],
+      "ignored": [
+        "V"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 36,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "index": 37,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 0,
+      "expected": [],
+      "ignored": [],
+      "b_role": "particle",
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 1,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 2,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "a",
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "a",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 3,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 4,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 5,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 6,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 7,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 8,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 9,
+      "expected": [
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "b",
+          "k",
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "b",
+          "k",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 10,
+      "expected": [
+        "b",
+        "k",
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "b",
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 11,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 12,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 13,
+      "expected": [
+        "b",
+        "k",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [
+          "b",
+          "k",
+          "y"
+        ],
+        "candidate": [
+          "b",
+          "k",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 14,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 15,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 16,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 17,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 18,
+      "expected": [
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x",
+          "y"
+        ],
+        "candidate": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 19,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 20,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 21,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 22,
+      "expected": [
+        "x"
+      ],
+      "ignored": [
+        "y"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 23,
+      "expected": [
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 24,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "index": 25,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 0,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 1,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 2,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 3,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 4,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 5,
+      "expected": [
+        "t"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 6,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 7,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 8,
+      "expected": [
+        "S",
+        "t"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 9,
+      "expected": [
+        "S",
+        "t"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "S",
+          "t"
+        ],
+        "candidate": [
+          "S",
+          "t"
+        ]
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 10,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 11,
+      "expected": [
+        "N"
+      ],
+      "ignored": [
+        "C",
+        "S",
+        "c",
+        "s"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 12,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 13,
+      "expected": [
+        "n"
+      ],
+      "ignored": [
+        "C",
+        "S",
+        "c",
+        "s"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 14,
+      "expected": [
+        "N",
+        "n"
+      ],
+      "ignored": [
+        "C",
+        "S",
+        "c",
+        "s"
+      ],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "n",
+          "r"
+        ],
+        "candidate": [
+          "n",
+          "r"
+        ]
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 15,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 16,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 17,
+      "expected": [
+        "k",
+        "x",
+        "y"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "b",
+          "x"
+        ],
+        "candidate": [
+          "b",
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 18,
+      "expected": [
+        "b",
+        "x"
+      ],
+      "ignored": [
+        "k"
+      ],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "index": 19,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 0,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 1,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 2,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 3,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 4,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 5,
+      "expected": [],
+      "ignored": [],
+      "b_role": "particle",
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 6,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "X"
+        ],
+        "candidate": [
+          "X"
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 7,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "x"
+        ],
+        "candidate": [
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 8,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "X",
+          "x"
+        ],
+        "candidate": [
+          "X",
+          "x"
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 9,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 10,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 11,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 12,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 13,
+      "expected": [
+        "a",
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [
+          "X"
+        ],
+        "candidate": [
+          "X"
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 14,
+      "expected": [
+        "c"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 15,
+      "expected": [
+        "b",
+        "c"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 16,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 17,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 18,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 19,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 20,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 21,
+      "expected": [
+        "a",
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [
+          "B",
+          "X"
+        ],
+        "candidate": [
+          "B",
+          "X"
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 22,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 23,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 24,
+      "expected": [],
+      "ignored": [],
+      "b_role": "particle",
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 25,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 26,
+      "expected": [
+        "a",
+        "b",
+        "x"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 27,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 28,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 29,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 30,
+      "expected": [
+        "x"
+      ],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [
+          "X"
+        ],
+        "candidate": [
+          "X"
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 31,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 32,
+      "expected": [
+        "a",
+        "b"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 33,
+      "expected": [
+        "a",
+        "b"
+      ],
+      "ignored": [],
+      "b_role": "letter",
+      "predictions": {
+        "beta3": [
+          "B"
+        ],
+        "candidate": [
+          "B"
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 34,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 35,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "index": 36,
+      "expected": [],
+      "ignored": [],
+      "b_role": null,
+      "predictions": {
+        "beta3": [],
+        "candidate": []
+      }
+    }
+  ],
+  "summaries": [
+    {
+      "lesson": "line-school",
+      "mode": "words",
+      "budget": 55,
+      "topics": 4,
+      "candidate": {
+        "words": 48,
+        "sections": 1,
+        "source_indices": [
+          1,
+          3
+        ],
+        "covered_intervals": [
+          0,
+          1
+        ]
+      },
+      "beta3": {
+        "words": 52,
+        "sections": 1,
+        "source_indices": [
+          1,
+          3,
+          6
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "mode": "words",
+      "budget": 125,
+      "topics": 4,
+      "candidate": {
+        "words": 117,
+        "sections": 1,
+        "source_indices": [
+          0,
+          1,
+          3,
+          10
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          3
+        ]
+      },
+      "beta3": {
+        "words": 120,
+        "sections": 1,
+        "source_indices": [
+          0,
+          1,
+          2,
+          3,
+          6,
+          11
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 4,
+      "candidate": {
+        "words": 85,
+        "sections": 1,
+        "source_indices": [
+          0,
+          1,
+          3
+        ],
+        "covered_intervals": [
+          0,
+          1
+        ]
+      },
+      "beta3": {
+        "words": 113,
+        "sections": 1,
+        "source_indices": [
+          0,
+          3,
+          10
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-school",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 4,
+      "beta3": {
+        "words": 113,
+        "sections": 1,
+        "source_indices": [
+          0,
+          3,
+          10
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          3
+        ]
+      },
+      "candidate": {
+        "words": 319,
+        "sections": 8,
+        "source_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "mode": "words",
+      "budget": 55,
+      "topics": 4,
+      "candidate": {
+        "words": 50,
+        "sections": 2,
+        "source_indices": [
+          3,
+          14,
+          20,
+          22,
+          23,
+          32,
+          34
+        ],
+        "covered_intervals": [
+          0,
+          2,
+          3
+        ]
+      },
+      "beta3": {
+        "words": 55,
+        "sections": 2,
+        "source_indices": [
+          3,
+          5,
+          14,
+          16,
+          19,
+          22,
+          23,
+          32
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "mode": "words",
+      "budget": 125,
+      "topics": 4,
+      "candidate": {
+        "words": 125,
+        "sections": 2,
+        "source_indices": [
+          1,
+          3,
+          5,
+          6,
+          14,
+          16,
+          20,
+          22,
+          23,
+          26,
+          30,
+          32,
+          34,
+          35
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "beta3": {
+        "words": 125,
+        "sections": 2,
+        "source_indices": [
+          3,
+          5,
+          8,
+          13,
+          14,
+          16,
+          19,
+          22,
+          23,
+          26,
+          28,
+          30,
+          31,
+          32,
+          34,
+          35
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 4,
+      "candidate": {
+        "words": 18,
+        "sections": 1,
+        "source_indices": [
+          3,
+          23,
+          32
+        ],
+        "covered_intervals": [
+          0,
+          2,
+          3
+        ]
+      },
+      "beta3": {
+        "words": 18,
+        "sections": 1,
+        "source_indices": [
+          3,
+          23,
+          32
+        ],
+        "covered_intervals": [
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-webinar",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 4,
+      "beta3": {
+        "words": 54,
+        "sections": 2,
+        "source_indices": [
+          1,
+          3,
+          5,
+          23,
+          32,
+          34
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "candidate": {
+        "words": 235,
+        "sections": 8,
+        "source_indices": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          10,
+          13,
+          14,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          25,
+          26,
+          27,
+          30,
+          31,
+          32,
+          34,
+          35,
+          36
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "mode": "words",
+      "budget": 55,
+      "topics": 4,
+      "beta3": {
+        "words": 54,
+        "sections": 1,
+        "source_indices": [
+          4,
+          9,
+          14,
+          16
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      },
+      "candidate": {
+        "words": 52,
+        "sections": 1,
+        "source_indices": [
+          1,
+          9,
+          16
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "mode": "words",
+      "budget": 125,
+      "topics": 4,
+      "beta3": {
+        "words": 124,
+        "sections": 1,
+        "source_indices": [
+          1,
+          2,
+          4,
+          8,
+          9,
+          14,
+          16,
+          18
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      },
+      "candidate": {
+        "words": 122,
+        "sections": 1,
+        "source_indices": [
+          1,
+          2,
+          9,
+          10,
+          16,
+          18
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 4,
+      "beta3": {
+        "words": 57,
+        "sections": 1,
+        "source_indices": [
+          2,
+          9,
+          16
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      },
+      "candidate": {
+        "words": 57,
+        "sections": 1,
+        "source_indices": [
+          2,
+          9,
+          16
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "lesson": "line-theory",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 4,
+      "beta3": {
+        "words": 57,
+        "sections": 1,
+        "source_indices": [
+          2,
+          9,
+          16
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      },
+      "candidate": {
+        "words": 422,
+        "sections": 8,
+        "source_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          24,
+          25
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "mode": "words",
+      "budget": 55,
+      "topics": 4,
+      "candidate": {
+        "words": 50,
+        "sections": 1,
+        "source_indices": [
+          6,
+          9,
+          14
+        ],
+        "covered_intervals": [
+          1,
+          2
+        ]
+      },
+      "beta3": {
+        "words": 39,
+        "sections": 2,
+        "source_indices": [
+          0,
+          9,
+          12,
+          18
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "mode": "words",
+      "budget": 125,
+      "topics": 4,
+      "beta3": {
+        "words": 125,
+        "sections": 2,
+        "source_indices": [
+          0,
+          1,
+          5,
+          6,
+          7,
+          9,
+          12,
+          14,
+          17,
+          18
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "candidate": {
+        "words": 125,
+        "sections": 1,
+        "source_indices": [
+          5,
+          6,
+          7,
+          9,
+          12,
+          13,
+          14,
+          17,
+          18
+        ],
+        "covered_intervals": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 4,
+      "beta3": {
+        "words": 48,
+        "sections": 1,
+        "source_indices": [
+          9,
+          14,
+          18
+        ],
+        "covered_intervals": [
+          1,
+          2,
+          3
+        ]
+      },
+      "candidate": {
+        "words": 36,
+        "sections": 1,
+        "source_indices": [
+          0,
+          9,
+          14
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "lesson": "line-demonstration",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 4,
+      "beta3": {
+        "words": 72,
+        "sections": 2,
+        "source_indices": [
+          0,
+          1,
+          9,
+          14,
+          18
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "candidate": {
+        "words": 269,
+        "sections": 8,
+        "source_indices": [
+          0,
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "mode": "words",
+      "budget": 55,
+      "topics": 4,
+      "candidate": {
+        "words": 55,
+        "sections": 2,
+        "source_indices": [
+          6,
+          13,
+          14,
+          20,
+          22,
+          23
+        ],
+        "covered_intervals": [
+          0,
+          2,
+          3
+        ]
+      },
+      "beta3": {
+        "words": 55,
+        "sections": 2,
+        "source_indices": [
+          9,
+          11,
+          14,
+          22,
+          24,
+          29
+        ],
+        "covered_intervals": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "mode": "words",
+      "budget": 125,
+      "topics": 4,
+      "beta3": {
+        "words": 124,
+        "sections": 2,
+        "source_indices": [
+          6,
+          9,
+          10,
+          11,
+          13,
+          14,
+          16,
+          17,
+          20,
+          22,
+          24,
+          29,
+          33
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "candidate": {
+        "words": 122,
+        "sections": 2,
+        "source_indices": [
+          5,
+          6,
+          9,
+          10,
+          13,
+          14,
+          22,
+          23,
+          24,
+          28,
+          29
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "mode": "slides",
+      "budget": 1,
+      "topics": 4,
+      "candidate": {
+        "words": 37,
+        "sections": 1,
+        "source_indices": [
+          9,
+          10,
+          22
+        ],
+        "covered_intervals": [
+          1,
+          3
+        ]
+      },
+      "beta3": {
+        "words": 37,
+        "sections": 1,
+        "source_indices": [
+          9,
+          10,
+          22
+        ],
+        "covered_intervals": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "lesson": "quadratic-b",
+      "mode": "slides",
+      "budget": 8,
+      "topics": 4,
+      "candidate": {
+        "words": 240,
+        "sections": 8,
+        "source_indices": [
+          3,
+          5,
+          6,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          25,
+          26,
+          29,
+          33,
+          35
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "beta3": {
+        "words": 72,
+        "sections": 2,
+        "source_indices": [
+          6,
+          9,
+          10,
+          16,
+          22,
+          29
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

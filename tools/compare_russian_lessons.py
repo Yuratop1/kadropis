@@ -88,7 +88,7 @@ def metrics(cases):
     return {version: score(cases, version) for version in VERSIONS} if cases else {}
 
 
-def compare(reference, cache, comparison, review_dir):
+def compare(reference, cache, comparison, review_dir, *, topics_only=False):
     spec = json.loads(reference.read_bytes())
     beta_vars = published_module("variables")["recognize_variables"]
     selectors = {"beta3": published_module("selection")["select"], "candidate": select}
@@ -105,7 +105,8 @@ def compare(reference, cache, comparison, review_dir):
         for field, value in inputs[ref["id"]].items():
             if field in ref and ref[field] != value:
                 raise ValueError(f"{ref['id']}: {field} differs from the frozen reference")
-        cases.extend(collect_variables(ref, lesson, audio, beta_vars))
+        if not topics_only:
+            cases.extend(collect_variables(ref, lesson, audio, beta_vars))
         for mode, budget in LIMITS:
             details = {"lesson": ref["id"], "mode": mode, "budget": budget, "topics": len(ref["topics"])}
             for version in rng.sample(VERSIONS, len(VERSIONS)):
@@ -117,7 +118,7 @@ def compare(reference, cache, comparison, review_dir):
                     panels.append({"id": label, "topics": [t["description"] for t in ref["topics"]],
                                    "summary": text})
             summaries.append(details)
-    if not cases:
+    if not summaries or (not cases and not topics_only):
         raise ValueError("Empty reference")
     b_rows = [{"expected": sorted({"b"} & set(row["expected"])),
                "predictions": {v: sorted({"b"} & set(row["predictions"][v])) for v in VERSIONS}}
@@ -144,8 +145,9 @@ def main():
     parser.add_argument("--cache", type=Path, default=ROOT / ".local/dec3-holdout")
     parser.add_argument("--output", type=Path, default=ROOT / ".local/dec3-validation/comparison.json")
     parser.add_argument("--review-dir", type=Path, default=ROOT / ".local/dec3-validation")
+    parser.add_argument("--topics-only", action="store_true", help="Evaluate a corpus labelled only for topic coverage")
     args = parser.parse_args()
-    result = compare(args.reference, args.cache, args.output, args.review_dir)
+    result = compare(args.reference, args.cache, args.output, args.review_dir, topics_only=args.topics_only)
     print(json.dumps(result["all_variables"], indent=2))
 
 

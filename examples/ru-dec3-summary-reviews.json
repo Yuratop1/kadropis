@@ -1,0 +1,353 @@
+{
+  "algebra_rc1": {
+    "method": "Blind reading of headings and bullets against reference topic descriptions; zero-based topic indices.",
+    "summary": {
+      "55": {
+        "beta3": {
+          "possible": 20,
+          "covered": [
+            6,
+            6
+          ]
+        },
+        "candidate": {
+          "possible": 20,
+          "covered": [
+            6,
+            6
+          ]
+        }
+      },
+      "125": {
+        "beta3": {
+          "possible": 20,
+          "covered": [
+            12,
+            12
+          ]
+        },
+        "candidate": {
+          "possible": 20,
+          "covered": [
+            12,
+            12
+          ]
+        }
+      }
+    },
+    "rows": [
+      {
+        "lesson": "line-demonstration",
+        "budget": 55,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "lesson": "line-demonstration",
+        "budget": 55,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "lesson": "line-demonstration",
+        "budget": 125,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "lesson": "line-demonstration",
+        "budget": 125,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "lesson": "line-school",
+        "budget": 55,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "lesson": "line-school",
+        "budget": 55,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      {
+        "lesson": "line-school",
+        "budget": 125,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "lesson": "line-school",
+        "budget": 125,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "lesson": "line-theory",
+        "budget": 55,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "lesson": "line-theory",
+        "budget": 55,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "lesson": "line-theory",
+        "budget": 125,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "lesson": "line-theory",
+        "budget": 125,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "lesson": "line-webinar",
+        "budget": 55,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "lesson": "line-webinar",
+        "budget": 55,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "lesson": "line-webinar",
+        "budget": 125,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "lesson": "line-webinar",
+        "budget": 125,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "lesson": "quadratic-b",
+        "budget": 55,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            3
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      {
+        "lesson": "quadratic-b",
+        "budget": 55,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      {
+        "lesson": "quadratic-b",
+        "budget": 125,
+        "version": "beta3",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "lesson": "quadratic-b",
+        "budget": 125,
+        "version": "candidate",
+        "topics": 4,
+        "covered_by_reviewer": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    ]
+  }
+}
