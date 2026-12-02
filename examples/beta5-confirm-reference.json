@@ -1,0 +1,1209 @@
+{
+  "protocol": {
+    "sampling": "До сравнения зафиксированы четыре основных источника и упорядоченные резервы. Для каждого заранее выбрано одно непрерывное окно длительностью 200 секунд (180 секунд у первого резерва для линейных уравнений). Адреса проверены на повторы по опубликованным и локальным прежним корпусам. Вход — видео и звук без дорожек субтитров, проверено ffprobe и кадрами.",
+    "reference": "Для разметки использовались альтернативная пословная расшифровка faster-whisper Small и видеокадры. Whisper Base задаёт только интервалы реплик. Ответы beta.4 и кандидата скрыты. Ручного прослушивания не было. Учитываются произнесённые переменные и параметры, с регистром и индексом. Буквенные метки заданий исключены. Спорные обозначения исключаются симметрично. b_role обозначает букву b, частицу «бы» или обе роли.",
+    "window_exclusions": [
+      {
+        "id": "linear-alt",
+        "url": "https://rutube.ru/video/b617b8031f2b79b7ab84fb5034c0f18f/",
+        "source_start_seconds": 3,
+        "planned_duration_seconds": 180,
+        "reason": "Запасной источник. Основное окно этой категории прошло техническую проверку."
+      },
+      {
+        "id": "linear-alt2",
+        "url": "https://rutube.ru/video/f0e3f219d18c4bbc28bb6ad5cd5f2c6e/",
+        "source_start_seconds": 10,
+        "planned_duration_seconds": 200,
+        "reason": "Запасной источник. Основное окно этой категории прошло техническую проверку."
+      },
+      {
+        "id": "proportion-alt",
+        "url": "https://rutube.ru/video/8cefb9d0eb58e595c8304fbe37eb8a0d/",
+        "source_start_seconds": 5,
+        "planned_duration_seconds": 200,
+        "reason": "Запасной источник. Основное окно этой категории прошло техническую проверку."
+      },
+      {
+        "id": "ohm-alt",
+        "url": "https://rutube.ru/video/71b28c5f83611e726b7cec5f7e0fac01/",
+        "source_start_seconds": 8,
+        "planned_duration_seconds": 200,
+        "reason": "Запасной источник. Основное окно этой категории прошло техническую проверку."
+      },
+      {
+        "id": "climate-alt",
+        "url": "https://rutube.ru/video/d2c29afd01aa9f1aa1263f70330b78ff/",
+        "source_start_seconds": 2055,
+        "planned_duration_seconds": 200,
+        "reason": "Запасной источник. Основное окно этой категории прошло техническую проверку."
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "linear-equations",
+      "title": "Линейное уравнение с одной переменной | Алгебра 7 класс",
+      "author": "Ремонтные адаптации",
+      "url": "https://rutube.ru/video/75c4f10f1ab6302e85c12af375ea2682/",
+      "source_start_seconds": 5,
+      "duration": 200.0,
+      "audio_sha256": "0680064d6e384008602d0afd96b7c36501466bc7f097dead3f29099b57ae146b",
+      "lesson_sha256": "42a8a21f8d47410864b29ae57def6d3bb68275aca80c05802670e35560f4b848",
+      "topics": [
+        {
+          "start": 0,
+          "end": 20.06,
+          "description": "Корень уравнения — значение переменной, превращающее равенство в верное. Равносильные уравнения имеют одинаковые корни."
+        },
+        {
+          "start": 20.06,
+          "end": 84.78,
+          "description": "Линейное уравнение имеет вид ax = b. При a ≠ 0 оно называется уравнением первой степени."
+        },
+        {
+          "start": 84.78,
+          "end": 107.58,
+          "description": "Если a ≠ 0, деление обеих частей на a даёт единственный корень x = b/a."
+        },
+        {
+          "start": 107.58,
+          "end": 131.72,
+          "description": "При a = b = 0 любой x удовлетворяет равенству 0·x = 0, решений бесконечно много."
+        },
+        {
+          "start": 131.72,
+          "end": 154.28,
+          "description": "При a = 0 и b ≠ 0 равенство 0 = b ложно, решений нет."
+        },
+        {
+          "start": 154.28,
+          "end": 200,
+          "description": "При переносе слагаемого через знак равенства его знак меняют. В примере после переноса и приведения подобных выходит 3x = 3."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 5.88,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 5.88,
+          "end": 20.06,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 20.06,
+          "end": 21.76,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 21.76,
+          "end": 28.5,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 28.5,
+          "end": 38.18,
+          "expected": [
+            "a",
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 5,
+          "start": 38.18,
+          "end": 43.26,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 6,
+          "start": 43.26,
+          "end": 48.9,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 7,
+          "start": 48.9,
+          "end": 54.8,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 8,
+          "start": 54.8,
+          "end": 60.9,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 60.9,
+          "end": 63.78,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 63.78,
+          "end": 75.68,
+          "expected": [
+            "a",
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 11,
+          "start": 75.68,
+          "end": 84.78,
+          "expected": [
+            "a",
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 12,
+          "start": 84.78,
+          "end": 90.38,
+          "expected": [
+            "a",
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 13,
+          "start": 90.38,
+          "end": 93.92,
+          "expected": [
+            "a"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 14,
+          "start": 93.92,
+          "end": 104.3,
+          "expected": [
+            "a",
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 15,
+          "start": 104.3,
+          "end": 107.58,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 107.58,
+          "end": 111.24,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 17,
+          "start": 111.24,
+          "end": 116.96,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 116.96,
+          "end": 122.52,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 19,
+          "start": 122.52,
+          "end": 127.6,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 20,
+          "start": 127.6,
+          "end": 131.72,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 131.72,
+          "end": 136.1,
+          "expected": [
+            "a",
+            "b"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 22,
+          "start": 136.1,
+          "end": 141.2,
+          "expected": [
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 23,
+          "start": 141.2,
+          "end": 149.2,
+          "expected": [
+            "b",
+            "x"
+          ],
+          "uncertain": [],
+          "b_role": "letter"
+        },
+        {
+          "index": 24,
+          "start": 149.2,
+          "end": 154.28,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 25,
+          "start": 154.28,
+          "end": 157.6,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 26,
+          "start": 157.6,
+          "end": 163.2,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 27,
+          "start": 163.2,
+          "end": 173.92,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 28,
+          "start": 173.92,
+          "end": 183.92,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 29,
+          "start": 183.92,
+          "end": 189.44,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 30,
+          "start": 189.44,
+          "end": 197.84,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 31,
+          "start": 197.84,
+          "end": 200.0,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "id": "proportionality",
+      "title": "15. Прямая пропорциональность и ее график. Алгебра 7 класс",
+      "author": "Математика Без Воды",
+      "url": "https://rutube.ru/video/c582c7f0e8f4915a99e48e673f86364a/",
+      "source_start_seconds": 8,
+      "duration": 200.0,
+      "audio_sha256": "236cd7e559f69c311d153958527dc9ed4209fd0ff3dc938c7f536cc8afd32e46",
+      "lesson_sha256": "67f8c59383db4d79b32857935ad439a9f5966fbf3322557f48d6f78c8abaea93",
+      "topics": [
+        {
+          "start": 0,
+          "end": 20.93,
+          "description": "Прямая пропорциональность имеет вид y = kx, где k — ненулевой коэффициент, x — аргумент, y — значение функции."
+        },
+        {
+          "start": 20.93,
+          "end": 64.45,
+          "description": "Выражение y = −5x задаёт прямую пропорциональность. В y = 5x² переменная во второй степени, поэтому это уже другая функция."
+        },
+        {
+          "start": 64.45,
+          "end": 105.71,
+          "description": "Дробь x/5 можно представить как (1/5)x. Прибавление свободного слагаемого, как в y = x + 5, нарушает прямую пропорциональность."
+        },
+        {
+          "start": 105.71,
+          "end": 159.08,
+          "description": "В формулах y = x и y = −x коэффициенты равны 1 и −1 соответственно. Обе зависимости — прямые пропорциональности."
+        },
+        {
+          "start": 172.04,
+          "end": 199.99,
+          "description": "График прямой пропорциональности — прямая. Для построения достаточно двух точек, которые можно получить из таблицы аргументов и значений функции."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 3.7560975609756095,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 3.7560975609756095,
+          "end": 20.9296,
+          "expected": [
+            "y",
+            "k",
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 20.9296,
+          "end": 29.321176470588235,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 29.321176470588235,
+          "end": 31.04274509803922,
+          "expected": [
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 31.04274509803922,
+          "end": 36.822105263157894,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 36.822105263157894,
+          "end": 45.370943396226416,
+          "expected": [
+            "x",
+            "y",
+            "k"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 45.370943396226416,
+          "end": 48.213584905660376,
+          "expected": [
+            "y",
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 48.213584905660376,
+          "end": 50.689433962264154,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 50.689433962264154,
+          "end": 64.44923076923077,
+          "expected": [
+            "y",
+            "k",
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 64.44923076923077,
+          "end": 66.99318681318681,
+          "expected": [
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 66.99318681318681,
+          "end": 72.08133333333333,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 72.08133333333333,
+          "end": 81.3691489361702,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 81.3691489361702,
+          "end": 86.76574468085107,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 86.76574468085107,
+          "end": 94.23153846153846,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 14,
+          "start": 94.23153846153846,
+          "end": 105.71000000000001,
+          "expected": [
+            "y",
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 15,
+          "start": 105.71000000000001,
+          "end": 108.63096774193549,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 108.63096774193549,
+          "end": 113.56645161290324,
+          "expected": [
+            "y",
+            "x",
+            "k"
+          ],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 17,
+          "start": 113.56645161290324,
+          "end": 135.68,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 135.68,
+          "end": 141.5535632183908,
+          "expected": [
+            "y",
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 19,
+          "start": 141.5535632183908,
+          "end": 145.75846153846155,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 20,
+          "start": 145.75846153846155,
+          "end": 152.32536082474226,
+          "expected": [
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 152.32536082474226,
+          "end": 159.08,
+          "expected": [
+            "x",
+            "k"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 22,
+          "start": 159.08,
+          "end": 167.6790243902439,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 23,
+          "start": 167.6790243902439,
+          "end": 170.80439024390245,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 24,
+          "start": 170.80439024390245,
+          "end": 172.04,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 25,
+          "start": 172.04,
+          "end": 178.8694382022472,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 26,
+          "start": 178.8694382022472,
+          "end": 180.99303370786518,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 27,
+          "start": 180.99303370786518,
+          "end": 185.14442105263157,
+          "expected": [
+            "y"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 28,
+          "start": 185.14442105263157,
+          "end": 187.69263157894736,
+          "expected": [
+            "x"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 29,
+          "start": 187.69263157894736,
+          "end": 189.3414736842105,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 30,
+          "start": 189.3414736842105,
+          "end": 199.99,
+          "expected": [
+            "x"
+          ],
+          "uncertain": [
+            "y"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ohm",
+      "title": "Закон Ома для участка цепи | Физика, 8 класс",
+      "author": "Домашняя школа Фоксфорда",
+      "url": "https://rutube.ru/video/ce21a16d78e26c98eeda21ec353013cd/",
+      "source_start_seconds": 10,
+      "duration": 200.0,
+      "audio_sha256": "8185e4458f646e4ce91bc28a99aae1436943cb587ab8d70c842fb75c5dc39f16",
+      "lesson_sha256": "f7559c9ff2619764172d8c08adcc621561f0da6682cd8a9acbf39e6032315a02",
+      "topics": [
+        {
+          "start": 0,
+          "end": 47.33,
+          "description": "Сопротивление проводника можно вычислить по R = ρl/S, если известны материал, длина и сечение. У лампочки эти данные часто неизвестны, зато указаны ток и напряжение."
+        },
+        {
+          "start": 47.33,
+          "end": 108.95,
+          "description": "В эксперименте с реостатом амперметр подключают последовательно, а вольтметр — параллельно реостату."
+        },
+        {
+          "start": 108.95,
+          "end": 161.31,
+          "description": "При постоянном сопротивлении сила тока прямо пропорциональна напряжению. Если напряжение возрастает в несколько раз, ток возрастает во столько же."
+        },
+        {
+          "start": 161.31,
+          "end": 200,
+          "description": "При постоянном напряжении увеличение сопротивления реостата уменьшает силу тока."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 0.44999999999999996,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 0.44999999999999996,
+          "end": 12.765283018867924,
+          "expected": [
+            "R",
+            "ρ",
+            "l",
+            "S"
+          ],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 12.765283018867924,
+          "end": 27.85381818181818,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 27.85381818181818,
+          "end": 39.53019607843137,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 39.53019607843137,
+          "end": 46.08,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 46.08,
+          "end": 47.33176470588235,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 47.33176470588235,
+          "end": 55.9121568627451,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 55.9121568627451,
+          "end": 64.39148936170213,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 64.39148936170213,
+          "end": 66.72,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 66.72,
+          "end": 69.36150943396227,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 69.36150943396227,
+          "end": 78.6119298245614,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 78.6119298245614,
+          "end": 87.8,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 87.8,
+          "end": 92.80135593220339,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 92.80135593220339,
+          "end": 108.9536,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 14,
+          "start": 108.9536,
+          "end": 118.17333333333333,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 15,
+          "start": 118.17333333333333,
+          "end": 137.43547169811322,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 137.43547169811322,
+          "end": 145.816,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 17,
+          "start": 145.816,
+          "end": 148.82999999999998,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 148.82999999999998,
+          "end": 161.30736842105264,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 19,
+          "start": 161.30736842105264,
+          "end": 168.0589090909091,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 20,
+          "start": 168.0589090909091,
+          "end": 176.15018867924528,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 176.15018867924528,
+          "end": 182.7278431372549,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 22,
+          "start": 182.7278431372549,
+          "end": 192.4569230769231,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 23,
+          "start": 192.4569230769231,
+          "end": 200.0,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "id": "climate",
+      "title": "Влияние океана и рельефа суши на климат. Видеоурок 18. География 6 класс",
+      "author": "onlineschool",
+      "url": "https://rutube.ru/video/e3c47e6298d737399db65446b6f1375c/",
+      "source_start_seconds": 170,
+      "duration": 200.0,
+      "audio_sha256": "3e23fd06f20a8b2395c02d5ffcb2540b88e9d2ffb998163cdb7cf48a4c8f37cd",
+      "lesson_sha256": "e982bfb11d617b9aa855bd532d03257f086e512e00f9aa4fbe391a631390b7d1",
+      "topics": [
+        {
+          "start": 0,
+          "end": 49.28,
+          "description": "Континентальность климата в умеренных широтах России растёт с запада на восток и по мере удаления от побережья."
+        },
+        {
+          "start": 49.28,
+          "end": 85.44,
+          "description": "Течения бывают тёплыми и холодными. Гольфстрим относится к тёплым, течение Западных Ветров — к холодным."
+        },
+        {
+          "start": 85.44,
+          "end": 127.04,
+          "description": "Тёплые течения переносят тёплую воду к полюсам и согревают берега. Холодные течения переносят холодную воду к экватору и охлаждают берега."
+        },
+        {
+          "start": 127.04,
+          "end": 166.76,
+          "description": "Тёплое течение согревает воду у Мурманска, поэтому порт остаётся незамерзающим круглый год."
+        },
+        {
+          "start": 166.76,
+          "end": 200,
+          "description": "Перуанское течение охлаждает побережье Южной Америки и влияет на осадки. С этим связано образование сухой пустыни Атакама."
+        }
+      ],
+      "rows": [
+        {
+          "index": 0,
+          "start": 0.0,
+          "end": 6.0,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 1,
+          "start": 6.0,
+          "end": 8.88,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 2,
+          "start": 8.88,
+          "end": 13.44,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 3,
+          "start": 13.44,
+          "end": 20.04,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 4,
+          "start": 20.04,
+          "end": 25.24,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 5,
+          "start": 25.24,
+          "end": 27.56,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 6,
+          "start": 27.56,
+          "end": 36.68,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 7,
+          "start": 36.68,
+          "end": 41.84,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 8,
+          "start": 41.84,
+          "end": 49.28,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 9,
+          "start": 49.28,
+          "end": 52.36,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 10,
+          "start": 52.36,
+          "end": 55.16,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 11,
+          "start": 55.16,
+          "end": 58.2,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 12,
+          "start": 58.2,
+          "end": 61.64,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 13,
+          "start": 61.64,
+          "end": 65.44,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 14,
+          "start": 65.44,
+          "end": 71.96,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 15,
+          "start": 71.96,
+          "end": 76.56,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 16,
+          "start": 76.56,
+          "end": 81.84,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 17,
+          "start": 81.84,
+          "end": 85.44,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 18,
+          "start": 85.44,
+          "end": 89.4,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 19,
+          "start": 89.4,
+          "end": 93.76,
+          "expected": [],
+          "uncertain": [],
+          "b_role": "particle"
+        },
+        {
+          "index": 20,
+          "start": 93.76,
+          "end": 105.24,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 21,
+          "start": 105.24,
+          "end": 107.04,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 22,
+          "start": 107.04,
+          "end": 110.72,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 23,
+          "start": 110.72,
+          "end": 113.44,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 24,
+          "start": 113.44,
+          "end": 118.04,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 25,
+          "start": 118.04,
+          "end": 127.04,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 26,
+          "start": 127.04,
+          "end": 130.88,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 27,
+          "start": 130.88,
+          "end": 133.88,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 28,
+          "start": 133.88,
+          "end": 143.24,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 29,
+          "start": 143.24,
+          "end": 144.88,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 30,
+          "start": 144.88,
+          "end": 160.36,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 31,
+          "start": 160.36,
+          "end": 163.8,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 32,
+          "start": 163.8,
+          "end": 166.76,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 33,
+          "start": 166.76,
+          "end": 175.52,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 34,
+          "start": 175.52,
+          "end": 182.96,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 35,
+          "start": 182.96,
+          "end": 185.84,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 36,
+          "start": 185.84,
+          "end": 188.72,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 37,
+          "start": 188.72,
+          "end": 194.4,
+          "expected": [],
+          "uncertain": []
+        },
+        {
+          "index": 38,
+          "start": 194.4,
+          "end": 200.0,
+          "expected": [],
+          "uncertain": []
+        }
+      ]
+    }
+  ]
+}
