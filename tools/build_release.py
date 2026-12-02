@@ -11,7 +11,7 @@ from urllib.request import urlopen
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-PRODUCT = "Kadropis-0.1.0-beta.4-preview.1-windows-x64"
+PRODUCT = "Kadropis-0.1.0-beta.4-rc.1-windows-x64"
 PYTHON_ZIP = "python-3.14.10-embed-amd64.zip"
 PYTHON_HASH = "90905e64a840557d8c1bc4f5b74db3d7ee85e3ffb217611cac1c7813acea4159"
 WHEELS = {
