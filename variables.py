@@ -21,7 +21,7 @@ _NON_MATH = re.compile(
 
 # Letter names that coincide with frequent Russian function words (а, в, и, о, у, я)
 # are intentionally absent. Written forms still work, including Cyrillic lookalikes.
-_ALIASES = {}
+_ALIASES: dict[str, str] = {}
 for _symbol, _forms in {
     "x": "икс икса иксу иксом иксе иксы иксов",
     "y": "игрек игрека игреку игреком игреке игреки игреков",
