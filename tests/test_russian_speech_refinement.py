@@ -34,6 +34,18 @@ class RussianSpeechRefinementTest(unittest.TestCase):
         self.assertIn("b", additional_symbols(primary, ["покажем через а и б"]))
         self.assertNotIn("b", additional_symbols(primary, ["как бы это показать"]))
         self.assertNotIn("b", additional_symbols("Это корни дерева", ["а и б это корни"]))
+        self.assertIn("b", additional_symbols("Обозначим корни через а", ["обозначим корни через а и бэ"]))
+        self.assertIn("b", additional_symbols("Это a² — корни.", ["а и бэ это корни"]))
+
+    def test_letter_names_without_root_naming_context_do_not_add_b(self):
+        examples = [
+            ("Проехали через A на карте.", "проехали через а и бэ на карте"),
+            ("Проведём прямую через A и B.", "проведём прямую через а и бэ"),
+        ]
+        for primary, secondary in examples:
+            with self.subTest(primary=primary):
+                self.assertFalse(needs_second_pass(primary))
+                self.assertNotIn("b", additional_symbols(primary, [secondary]))
 
     def test_model_failure_leaves_primary_transcript_usable(self):
         rows = [{"start": 0.1, "end": 0.5, "text": "Б — коэффициент уравнения."}]

@@ -1091,9 +1091,10 @@ _RU_ARTICLE_CONSTRAINT = re.compile(
 _RU_ARTICLE_OPERATION_RESULT = re.compile(
     r"\b(?:получа(?:ем|ется)|найдем|вычисл\w*)\s+(?:[-–−(]?\d|[a-z][_^=+*/])"
 )
-_RU_ARTICLE_REPORT = re.compile(
-    r"\b(?:мож(?:но|ем)\s+(?:отсюда\s+)?(?:сказать|заметить|сделать\s+(?:и\s+)?вывод)|"
-    r"(?:в\s+итоге\s+)?(?:мы\s+)?получаем)\s*,\s*что\s+",
+_RU_ARTICLE_LEAD = re.compile(
+    r"^\s*(?:(?:(?:таким образом|итак|в итоге|следовательно)\s*,?\s+)?(?:мы\s+)?"
+    r"(?:мож(?:но|ем)\s+(?:отсюда\s+)?(?:сказать|заметить|сделать\s+(?:и\s+)?вывод)|"
+    r"получаем)\s*,\s*что\s+|(?:обратите внимание|запомните)\s*[:,]\s+(?=не всегда можно\b))",
     re.IGNORECASE,
 )
 _RU_ARTICLE_TASK_ASIDE = re.compile(
@@ -1188,16 +1189,12 @@ def _article_extracts(sentences):
             extract = _RU_ARTICLE_TASK_ASIDE.split(part)[0]
             if _article_priority(extract, _russian_thesis_quality(extract)) < 2:
                 extract = part
-            for lead in _RU_ARTICLE_REPORT.finditer(extract):
+            # Only discard a neutral introduction. A preceding condition, attribution or
+            # negation can reverse the meaning of the following clause.
+            if lead := _RU_ARTICLE_LEAD.match(extract):
                 claim = extract[lead.end():].strip()
                 if len(_WORD.findall(claim)) >= 5 and _article_priority(claim, _russian_thesis_quality(claim)) >= 2:
                     extract = claim
-                    break
-            # A useful condition or operation can follow a verbal aside in the same ASR sentence.
-            constraint = _RU_ARTICLE_CONSTRAINT.search(extract)
-            if (constraint and constraint[0].casefold().startswith("не всегда можно")
-                    and re.search(r"[,;:]\s*$", extract[:constraint.start()])):
-                extract = extract[constraint.start():]
             extracts.append(dict(sentence, text=extract))
             sources.append(i)
     return extracts, sources

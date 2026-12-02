@@ -26,14 +26,18 @@ _FORMULA_CUE = re.compile(
     re.IGNORECASE,
 )
 _WRITTEN_CUE = re.compile(r"[=+×÷]|\((?:[a-zа-яё])\)", re.IGNORECASE)
-_A_COEFFICIENT = r"(?:a(?:[_^]\d+)?|а[_^]\d+)"
+_ROOT = r"кор(?:ень|н(?:и|я|ей|ем|ю|ям|ями|ях))"
+_A_COEFFICIENT = r"[aа](?:[_^]\d+|²)?"
 _PAIR_PRIMARY = re.compile(
-    rf"\b(?:через\s+{_A_COEFFICIENT}\b|{_A_COEFFICIENT}\s+(?:это\s+)?корн[ияе]\w*\b)",
+    # Whisper can write spoken «а и б» as a square. A bare A after «через»
+    # also occurs in place and point names, so require explicit root naming.
+    rf"\b(?:через\s+[aа](?:\^2|²)|обознач\w*\s+{_ROOT}\s+через\s+{_A_COEFFICIENT}|"
+    rf"{_A_COEFFICIENT}\s+(?:[—–-]\s*)?(?:это\s+)?{_ROOT})\b",
     re.IGNORECASE,
 )
 _PAIR_SECONDARY = re.compile(
     r"\b(?:через\s+[aа]\s+и\s+(?:[bб]|бэ|бе)\b"
-    r"|[aа]\s+и\s+(?:[bб]|бэ|бе)\s+(?:это\s+)?корн[ияе]\w*\b)",
+    rf"|[aа]\s+и\s+(?:[bб]|бэ|бе)\s+(?:[—–-]\s*)?(?:это\s+)?{_ROOT}\b)",
     re.IGNORECASE,
 )
 _B_LIST = re.compile(

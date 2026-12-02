@@ -138,12 +138,9 @@ class RussianThesisTests(unittest.TestCase):
         self.assertEqual(section["bullet_sources"], [source])
         self.assertLessEqual(word_count([section]), 12)
 
-    def test_short_article_keeps_the_named_conclusion_of_a_long_argument(self):
+    def test_short_article_keeps_a_conclusion_after_a_neutral_introduction(self):
         law = "выталкивающая сила равна весу вытесненной жидкости."
-        conclusion = (
-            "Если умножить массу на ускорение свободного падения, мы получим вес, "
-            f"и тогда можно сделать вывод, что {law}"
-        )
+        conclusion = f"Таким образом, мы можем сделать вывод, что {law}"
         lesson = spoken_lesson([
             "Начнём с наблюдений и вопросов.",
             "Давайте попробуем получить результат экспериментально.",
@@ -161,10 +158,23 @@ class RussianThesisTests(unittest.TestCase):
         (section,) = select(lesson, "words", 12)["sections"]
         self.assertEqual(section["bullets"], [lesson["sentences"][0]["text"]])
 
+    def test_article_preserves_negation_attribution_and_conditions(self):
+        examples = [
+            "По этим показаниям мы не можем сделать вывод, что сила тока всегда возрастает.",
+            "Наблюдатель ошибочно считает, что мы можем сказать, что континентальность климата возрастает.",
+            "Если сопротивление постоянно, мы получаем, что сила тока возрастает при увеличении напряжения.",
+            "Неверное предположение: не всегда можно использовать эту формулу.",
+            "Допустим, не всегда можно извлечь корень из свободного члена.",
+        ]
+        for text in examples:
+            with self.subTest(text=text):
+                (section,) = select(spoken_lesson([text]), "words", 55)["sections"]
+                self.assertEqual(section["bullets"], [text])
+
     def test_short_article_retains_the_operation_and_the_limit_of_the_method(self):
         computation = "Из 25 извлекаем квадратный корень и получаем 5."
         limit = "не всегда можно извлечь корень из свободного члена."
-        complete = f"С предыдущим выражением этот приём сработал, {limit}"
+        complete = f"Обратите внимание, {limit}"
         lesson = spoken_lesson([
             "Может быть кому-то известно, но это на опережение.",
             computation,
