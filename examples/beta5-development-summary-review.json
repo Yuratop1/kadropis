@@ -5,13 +5,13 @@
       "beta4": {
         "possible": 18,
         "covered": [
-          9
+          6
         ]
       },
       "candidate": {
         "possible": 18,
         "covered": [
-          12
+          9
         ]
       }
     },
@@ -19,13 +19,13 @@
       "beta4": {
         "possible": 18,
         "covered": [
-          15
+          12
         ]
       },
       "candidate": {
         "possible": 18,
         "covered": [
-          15
+          12
         ]
       }
     }
@@ -38,7 +38,6 @@
       "topics": 4,
       "covered_by_reviewer": [
         [
-          1,
           2
         ]
       ]
@@ -92,7 +91,6 @@
       "covered_by_reviewer": [
         [
           0,
-          1,
           3
         ]
       ]
@@ -105,7 +103,6 @@
       "covered_by_reviewer": [
         [
           0,
-          1,
           3
         ]
       ]
@@ -119,7 +116,6 @@
         [
           0,
           1,
-          2,
           3
         ]
       ]
@@ -133,7 +129,6 @@
         [
           0,
           1,
-          2,
           3
         ]
       ]
@@ -145,7 +140,6 @@
       "topics": 4,
       "covered_by_reviewer": [
         [
-          0,
           2,
           3
         ]
@@ -158,7 +152,6 @@
       "topics": 4,
       "covered_by_reviewer": [
         [
-          0,
           2,
           3
         ]
@@ -208,7 +201,6 @@
       "topics": 6,
       "covered_by_reviewer": [
         [
-          1,
           2,
           3
         ]
@@ -221,9 +213,7 @@
       "topics": 6,
       "covered_by_reviewer": [
         [
-          1,
           2,
-          3,
           5
         ]
       ]
@@ -235,9 +225,7 @@
       "topics": 6,
       "covered_by_reviewer": [
         [
-          1,
           2,
-          3,
           5
         ]
       ]

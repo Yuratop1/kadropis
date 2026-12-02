@@ -20,9 +20,9 @@
     }
   },
   "candidate_sha256": {
-    "selection.py": "adabd3438874f41cad4af33f48837ff681cfad2e83fb166b50fda5c404d0e19f",
+    "selection.py": "64bd478dd6a2b66aea4392d664f18aecc466d7b638f464fc739a451fcb8230d0",
     "variables.py": "ef673e8914da5d6d88a4176d56b9a8e271601fdc1ad685b638b44be5533b7c46",
-    "tools/media/russian_variables.py": "520cae3115d8dfe1fb3d3088a260a341cb594e570fea29144b0802f3e8af434a"
+    "tools/media/russian_variables.py": "6161ac796c2c22018b86420bb42ffc671b8f2df64a3fe2068bbd8beb235bdf09"
   },
   "all_variables": {
     "beta4": {
@@ -2089,7 +2089,7 @@
       "mode": "words",
       "budget": 55,
       "topics": 4,
-      "beta4": {
+      "candidate": {
         "words": 54,
         "sections": 1,
         "source_indices": [
@@ -2102,7 +2102,7 @@
           3
         ]
       },
-      "candidate": {
+      "beta4": {
         "words": 54,
         "sections": 1,
         "source_indices": [
@@ -2121,7 +2121,7 @@
       "mode": "words",
       "budget": 125,
       "topics": 4,
-      "beta4": {
+      "candidate": {
         "words": 117,
         "sections": 1,
         "source_indices": [
@@ -2138,7 +2138,7 @@
           3
         ]
       },
-      "candidate": {
+      "beta4": {
         "words": 117,
         "sections": 1,
         "source_indices": [
@@ -2161,7 +2161,7 @@
       "mode": "slides",
       "budget": 1,
       "topics": 4,
-      "candidate": {
+      "beta4": {
         "words": 97,
         "sections": 1,
         "source_indices": [
@@ -2174,7 +2174,7 @@
           1
         ]
       },
-      "beta4": {
+      "candidate": {
         "words": 97,
         "sections": 1,
         "source_indices": [
@@ -2243,24 +2243,6 @@
       "mode": "words",
       "budget": 55,
       "topics": 6,
-      "beta4": {
-        "words": 54,
-        "sections": 1,
-        "source_indices": [
-          13,
-          24,
-          26,
-          27,
-          35,
-          41
-        ],
-        "covered_intervals": [
-          1,
-          2,
-          3,
-          4
-        ]
-      },
       "candidate": {
         "words": 52,
         "sections": 1,
@@ -2278,6 +2260,24 @@
           3,
           4
         ]
+      },
+      "beta4": {
+        "words": 54,
+        "sections": 1,
+        "source_indices": [
+          13,
+          24,
+          26,
+          27,
+          35,
+          41
+        ],
+        "covered_intervals": [
+          1,
+          2,
+          3,
+          4
+        ]
       }
     },
     {
@@ -2285,35 +2285,6 @@
       "mode": "words",
       "budget": 125,
       "topics": 6,
-      "candidate": {
-        "words": 125,
-        "sections": 1,
-        "source_indices": [
-          1,
-          9,
-          12,
-          13,
-          16,
-          24,
-          30,
-          31,
-          32,
-          33,
-          34,
-          35,
-          41,
-          47,
-          48
-        ],
-        "covered_intervals": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5
-        ]
-      },
       "beta4": {
         "words": 123,
         "sections": 1,
@@ -2342,6 +2313,35 @@
           4,
           5
         ]
+      },
+      "candidate": {
+        "words": 125,
+        "sections": 1,
+        "source_indices": [
+          1,
+          9,
+          12,
+          13,
+          16,
+          24,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          41,
+          47,
+          48
+        ],
+        "covered_intervals": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
       }
     },
     {
@@ -2349,7 +2349,7 @@
       "mode": "slides",
       "budget": 1,
       "topics": 6,
-      "beta4": {
+      "candidate": {
         "words": 31,
         "sections": 1,
         "source_indices": [
@@ -2363,7 +2363,7 @@
           4
         ]
       },
-      "candidate": {
+      "beta4": {
         "words": 31,
         "sections": 1,
         "source_indices": [
@@ -2560,7 +2560,7 @@
       "mode": "slides",
       "budget": 1,
       "topics": 4,
-      "beta4": {
+      "candidate": {
         "words": 31,
         "sections": 1,
         "source_indices": [
@@ -2574,7 +2574,7 @@
           3
         ]
       },
-      "candidate": {
+      "beta4": {
         "words": 31,
         "sections": 1,
         "source_indices": [
@@ -2594,7 +2594,7 @@
       "mode": "slides",
       "budget": 8,
       "topics": 4,
-      "beta4": {
+      "candidate": {
         "words": 255,
         "sections": 8,
         "source_indices": [
@@ -2630,7 +2630,7 @@
           3
         ]
       },
-      "candidate": {
+      "beta4": {
         "words": 255,
         "sections": 8,
         "source_indices": [
@@ -2679,8 +2679,8 @@
           1,
           27,
           32,
-          38,
-          39
+          34,
+          38
         ],
         "covered_intervals": [
           0,
@@ -2710,15 +2710,14 @@
       "mode": "words",
       "budget": 125,
       "topics": 4,
-      "candidate": {
+      "beta4": {
         "words": 123,
         "sections": 1,
         "source_indices": [
-          1,
           2,
           9,
+          18,
           24,
-          26,
           27,
           29,
           32,
@@ -2726,6 +2725,7 @@
           36,
           38,
           39,
+          41,
           42
         ],
         "covered_intervals": [
@@ -2735,14 +2735,13 @@
           3
         ]
       },
-      "beta4": {
-        "words": 123,
+      "candidate": {
+        "words": 125,
         "sections": 1,
         "source_indices": [
+          1,
           2,
           9,
-          18,
-          24,
           27,
           29,
           32,
@@ -2798,7 +2797,7 @@
       "mode": "slides",
       "budget": 8,
       "topics": 4,
-      "candidate": {
+      "beta4": {
         "words": 267,
         "sections": 8,
         "source_indices": [
@@ -2834,7 +2833,7 @@
           3
         ]
       },
-      "beta4": {
+      "candidate": {
         "words": 267,
         "sections": 8,
         "source_indices": [

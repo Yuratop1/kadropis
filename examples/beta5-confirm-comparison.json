@@ -20,9 +20,9 @@
     }
   },
   "candidate_sha256": {
-    "selection.py": "adabd3438874f41cad4af33f48837ff681cfad2e83fb166b50fda5c404d0e19f",
+    "selection.py": "64bd478dd6a2b66aea4392d664f18aecc466d7b638f464fc739a451fcb8230d0",
     "variables.py": "ef673e8914da5d6d88a4176d56b9a8e271601fdc1ad685b638b44be5533b7c46",
-    "tools/media/russian_variables.py": "520cae3115d8dfe1fb3d3088a260a341cb594e570fea29144b0802f3e8af434a"
+    "tools/media/russian_variables.py": "6161ac796c2c22018b86420bb42ffc671b8f2df64a3fe2068bbd8beb235bdf09"
   },
   "all_variables": {
     "beta4": {
@@ -1986,7 +1986,7 @@
       "mode": "slides",
       "budget": 1,
       "topics": 6,
-      "candidate": {
+      "beta4": {
         "words": 59,
         "sections": 1,
         "source_indices": [
@@ -1999,7 +1999,7 @@
           5
         ]
       },
-      "beta4": {
+      "candidate": {
         "words": 59,
         "sections": 1,
         "source_indices": [
@@ -2100,7 +2100,7 @@
       "mode": "words",
       "budget": 55,
       "topics": 5,
-      "candidate": {
+      "beta4": {
         "words": 52,
         "sections": 2,
         "source_indices": [
@@ -2118,7 +2118,7 @@
           4
         ]
       },
-      "beta4": {
+      "candidate": {
         "words": 52,
         "sections": 2,
         "source_indices": [
@@ -2391,7 +2391,7 @@
       "mode": "slides",
       "budget": 1,
       "topics": 4,
-      "beta4": {
+      "candidate": {
         "words": 43,
         "sections": 1,
         "source_indices": [
@@ -2405,7 +2405,7 @@
           3
         ]
       },
-      "candidate": {
+      "beta4": {
         "words": 43,
         "sections": 1,
         "source_indices": [
@@ -2531,16 +2531,16 @@
       "mode": "words",
       "budget": 125,
       "topics": 5,
-      "beta4": {
-        "words": 124,
+      "candidate": {
+        "words": 125,
         "sections": 1,
         "source_indices": [
           2,
           5,
+          6,
           10,
-          14,
+          11,
           16,
-          19,
           21,
           28,
           33,
@@ -2554,16 +2554,16 @@
           4
         ]
       },
-      "candidate": {
-        "words": 125,
+      "beta4": {
+        "words": 124,
         "sections": 1,
         "source_indices": [
           2,
           5,
-          6,
           10,
-          11,
+          14,
           16,
+          19,
           21,
           28,
           33,
