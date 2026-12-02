@@ -939,7 +939,7 @@ class _Choice:
         """Find improving one-for-one exchanges under the same hard constraints."""
         while True:
             best_swap = None
-            best_key = (0, 0, 0, 0, 1e-9) if self.prefer_standalone else (0, 0, 0, 1e-9)
+            best_key = (0, 0, 0, 0, 0, 1e-9) if self.prefer_standalone else (0, 0, 0, 1e-9)
             remaining = sorted(set(range(len(self.ids))) - self.selected)
             for old in sorted(self.selected):
                 self.change(old, -1)
@@ -954,7 +954,8 @@ class _Choice:
                         gain = self.gain(new) - old_gain
                         if self.prefer_standalone:
                             standalone = int(self.priorities[new] > 0) - int(self.priorities[old] > 0)
-                            key = (standalone, coverage, content, priority, gain)
+                            explains = int(self.priorities[new] == 3) - int(self.priorities[old] == 3)
+                            key = (standalone, coverage, explains, content, priority, gain)
                         else:
                             key = (priority, coverage, content, gain)
                         if key > best_key:
@@ -1057,6 +1058,36 @@ _RU_ARTICLE_FACT = re.compile(
     r"отличается от|состоит из|делится на|превращается в|уменьшается при|увеличивается при)\b"
     r"|\bчтобы\s+\w+.+,\s*(?:нужно|надо|следует|достаточно|\w+(?:ите|йте))\b"
 )
+_RU_ARTICLE_LOGISTICS = re.compile(
+    r"^(?:(?:и|но|а|итак|значит|соответственно|поэтому|ну|теперь)[,\s]+)*"
+    r"(?:начн[её]м\s+с|цел[ьи]\s+(?:урока|занятия)|давайте\s+(?:попробуем|попытаемся|осмотрим)|"
+    r"можно\s+заметить\s+\w+\s+следств|"
+    r"(?:мы\s+)?(?:тоже\s+)?(?:выпишем|изобразим|осмотрим)\b|"
+    r"это\s+мы\s+\w+\s+с\s+помощью|"
+    r"\w+\s+хорошо\s+видн\w*\s+в\s+следующем)"
+)
+_RU_ARTICLE_REFERENT = re.compile(
+    r"^(?:(?:и|но|а|значит|соответственно|поэтому|ну)[,\s]+)*"
+    r"(?:он[аио]?|они|его|ее|их|(?:такое|это|этот|эти|такой)\s+(?:же\s+)?"
+    r"(?:давление|произведение|уравнение|число|значение|результат|слово|правило|свойство))\b"
+)
+_RU_ARTICLE_RELATION = re.compile(
+    r"\b(?:рав(?:ен|на|но|ны)|завис\w*\s+от|состо\w*\s+из|меньше\s+чем|"
+    r"больше\s+чем|пропорциональн\w+|приводит\s+к|характеризу\w*|"
+    r"защища\w*\s+от|выража\w*|отлича\w*\s+от|направлен\w*\s+(?:вверх|вниз)|"
+    r"уменьша\w*|увеличива\w*|раст[её]т|пада\w*|возраста\w*|снижа\w*|"
+    r"мож(?:но|ем)\s+убрать|смысл\w*\s+(?:не\s+)?меня\w*)\b"
+)
+_RU_ARTICLE_REPORT = re.compile(
+    r"\b(?:мож(?:но|ем)\s+(?:отсюда\s+)?(?:сказать|заметить|сделать\s+(?:и\s+)?вывод)|"
+    r"(?:в\s+итоге\s+)?(?:мы\s+)?получаем)\s*,\s*что\s+",
+    re.IGNORECASE,
+)
+_RU_ARTICLE_TASK_ASIDE = re.compile(
+    r",\s*(?:давайте\s+(?:его|ее|их)\s+выпишем|поэтому\s+посмотрим|"
+    r"сейчас\s+посмотрим)\.?$",
+    re.IGNORECASE,
+)
 
 
 def _russian_thesis_quality(text):
@@ -1098,15 +1129,17 @@ def _article_priority(text, quality):
         phrase for phrase in pairwise(words) if any(len(word) > 2 and word not in _STOP for word in phrase)
     )
     if (quality == -1.0 or _RU_FRAGMENT.search(normalized) or _RU_OPEN_CLAUSE.search(normalized)
-            or _RU_ARTICLE_BARE_RESULT.match(normalized)
+            or _RU_ARTICLE_BARE_RESULT.match(normalized) or _RU_ARTICLE_LOGISTICS.match(normalized)
             or max(repeat_counts.values(), default=0) >= 3):
         return -1
-    if quality == -0.28:
+    if quality == -0.28 or _RU_ARTICLE_REFERENT.match(normalized):
         return 0
     fact = quality == 0.20 or _RU_ARTICLE_FACT.search(normalized)
     if _RU_ARTICLE_META.search(normalized) and not re.search(r"[:—]\s*\S", normalized):
         return -1
     if _RU_NAMED_DEFINITION.search(normalized):
+        return 3
+    if len(words) >= 5 and _RU_ARTICLE_RELATION.search(normalized):
         return 3
     if fact:
         return 2
@@ -1132,7 +1165,15 @@ def _article_extracts(sentences):
                 if _article_priority(part, _russian_thesis_quality(part)) > 0
             ]
         for part in parts or [text]:
-            extracts.append(dict(sentence, text=part))
+            extract = _RU_ARTICLE_TASK_ASIDE.split(part)[0]
+            if _article_priority(extract, _russian_thesis_quality(extract)) < 2:
+                extract = part
+            for lead in _RU_ARTICLE_REPORT.finditer(extract):
+                claim = extract[lead.end():].strip()
+                if len(_WORD.findall(claim)) >= 5 and _article_priority(claim, _russian_thesis_quality(claim)) >= 2:
+                    extract = claim
+                    break
+            extracts.append(dict(sentence, text=extract))
             sources.append(i)
     return extracts, sources
 

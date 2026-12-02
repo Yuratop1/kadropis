@@ -138,6 +138,29 @@ class RussianThesisTests(unittest.TestCase):
         self.assertEqual(section["bullet_sources"], [source])
         self.assertLessEqual(word_count([section]), 12)
 
+    def test_short_article_keeps_the_named_conclusion_of_a_long_argument(self):
+        law = "выталкивающая сила равна весу вытесненной жидкости."
+        conclusion = (
+            "Если умножить массу на ускорение свободного падения, мы получим вес, "
+            f"и тогда можно сделать вывод, что {law}"
+        )
+        lesson = spoken_lesson([
+            "Начнём с наблюдений и вопросов.",
+            "Давайте попробуем получить результат экспериментально.",
+            conclusion,
+        ])
+        (section,) = select(lesson, "words", 13)["sections"]
+        self.assertEqual(section["bullets"], [law])
+        self.assertEqual(section["bullet_sources"], [lesson["sentences"][2]])
+
+    def test_short_article_does_not_detach_a_pronoun_from_its_referent(self):
+        lesson = spoken_lesson([
+            "Материал пропускает воду, но задерживает взвешенные частицы.",
+            "Можно сделать вывод, что он задерживает частицы при медленном потоке.",
+        ])
+        (section,) = select(lesson, "words", 12)["sections"]
+        self.assertEqual(section["bullets"], [lesson["sentences"][0]["text"]])
+
     def test_short_summary_distinguishes_a_definition_from_incidental_eto(self):
         definition = "Изотопы — это атомы одного элемента с разным числом нейтронов."
         lesson = spoken_lesson([
