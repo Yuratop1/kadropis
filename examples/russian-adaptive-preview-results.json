@@ -1,0 +1,1539 @@
+{
+  "baseline": "v0.1.0-beta.3",
+  "preview": "0.1.0-beta.4-preview.1",
+  "hashes": {
+    "archive_sha256": "de68c5c25c6342a0ce764de3739ba3e0d50945806fc3ef02cac4a958c0c22535",
+    "selection_sha256": "0ad906bcd30e28502ed7c3e94ce760194ca840f3c7d74442b7fc3e655406ff5b",
+    "variables_sha256": "248b846eaf3f137bca6f94dbc7bc0383c14bb7421542eea811114b976a58c3ba",
+    "secondary_asr_sha256": "2d88d689e09d8196fe128966feae13dadd16ed9952fb22ec886d9fdf644fd1ea",
+    "annotation_sha256": "6d780c4bbb940b7f4068adbb182941e87dd26c7c56a7bda8e513b65bdb146efb"
+  },
+  "lessons": {
+    "mechanics": {
+      "title": "Вся Физика 7 Класс за 30 Минут",
+      "source": "https://rutube.ru/video/6c4dbb6fa7db332e035abe15d18b66c4/",
+      "recording_seconds_evaluated": 540.003265
+    },
+    "composition": {
+      "title": "ОСНОВЫ КОМПОЗИЦИИ Часть 1. Семь основных законов композиции в фотографии",
+      "source": "https://rutube.ru/video/34716f8b8303547162ec9c4a72ecc920/",
+      "recording_seconds_evaluated": 540.106778
+    },
+    "roots": {
+      "title": "15. Квадратный корень из произведения и дроби",
+      "source": "https://rutube.ru/video/82369e6aadabd389a1e299f673cf92bf/",
+      "recording_seconds_evaluated": 540.133333
+    },
+    "conditions": {
+      "title": "Уроки Python с нуля / #5 – Условные операторы",
+      "source": "https://rutube.ru/video/22c107f6391a9e9feea4fa452eb21b89/",
+      "recording_seconds_evaluated": 540.106778
+    },
+    "inertia": {
+      "title": "Инерция",
+      "source": "https://rutube.ru/video/5091e9e33d29205327cf9cd5ccb19f07/",
+      "recording_seconds_evaluated": 489.06
+    },
+    "sicp": {
+      "title": "SICP 4.2 — неподвижная точка",
+      "source": "https://archive.org/details/SICP41",
+      "recording_seconds_evaluated": 387.58
+    },
+    "shap-theory": {
+      "title": "Теория вероятностей — эксперимент и вероятностная мера",
+      "source": "https://rutube.ru/video/2a56806252d157ce421a19c117dcbbf9/",
+      "recording_seconds_evaluated": 370.13
+    },
+    "diophantine": {
+      "title": "Экспоненциальный рост знаменателей наилучших приближений",
+      "source": "https://rutube.ru/video/474041f4c661bc94260cc176fb366654/",
+      "recording_seconds_evaluated": 350.15999999999997
+    },
+    "strings": {
+      "title": "Теория струн — геометрия, расходимости и трудности проверки",
+      "source": "https://rutube.ru/video/3c628c12a20f69be207bb704d90f84de/",
+      "recording_seconds_evaluated": 420.16
+    },
+    "dynamics": {
+      "title": "Начало динамики — инертность, масса, инерция",
+      "source": "https://rutube.ru/video/83ad8f2035f5313e90b76069f8148b25/",
+      "recording_seconds_evaluated": 445.16
+    },
+    "binomial": {
+      "title": "Бином Ньютона для куба суммы",
+      "source": "https://commons.wikimedia.org/wiki/File:Binomial_theorem_%28n%3D3%29.ogv",
+      "recording_seconds_evaluated": 235.63
+    }
+  },
+  "volume_totals": [
+    {
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 10,
+        "theses": 30,
+        "words": 461,
+        "intervals": 26
+      },
+      "preview": {
+        "sections": 10,
+        "theses": 30,
+        "words": 491,
+        "intervals": 28
+      }
+    },
+    {
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 45,
+        "theses": 135,
+        "words": 2142,
+        "intervals": 47
+      },
+      "preview": {
+        "sections": 80,
+        "theses": 239,
+        "words": 3764,
+        "intervals": 52
+      }
+    },
+    {
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 45,
+        "theses": 59,
+        "words": 518,
+        "intervals": 41
+      },
+      "preview": {
+        "sections": 29,
+        "theses": 37,
+        "words": 521,
+        "intervals": 26
+      }
+    },
+    {
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 45,
+        "theses": 138,
+        "words": 1232,
+        "intervals": 45
+      },
+      "preview": {
+        "sections": 42,
+        "theses": 91,
+        "words": 1232,
+        "intervals": 38
+      }
+    }
+  ],
+  "volume_per_lesson": [
+    {
+      "lesson": "mechanics",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 54,
+        "intervals": 2
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 54,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "mechanics",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 6,
+        "theses": 18,
+        "words": 252,
+        "intervals": 7
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 365,
+        "intervals": 8
+      }
+    },
+    {
+      "lesson": "mechanics",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 6,
+        "theses": 6,
+        "words": 52,
+        "intervals": 4
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 3,
+        "words": 53,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "mechanics",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 6,
+        "theses": 15,
+        "words": 122,
+        "intervals": 6
+      },
+      "preview": {
+        "sections": 6,
+        "theses": 7,
+        "words": 122,
+        "intervals": 4
+      }
+    },
+    {
+      "lesson": "composition",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 31,
+        "intervals": 2
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 60,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "composition",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 5,
+        "theses": 15,
+        "words": 286,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 446,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "composition",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 5,
+        "theses": 5,
+        "words": 49,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 2,
+        "theses": 2,
+        "words": 51,
+        "intervals": 1
+      }
+    },
+    {
+      "lesson": "composition",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 5,
+        "theses": 12,
+        "words": 123,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 4,
+        "words": 125,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "roots",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 61,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 65,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "roots",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 3,
+        "theses": 9,
+        "words": 140,
+        "intervals": 4
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 351,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "roots",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 3,
+        "theses": 7,
+        "words": 50,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 5,
+        "words": 51,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "roots",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 3,
+        "theses": 17,
+        "words": 121,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 12,
+        "words": 124,
+        "intervals": 4
+      }
+    },
+    {
+      "lesson": "conditions",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 75,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 69,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "conditions",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 3,
+        "theses": 9,
+        "words": 203,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 541,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "conditions",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 3,
+        "theses": 6,
+        "words": 53,
+        "intervals": 4
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 4,
+        "words": 53,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "conditions",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 3,
+        "theses": 13,
+        "words": 124,
+        "intervals": 4
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 6,
+        "words": 122,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "inertia",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 35,
+        "intervals": 2
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 30,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "inertia",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 6,
+        "theses": 18,
+        "words": 231,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 285,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "inertia",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 6,
+        "theses": 6,
+        "words": 51,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 4,
+        "theses": 5,
+        "words": 53,
+        "intervals": 4
+      }
+    },
+    {
+      "lesson": "inertia",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 6,
+        "theses": 14,
+        "words": 123,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 6,
+        "theses": 10,
+        "words": 123,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "sicp",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 50,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 50,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "sicp",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 5,
+        "theses": 15,
+        "words": 205,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 314,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "sicp",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 5,
+        "theses": 7,
+        "words": 52,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 6,
+        "words": 52,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "sicp",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 5,
+        "theses": 16,
+        "words": 123,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 5,
+        "theses": 14,
+        "words": 121,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "shap-theory",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 32,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 27,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "shap-theory",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 4,
+        "theses": 12,
+        "words": 147,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 301,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "shap-theory",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 4,
+        "theses": 7,
+        "words": 52,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 4,
+        "theses": 5,
+        "words": 50,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "shap-theory",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 4,
+        "theses": 16,
+        "words": 123,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 4,
+        "theses": 12,
+        "words": 123,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "diophantine",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 49,
+        "intervals": 2
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 46,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "diophantine",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 3,
+        "theses": 9,
+        "words": 112,
+        "intervals": 4
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 317,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "diophantine",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 3,
+        "theses": 5,
+        "words": 52,
+        "intervals": 4
+      },
+      "preview": {
+        "sections": 2,
+        "theses": 2,
+        "words": 51,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "diophantine",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 3,
+        "theses": 11,
+        "words": 125,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 9,
+        "words": 123,
+        "intervals": 4
+      }
+    },
+    {
+      "lesson": "strings",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 21,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 28,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "strings",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 5,
+        "theses": 15,
+        "words": 273,
+        "intervals": 6
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 24,
+        "words": 438,
+        "intervals": 6
+      }
+    },
+    {
+      "lesson": "strings",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 5,
+        "theses": 5,
+        "words": 54,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 2,
+        "theses": 2,
+        "words": 54,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "strings",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 5,
+        "theses": 12,
+        "words": 124,
+        "intervals": 6
+      },
+      "preview": {
+        "sections": 5,
+        "theses": 9,
+        "words": 125,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "dynamics",
+      "mode": "slides",
+      "budget": 1,
+      "beta3": {
+        "sections": 1,
+        "theses": 3,
+        "words": 53,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 1,
+        "theses": 3,
+        "words": 62,
+        "intervals": 3
+      }
+    },
+    {
+      "lesson": "dynamics",
+      "mode": "slides",
+      "budget": 8,
+      "beta3": {
+        "sections": 5,
+        "theses": 15,
+        "words": 293,
+        "intervals": 5
+      },
+      "preview": {
+        "sections": 8,
+        "theses": 23,
+        "words": 406,
+        "intervals": 5
+      }
+    },
+    {
+      "lesson": "dynamics",
+      "mode": "words",
+      "budget": 55,
+      "beta3": {
+        "sections": 5,
+        "theses": 5,
+        "words": 53,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 3,
+        "theses": 3,
+        "words": 53,
+        "intervals": 2
+      }
+    },
+    {
+      "lesson": "dynamics",
+      "mode": "words",
+      "budget": 125,
+      "beta3": {
+        "sections": 5,
+        "theses": 12,
+        "words": 124,
+        "intervals": 3
+      },
+      "preview": {
+        "sections": 4,
+        "theses": 8,
+        "words": 124,
+        "intervals": 2
+      }
+    }
+  ],
+  "editorial_agent_55_words": {
+    "totals": {
+      "beta3": {
+        "useful": 13,
+        "total": 59
+      },
+      "preview": {
+        "useful": 21,
+        "total": 37
+      }
+    },
+    "per_lesson": {
+      "mechanics": {
+        "preview": {
+          "grades": [
+            1,
+            1,
+            1
+          ],
+          "useful": 3,
+          "total": 3
+        },
+        "beta3": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "useful": 0,
+          "total": 6
+        }
+      },
+      "composition": {
+        "preview": {
+          "grades": [
+            1,
+            1
+          ],
+          "useful": 2,
+          "total": 2
+        },
+        "beta3": {
+          "grades": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "useful": 2,
+          "total": 5
+        }
+      },
+      "roots": {
+        "preview": {
+          "grades": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "useful": 5,
+          "total": 5
+        },
+        "beta3": {
+          "grades": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "useful": 5,
+          "total": 7
+        }
+      },
+      "conditions": {
+        "beta3": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "useful": 0,
+          "total": 6
+        },
+        "preview": {
+          "grades": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "useful": 1,
+          "total": 4
+        }
+      },
+      "inertia": {
+        "preview": {
+          "grades": [
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "useful": 2,
+          "total": 5
+        },
+        "beta3": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "useful": 0,
+          "total": 6
+        }
+      },
+      "sicp": {
+        "beta3": {
+          "grades": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "useful": 1,
+          "total": 7
+        },
+        "preview": {
+          "grades": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "useful": 2,
+          "total": 6
+        }
+      },
+      "shap-theory": {
+        "beta3": {
+          "grades": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "useful": 3,
+          "total": 7
+        },
+        "preview": {
+          "grades": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "useful": 2,
+          "total": 5
+        }
+      },
+      "diophantine": {
+        "beta3": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "useful": 0,
+          "total": 5
+        },
+        "preview": {
+          "grades": [
+            0,
+            1
+          ],
+          "useful": 1,
+          "total": 2
+        }
+      },
+      "strings": {
+        "beta3": {
+          "grades": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "useful": 0,
+          "total": 5
+        },
+        "preview": {
+          "grades": [
+            1,
+            1
+          ],
+          "useful": 2,
+          "total": 2
+        }
+      },
+      "dynamics": {
+        "preview": {
+          "grades": [
+            0,
+            0,
+            1
+          ],
+          "useful": 1,
+          "total": 3
+        },
+        "beta3": {
+          "grades": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "useful": 2,
+          "total": 5
+        }
+      }
+    }
+  },
+  "independent_variable_windows": {
+    "metrics": {
+      "beta3": {
+        "utterances": 23,
+        "positive": 4,
+        "negative": 19,
+        "exact": 19,
+        "exact_match": 0.8260869565217391,
+        "false_alarm_utterances": 0,
+        "tp": 1,
+        "fp": 0,
+        "fn": 5,
+        "precision": 1.0,
+        "recall": 0.16666666666666666,
+        "f1": 0.2857142857142857
+      },
+      "preview": {
+        "utterances": 23,
+        "positive": 4,
+        "negative": 19,
+        "exact": 20,
+        "exact_match": 0.8695652173913043,
+        "false_alarm_utterances": 0,
+        "tp": 2,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      }
+    },
+    "rows": [
+      {
+        "id": "binomial:5",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 92.64,
+        "end": 112.88,
+        "lesson": "binomial"
+      },
+      {
+        "id": "binomial:6",
+        "expected": [],
+        "ignored": [
+          "A",
+          "B",
+          "a",
+          "b"
+        ],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 112.88,
+        "end": 119.76,
+        "lesson": "binomial"
+      },
+      {
+        "id": "binomial:7",
+        "expected": [],
+        "ignored": [
+          "A",
+          "B",
+          "C",
+          "a",
+          "b",
+          "c"
+        ],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 119.76,
+        "end": 137.56,
+        "lesson": "binomial"
+      },
+      {
+        "id": "binomial:8",
+        "expected": [
+          "a",
+          "b"
+        ],
+        "ignored": [],
+        "predictions": {
+          "beta3": [
+            "b"
+          ],
+          "preview": [
+            "a",
+            "b"
+          ]
+        },
+        "start": 137.56,
+        "end": 151.64,
+        "lesson": "binomial"
+      },
+      {
+        "id": "diophantine:14",
+        "expected": [
+          "m"
+        ],
+        "ignored": [
+          "n",
+          "q",
+          "q_m",
+          "qm"
+        ],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 97.0,
+        "end": 103.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "diophantine:15",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 103.0,
+        "end": 107.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "diophantine:16",
+        "expected": [],
+        "ignored": [
+          "m"
+        ],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 107.0,
+        "end": 110.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "diophantine:17",
+        "expected": [
+          "α"
+        ],
+        "ignored": [
+          "G",
+          "g",
+          "n"
+        ],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 110.0,
+        "end": 118.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "diophantine:18",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 122.0,
+        "end": 125.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "diophantine:19",
+        "expected": [
+          "α",
+          "g"
+        ],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 128.0,
+        "end": 131.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "diophantine:20",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 131.0,
+        "end": 133.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "diophantine:21",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 133.0,
+        "end": 137.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "diophantine:22",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 138.0,
+        "end": 148.0,
+        "lesson": "diophantine"
+      },
+      {
+        "id": "shap:15",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 90.0,
+        "end": 94.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:16",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 94.0,
+        "end": 97.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:17",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 97.0,
+        "end": 108.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:18",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 108.0,
+        "end": 112.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:19",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 112.0,
+        "end": 118.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:20",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 118.0,
+        "end": 123.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:21",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 123.0,
+        "end": 129.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:22",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 129.0,
+        "end": 136.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:23",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 136.0,
+        "end": 142.0,
+        "lesson": "shap-theory"
+      },
+      {
+        "id": "shap:24",
+        "expected": [],
+        "ignored": [],
+        "predictions": {
+          "beta3": [],
+          "preview": []
+        },
+        "start": 142.0,
+        "end": 151.0,
+        "lesson": "shap-theory"
+      }
+    ]
+  },
+  "development_metrics": {
+    "historical": {
+      "beta3": {
+        "utterances": 99,
+        "positive": 40,
+        "negative": 59,
+        "exact": 69,
+        "exact_match": 0.696969696969697,
+        "false_alarm_utterances": 4,
+        "tp": 34,
+        "fp": 18,
+        "fn": 46,
+        "precision": 0.6538461538461539,
+        "recall": 0.425,
+        "f1": 0.5151515151515151
+      },
+      "preview": {
+        "utterances": 99,
+        "positive": 40,
+        "negative": 59,
+        "exact": 71,
+        "exact_match": 0.7171717171717171,
+        "false_alarm_utterances": 4,
+        "tp": 41,
+        "fp": 18,
+        "fn": 39,
+        "precision": 0.6949152542372882,
+        "recall": 0.5125,
+        "f1": 0.5899280575539568
+      }
+    },
+    "particles": {
+      "beta3": {
+        "utterances": 5,
+        "positive": 0,
+        "negative": 5,
+        "exact": 5,
+        "exact_match": 1.0,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      },
+      "preview": {
+        "utterances": 5,
+        "positive": 0,
+        "negative": 5,
+        "exact": 5,
+        "exact_match": 1.0,
+        "false_alarm_utterances": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null
+      }
+    }
+  },
+  "speech2latex_a_b_speaker_holdout": {
+    "beta3": {
+      "utterances": 700,
+      "positive": 163,
+      "negative": 537,
+      "exact": 552,
+      "exact_match": 0.7885714285714286,
+      "false_alarm_utterances": 4,
+      "tp": 62,
+      "fp": 6,
+      "fn": 170,
+      "precision": 0.9117647058823529,
+      "recall": 0.2672413793103448,
+      "f1": 0.41333333333333333
+    },
+    "preview": {
+      "utterances": 700,
+      "positive": 163,
+      "negative": 537,
+      "exact": 565,
+      "exact_match": 0.8071428571428572,
+      "false_alarm_utterances": 4,
+      "tp": 75,
+      "fp": 7,
+      "fn": 157,
+      "precision": 0.9146341463414634,
+      "recall": 0.3232758620689655,
+      "f1": 0.47770700636942676
+    }
+  },
+  "packaged_browser_run": {
+    "lesson": "roots",
+    "video_seconds": 540.13,
+    "subtitles": false,
+    "elapsed_seconds_on_test_machine": 101.19,
+    "final_progress_percent": 100,
+    "exports": {
+      "roots-2-slides.pptx": {
+        "sections": 2,
+        "words": 101,
+        "theses": 6,
+        "sha256": "663cda2d63007bf48d08fed6d66a4bb40a8a5351787c685b06da3ccbfe8f00d3"
+      },
+      "roots-8-slides.pptx": {
+        "sections": 8,
+        "words": 331,
+        "theses": 24,
+        "sha256": "ea9aa07be1e699fb83ce22e4e387cc9c3beb1aba989313308d18591485fc82c4"
+      },
+      "roots-125-words.docx": {
+        "sections": 3,
+        "words": 122,
+        "theses": 12,
+        "sha256": "3f449ac05aacc87af232a4cca31dc48cb9f51fd9483e517663566358a97fd12c"
+      },
+      "roots-55-words.docx": {
+        "sections": 3,
+        "words": 54,
+        "theses": 6,
+        "sha256": "1539b1797fb9c54ad6236c72fe208c1c973f0faa1503fdb03cee632cbabf0c85"
+      }
+    }
+  }
+}

@@ -210,6 +210,9 @@ class Jobs:
             sec["extras"] = []
             for source_bullet in sec.get("bullet_sources", []):
                 variables = recognize_variables(source_bullet["text"], from_speech=from_speech)
+                additions = source_bullet.pop("speech_variables", [])
+                if from_speech and additions:
+                    variables = list(dict.fromkeys([*variables, *additions]))
                 if variables:
                     source_bullet["variables"] = variables
             frame = sec.get("frame")

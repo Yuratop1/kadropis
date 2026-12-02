@@ -54,6 +54,17 @@ class FormulaTranscripts(unittest.TestCase):
             ["X", "x", "a"],
         )
 
+    def test_reads_cyrillic_operands_in_spoken_arithmetic(self):
+        for text, expected in {
+            "А плюс Б равно С.": ["a", "b"],
+            "Прописная А минус Б.": ["A", "b"],
+            "Б в квадрате.": ["b"],
+            "А, плюс был бы ещё один корень.": [],
+        }.items():
+            with self.subTest(text=text):
+                self.assertEqual(recognize_variables(text, from_speech=True), expected)
+        self.assertEqual(recognize_variables("А плюс Б.", from_speech=False), [])
+
     def test_discards_point_labels_and_non_symbols(self):
         for text, expected in {
             "В точке A функция y равна нулю.": ["y"],

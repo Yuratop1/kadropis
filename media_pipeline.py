@@ -15,20 +15,14 @@ import tempfile
 import wave
 from array import array
 from pathlib import Path
-from typing import TypedDict
 
 from tools.media.frames import frames
+from tools.media.russian_variables import SpeechSentence, refine_variables
 from tools.media.speech import transcribe
 
 
 class MediaError(RuntimeError):
     """A media input or local tool could not produce usable lesson data."""
-
-
-class _Sentence(TypedDict):
-    start: float
-    end: float
-    text: str
 
 
 def _tool(name: str, candidates: list[Path]) -> str | None:
@@ -146,8 +140,8 @@ _SENTENCE_END = re.compile(r"""[.!?…]+["'»”’)\]]*$""")
 _SENTENCE_PART = re.compile(r"""\S.*?(?:[.!?…]+["'»”’)\]]*(?=\s|$)|$)""")
 
 
-def _sentences(cues: list[dict], duration: float) -> list[_Sentence]:
-    sentences: list[_Sentence] = []
+def _sentences(cues: list[dict], duration: float) -> list[SpeechSentence]:
+    sentences: list[SpeechSentence] = []
     for cue in sorted(cues, key=lambda row: _number(row["start"])):
         start = max(0.0, _number(cue["start"]))
         end = min(duration, _number(cue["end"]))
@@ -246,6 +240,9 @@ def extract(video: Path, out: Path, language: str, subtitles: Path | None = None
         sentences = _sentences(cues, duration)
         if not sentences:
             raise MediaError("Нет текста с временными метками в пределах видео. Проверьте аудио или субтитры SRT/VTT.")
+        if subtitles is None:
+            refine_variables(audio, sentences, language, warnings,
+                             progress=lambda p, m: report(47 + int(0.07 * p), m))
         report(55, "Поиск смены слайдов")
         chosen = frames(binary, video, stage, duration, language, warnings,
                         progress=lambda p, m: report(55 + int(0.44 * p), m))

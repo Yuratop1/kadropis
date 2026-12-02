@@ -127,6 +127,7 @@ progress::-moz-progress-bar { background: var(--primary); }
 .reselect-panel fieldset { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; min-width: 0; border: 0; margin: 12px 0 0; padding: 0; }
 .reselect-panel select, .reselect-panel input { width: 100%; min-height: 40px; padding: 6px 8px; border: 1px solid #cdd1db; background: white; }
 .reselect-panel button { grid-column: 1 / -1; }
+.reselect-panel .resize-choice { grid-column: auto; }
 .reselect-panel p:not(:empty), #reselect-confirm .export-actions { margin-top: 12px; }
 .warnings { padding-left: 32px; margin: 0 0 16px; }
 #lesson-video { background: #222235; width: 100%; max-height: 360px; border-radius: 10px; margin: 0 0 18px; }

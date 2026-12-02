@@ -47,6 +47,25 @@ def server():
 
 
 class IntegrationTests(unittest.TestCase):
+    def test_confirmed_speech_symbols_reach_the_editor_on_every_reselection(self):
+        lesson = {"duration": 8, "transcript_source": "whisper", "sentences": [
+            {"start": 0, "end": 8, "text": "Переменная x определяет наклон прямой.",
+             "speech_variables": ["x", "b"]},
+        ]}
+        with TemporaryDirectory() as root:
+            jobs = Jobs(root)
+            self.addCleanup(jobs.pool.shutdown)
+            for mode, budget in (("slides", 1), ("words", 50)):
+                section, = jobs._select("lesson", (lesson, "", ""), mode, budget)["sections"]
+                source, = section["bullet_sources"]
+                self.assertEqual(source["variables"], ["x", "b"])
+                self.assertEqual(source["text"], lesson["sentences"][0]["text"])
+                self.assertNotIn("speech_variables", source)
+            self.assertEqual(lesson["sentences"][0]["speech_variables"], ["x", "b"])
+            lesson["transcript_source"] = "subtitles"
+            section, = jobs._select("lesson", (lesson, "", ""), "slides", 1)["sections"]
+            self.assertEqual(section["bullet_sources"][0]["variables"], ["x"])
+
     def test_startup_binds_a_free_port_if_the_default_is_occupied(self):
         with socket.socket() as occupied:
             occupied.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)

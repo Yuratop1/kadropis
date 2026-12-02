@@ -83,7 +83,11 @@ def _normalize(lesson):
                 raise ValueError("speech end must be after its start")
             if not isinstance(item["text"], str) or not item["text"].strip():
                 raise ValueError("each speech segment requires text")
-            rows.append({"start": start, "end": end, "text": item["text"]})
+            row = {"start": start, "end": end, "text": item["text"]}
+            variables = item.get("speech_variables")
+            if isinstance(variables, list) and all(isinstance(value, str) for value in variables):
+                row["speech_variables"] = variables.copy()
+            rows.append(row)
         return sorted(rows, key=lambda item: item["start"])
     frames = []
     for item in lesson.get("frames", []):
@@ -392,17 +396,21 @@ def _whisper_cut_scores(lesson, *, russian=False):
     return scores
 
 
-def _sentence_safe_cuts(sentences, cuts):
-    if not cuts or not sentences:
-        return []
-    # Use only sentence onsets not covered by an earlier utterance. Keep
-    # exact cue times in the diagnostic boundaries.
+def _safe_sentence_starts(sentences):
     starts = []
     end = sentences[0]["end"]
     for sentence in sentences[1:]:
         if sentence["start"] >= end:
             starts.append(sentence["start"])
         end = max(end, sentence["end"])
+    return starts
+
+
+def _sentence_safe_cuts(sentences, cuts):
+    if not cuts or not sentences:
+        return []
+    # Keep exact cue times in the diagnostic boundaries.
+    starts = _safe_sentence_starts(sentences)
     return sorted({min(starts, key=lambda start: abs(start - cut)) for cut in cuts}) if starts else []
 
 
@@ -823,16 +831,21 @@ def _similarities(sentences, vectors):
 class _Choice:
     """Maintain exact marginal costs while adding, removing or replacing a sentence."""
 
-    def __init__(self, lesson, topics, topic_ids, scores, neighbors, mode, budget: int, excluded=()):
+    def __init__(self, lesson, topics, topic_ids, scores, neighbors, mode, budget: int, excluded=(), coverage_ids=None,
+                 priorities=None):
         self.ids = topic_ids
+        self.coverage_ids = topic_ids if coverage_ids is None else coverage_ids
         self.scores = scores
         self.neighbors = neighbors
         self.mode = mode
         self.budget = budget
         self.excluded = excluded
+        self.priorities = [0] * len(scores) if priorities is None else priorities
+        self.prefer_standalone = priorities is not None
         self.words = [len(_WORD.findall(s["text"])) for s in lesson["sentences"]]
         self.titles = [len(_WORD.findall(topic.title)) for topic in topics]
         self.counts = [0] * len(topics)
+        self.coverage_counts = [0] * (1 + max(self.coverage_ids, default=-1))
         self.penalty = [0.0] * len(scores)
         self.duplicates = [0] * len(scores)
         self.selected = set()
@@ -856,6 +869,7 @@ class _Choice:
 
     def change(self, i, direction):
         topic = self.ids[i]
+        self.coverage_counts[self.coverage_ids[i]] += direction
         if direction == 1:
             self.spent += self.cost(i)
             self.counts[topic] += 1
@@ -877,7 +891,7 @@ class _Choice:
             # Reserve the cheapest complete representative (including its heading)
             # for each remaining topic before spending spare words on a stronger cue.
             minima: dict[int, int] = {}
-            if self.mode == "words":
+            if self.mode == "words" and not self.prefer_standalone:
                 for i, topic in enumerate(self.ids):
                     if not self.counts[topic] and self.allows(i):
                         minima[topic] = min(
@@ -888,6 +902,8 @@ class _Choice:
             best_key = None
             for i in range(len(self.ids)):
                 if not self.allows(i):
+                    continue
+                if self.prefer_standalone and self.priorities[i] == 0 and self.selected:
                     continue
                 uncovered = not self.counts[self.ids[i]]
                 gain = self.gain(i)
@@ -902,8 +918,11 @@ class _Choice:
                 ):
                     continue
                 # With too few words for all topics, first fit as many as possible.
-                value = -cost if uncovered and spare < 0 else gain / max(1, cost)
-                key = (uncovered, value, gain)
+                if self.prefer_standalone:
+                    value = gain
+                else:
+                    value = -cost if uncovered and spare < 0 else gain / max(1, cost)
+                key = (self.priorities[i], uncovered, not self.coverage_counts[self.coverage_ids[i]], value, gain)
                 if best_key is None or key > best_key:
                     best, best_key = i, key
             if best is None:
@@ -914,16 +933,19 @@ class _Choice:
         """Find improving one-for-one exchanges under the same hard constraints."""
         while True:
             best_swap = None
-            best_key = (0, 1e-9)
+            best_key = (0, 0, 0, 1e-9)
             remaining = sorted(set(range(len(self.ids))) - self.selected)
             for old in sorted(self.selected):
                 self.change(old, -1)
                 lost_topic = not self.counts[self.ids[old]]
+                lost_content = not self.coverage_counts[self.coverage_ids[old]]
                 old_gain = self.gain(old)
                 for new in remaining:
                     if self.allows(new):
                         coverage = int(not self.counts[self.ids[new]]) - int(lost_topic)
-                        key = (coverage, self.gain(new) - old_gain)
+                        content = int(not self.coverage_counts[self.coverage_ids[new]]) - int(lost_content)
+                        key = (self.priorities[new] - self.priorities[old], coverage, content,
+                               self.gain(new) - old_gain)
                         if key > best_key:
                             best_swap, best_key = (old, new), key
                 self.change(old, 1)
@@ -998,6 +1020,29 @@ _RU_RESTART = re.compile(r"\b(\w{3,}\s+\w{3,})\b\s*[,;–—]?\s+\1\b")
 _RU_DANGLING_END = re.compile(
     r"\b(?:и|или|но|если|чтобы|про|который|которая|которые|мы можем)[,;:…\s]*$"
 )
+_RU_DETACHED_RESULT = re.compile(
+    r"^(?:(?:и|а|но)\s+)?(?:рав(?:ен|на|но|ны)\s+(?:это|этот|эта|эти|полученное)\b"
+    r"|(?:в итоге|отсюда|тогда)\s+(?:мы\s+)?получ(?:аем|им)\s+\d)"
+)
+_RU_ARTICLE_META = re.compile(
+    r"^(?:(?:и|а|ну)\s+)?(?:(?:теперь|дальше|далее|давайте)\s+)*"
+    r"(?:рассмотрим|перейдем|посмотрим|поговорим|разберем|вернемся|поехали)\b"
+    r"|^более подробно\b"
+    r"|^допустим,? (?:пока |будем )*(?:так|считать так)\b"
+    r"|^(?:(?:да|ну)[,\s]+)?короче[,\s]+(?:вы поняли|это как(?:ой|ая|ое|ие)-то)\b"
+    r"|^(?:и )?в следующем (?:уроке|модуле|видео) (?:я|мы)\s+\w+"
+    r"|^давайте\b[^.!?:]{0,80}\b(?:рассмотрим|разберем|проверим это|поговорим)\b"
+)
+_RU_OPEN_CLAUSE = re.compile(r"(?:[,;:]|\b(?:по отношению|к|от|из|для|потому что))\s*$")
+_RU_NAMED_DEFINITION = re.compile(
+    r"^(?!(?:если|как|тут|здесь|там|это|то есть|вот|ну)\b)"
+    r"(?:[\w-]+\s+){0,6}[\w-]+\s*[-—–]\s*это\s+[\w-]+"
+)
+_RU_ARTICLE_FACT = re.compile(
+    r"\b(?:потому что|поэтому|вследствие|приводит к|при условии|зависит от|"
+    r"отличается от|состоит из|делится на|превращается в|уменьшается при|увеличивается при)\b"
+    r"|\bчтобы\s+\w+.+,\s*(?:нужно|надо|следует|достаточно|\w+(?:ите|йте))\b"
+)
 
 
 def _russian_thesis_quality(text):
@@ -1014,14 +1059,76 @@ def _russian_thesis_quality(text):
         or (_RU_RESTART.search(normalized) and _RU_FRAGMENT.search(normalized))
     ):
         return -1.0
-    dependent = _DEPENDENT_OPENING.match(normalized) and not _IMPERSONAL_OPENING.match(normalized)
+    dependent = _RU_DETACHED_RESULT.match(normalized) or (
+        _DEPENDENT_OPENING.match(normalized) and not _IMPERSONAL_OPENING.match(normalized)
+    )
     if visual_reference or dependent:
         return -0.28
-    if word_count < 5 or _RU_FRAGMENT.search(normalized) or _RU_RESTART.search(normalized):
+    if (
+        word_count < 4
+        or (word_count == 4 and len(_tokens(normalized)) < 3)
+        or _RU_FRAGMENT.search(normalized)
+        or _RU_RESTART.search(normalized)
+    ):
         return -0.20
     if _RU_CONCLUSION.search(normalized) or re.search(r"\b\w\s*=\s*\w", normalized):
         return 0.20
     return 0.08
+
+
+def _article_priority(text, quality):
+    """Prefer definitions, rules and causal explanations over cues to the speaker."""
+    normalized = text.casefold().replace("ё", "е").lstrip(" \t—–-«\"'")
+    words = _WORD.findall(normalized)
+    repeat_counts = Counter(
+        phrase for phrase in pairwise(words) if any(len(word) > 2 and word not in _STOP for word in phrase)
+    )
+    if (quality == -1.0 or _RU_FRAGMENT.search(normalized) or _RU_OPEN_CLAUSE.search(normalized)
+            or max(repeat_counts.values(), default=0) >= 3):
+        return -1
+    if quality == -0.28:
+        return 0
+    fact = quality == 0.20 or _RU_ARTICLE_FACT.search(normalized)
+    if _RU_ARTICLE_META.search(normalized) and not re.search(r"[:—]\s*\S", normalized):
+        return -1
+    if _RU_NAMED_DEFINITION.search(normalized):
+        return 3
+    if fact:
+        return 2
+    return 1 if quality > 0 else 0
+
+
+def _expanded_slide_cuts(sentences, cuts, budget, neighbors, quality):
+    """Split chapters at sentence starts that expose distinct, standalone details."""
+    starts = [sentence["start"] for sentence in sentences]
+    split_points = set(_safe_sentence_starts(sentences))
+    anchors = set()
+    partitions = [[] for _ in range(len(cuts) + 1)]
+    for i, start in enumerate(starts):
+        if quality[i] > 0 and not any(
+            cost == 1.0 and duplicate in anchors for duplicate, cost in neighbors[i].items()
+        ):
+            anchors.add(i)
+            partitions[bisect_right(cuts, start)].append(start)
+
+    cuts = list(cuts)
+    while len(cuts) + 1 < budget:
+        best = None
+        for chapter, times in enumerate(partitions):
+            for index in range(1, len(times)):
+                time = times[index]
+                if time in split_points and time not in cuts and times[index - 1] < time:
+                    # Keep sets of related details together as long as space permits.
+                    key = (len(times), min(index, len(times) - index), -time)
+                    if best is None or key > best[0]:
+                        best = (key, chapter, index)
+        if best is None:
+            break
+        _, chapter, index = best
+        times = partitions[chapter]
+        cuts.append(times[index])
+        partitions[chapter:chapter + 1] = [times[:index], times[index:]]
+    return sorted(cuts)
 
 
 def _add_bullet_context(lesson, choice):
@@ -1031,7 +1138,9 @@ def _add_bullet_context(lesson, choice):
         for sentence in sentences
     ]
     dependent = [
-        bool(_DEPENDENT_OPENING.match(text) and not _IMPERSONAL_OPENING.match(text))
+        bool(_RU_DETACHED_RESULT.match(text) or (
+            _DEPENDENT_OPENING.match(text) and not _IMPERSONAL_OPENING.match(text)
+        ))
         for text in texts
     ]
     shot_changes = _frame_change_times(lesson["frames"])
@@ -1047,6 +1156,7 @@ def _add_bullet_context(lesson, choice):
             previous = sentences[prior]
             if (
                 choice.ids[prior] != choice.ids[index]
+                or choice.coverage_ids[prior] != choice.coverage_ids[index]
                 or current["start"] - previous["end"] > 6
                 or previous["end"] > current["end"]
                 or _event_in_range(shot_changes, previous["end"], current["start"])
@@ -1070,6 +1180,7 @@ def _add_bullet_context(lesson, choice):
                     i
                     for i in choice.selected - protected - {index}
                     if choice.ids[i] == choice.ids[index]
+                    and choice.coverage_ids[i] == choice.coverage_ids[index]
                     and choice.gain(i) <= choice.gain(index)
                 ]
                 for victim in sorted(victims, key=lambda i: (choice.gain(i), -i)):
@@ -1111,7 +1222,9 @@ def _select(lesson, mode, budget, model, uniform, include_context):
     sentences = lesson["sentences"]
     use_cues = not uniform and not explicit_threshold and len(lesson["cues"]) > 1
     use_whisper = not uniform and not explicit_threshold and lesson["transcript_source"] == "whisper"
-    russian = not uniform and lesson["transcript_source"] == "whisper" and _is_russian_transcript(sentences)
+    russian_text = not uniform and _is_russian_transcript(sentences)
+    russian = russian_text and lesson["transcript_source"] == "whisper"
+    russian_article = russian_text and mode == "words" and lesson["transcript_source"] in ("whisper", "subtitles")
     strengths = {}
     if uniform and mode == "slides":
         cuts = _uniform_cuts(lesson["duration"], min(len(sentences), budget))
@@ -1143,9 +1256,17 @@ def _select(lesson, mode, budget, model, uniform, include_context):
         )
         return result
     vectors = _vectors([s["text"] for s in sentences])
+    neighbors = _similarities(sentences, vectors)
+    quality = [_russian_thesis_quality(sentence["text"]) for sentence in sentences] if russian_text else []
     section_cuts = cuts
-    if not uniform and mode == "slides" and len(cuts) >= budget:
-        section_cuts = _slide_cuts(lesson["duration"], cuts, strengths, budget)
+    coverage_ids = None
+    if not uniform and mode == "slides":
+        if len(cuts) >= budget:
+            section_cuts = _slide_cuts(lesson["duration"], cuts, strengths, budget)
+            if russian_text:
+                coverage_ids = [bisect_right(cuts, sentence["start"]) for sentence in sentences]
+        elif russian_text and len(cuts) + 1 < budget:
+            section_cuts = _expanded_slide_cuts(sentences, cuts, budget, neighbors, quality)
     if use_cues:
         section_cuts = _sentence_safe_cuts(sentences, section_cuts)
     max_title_words = (
@@ -1156,14 +1277,25 @@ def _select(lesson, mode, budget, model, uniform, include_context):
         [0.0] * len(ids) if uniform else [_score(f, model) for f in _features(lesson)]
     )
     excluded = set()
-    if russian:
-        quality = [_russian_thesis_quality(sentence["text"]) for sentence in sentences]
+    if russian or russian_article:
         scores = [score + adjustment for score, adjustment in zip(scores, quality)]
         if any(adjustment >= 0 for adjustment in quality):
             excluded = {i for i, adjustment in enumerate(quality) if adjustment == -1.0}
+    priorities = None
+    if russian_article:
+        priorities = [_article_priority(s["text"], q) for s, q in zip(sentences, quality)]
+        excluded.update(i for i, priority in enumerate(priorities) if priority < 0)
+    if coverage_ids is not None:
+        groups = defaultdict(list)
+        for i, group in enumerate(coverage_ids):
+            if quality[i] > 0:
+                groups[group].append(vectors[i])
+        centers = {group: _window_vector(member_vectors) for group, member_vectors in groups.items()}
+        for i, group in enumerate(coverage_ids):
+            if group in centers:
+                scores[i] += 0.25 * _cosine(vectors[i], centers[group])
     choice = _Choice(
-        lesson, topics, ids, scores, _similarities(sentences, vectors), mode, budget,
-        excluded,
+        lesson, topics, ids, scores, neighbors, mode, budget, excluded, coverage_ids, priorities,
     )
     if uniform:
         _uniform_pick(lesson, topics, choice)
@@ -1197,6 +1329,10 @@ def _select(lesson, mode, budget, model, uniform, include_context):
     if not choice.selected:
         result["warnings"].append(
             "В пределах лимита не удалось выбрать целое предложение с заголовком."
+        )
+    elif russian_text and mode == "slides" and len(result["sections"]) < budget:
+        result["warnings"].append(
+            f"Получилось {len(result['sections'])} из {budget} слайдов. Для большего числа не хватило отдельных тезисов."
         )
     elif len(result["sections"]) < sum(bool(topic.members) for topic in topics):
         result["warnings"].append(

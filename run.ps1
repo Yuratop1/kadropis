@@ -47,11 +47,13 @@ if (-not (Test-Python $interpreter @('-c', $checkPython))) {
 }
 
 $missingLibraries = -not (Test-Python $interpreter @('-c', 'import PIL, docx, pptx'))
-if ($portable -and $missingLibraries) {
-    throw 'Во встроенном Python не найдены библиотеки экспорта. Распакуйте архив приложения заново.'
+$windowsX64 = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'X64'
+$missingVosk = $windowsX64 -and -not (Test-Python $interpreter @('-c', 'import vosk'))
+if ($portable -and ($missingLibraries -or $missingVosk)) {
+    throw 'Во встроенном Python не найдены необходимые библиотеки. Распакуйте архив приложения заново.'
 }
-if (-not $portable -and ($Setup -or $missingLibraries)) {
-    Write-Host 'Устанавливаю библиотеки для изображений и экспорта Office…'
+if (-not $portable -and ($Setup -or $missingLibraries -or $missingVosk)) {
+    Write-Host 'Устанавливаю библиотеки для обработки уроков и экспорта Office…'
     & $interpreter -m pip --disable-pip-version-check install -r $requirements
     if ($LASTEXITCODE -ne 0) {
         throw 'Установка зависимостей завершилась ошибкой. Проверьте подключение к интернету и повторите запуск.'

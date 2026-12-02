@@ -78,6 +78,33 @@ class LessonDraftTests(unittest.TestCase):
         self.open_editor()
         expect(self.title).to_have_value("Свет и цвет")
 
+    def test_shorter_and_longer_reuse_the_lesson_and_preserve_edited_drafts(self):
+        self.open_editor()
+        self.page.evaluate("renderEditor({...job, selection_revision: 1})")
+        original = self.page.evaluate("job")
+        calls = []
+
+        def reselect(route):
+            payload = route.request.post_data_json
+            calls.append(payload)
+            route.fulfill(json={**original, **payload, "selection_revision": len(calls) + 1})
+
+        self.page.route(f"{ORIGIN}/api/jobs/test-job/reselect", reselect)
+        self.page.locator("#reselect-panel summary").click()
+        self.title.fill("Сохранённая правка")
+        self.page.get_by_role("button", name="Подробнее", exact=True).click()
+        self.page.get_by_role("button", name="Изменить объём", exact=True).click()
+        expect(self.page.locator("#reselect-budget")).to_have_value("6")
+        expect(self.title).to_have_value("Свет и цвет")
+        self.page.get_by_role("button", name="Короче", exact=True).click()
+        expect(self.page.locator("#reselect-budget")).to_have_value("1")
+        expect(self.page.locator("#reselect-status")).to_have_text("Отбор обновлён.")
+        self.page.locator("#reselect-budget").fill("3")
+        self.page.get_by_role("button", name="Обновить отбор").click()
+        expect(self.title).to_have_value("Сохранённая правка")
+        self.assertEqual([p["budget"] for p in calls], [6, 1, 3])
+        self.assertEqual(len(self.api.created), 1)
+
     def test_missing_job_returns_to_upload_and_clears_the_association(self):
         self.open_editor()
         missing = []

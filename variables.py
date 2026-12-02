@@ -102,6 +102,10 @@ _CONDITIONAL_PAST = re.compile(
     r"станови|оста|повлия|сдвига|выража|описыва|находи|име|бы)(?:л|ла|ло|ли|лся|лась|лось|лись)"
 )
 _PREPOSITION_COMPLEMENT = re.compile(r"(?:точност|погрешност|помощ|учет|точк|начал)\w*")
+_SPOKEN_CYRILLIC_PAIR = re.compile(
+    r"(?<![\w«\"])[аб]\s+(?:плюс|минус)\s+[аб](?![\w»\"])",
+    re.IGNORECASE,
+)
 
 # Reproducible with python -m tools.train_variables. Feature order is the order in _features.
 _WEIGHTS = (-0.50263107, 0.96016375, 0.96016375, 1.05832896, 1.14518658, 0.2937607, -1.54285483, 0.12949126, 0.45108997, 0.41924154, 0.2852824, -0.56370882, 0.5954438, -0.80200744)
@@ -289,6 +293,12 @@ def recognize_variables(text: str, *, from_speech: bool = False) -> list[str]:
         matches = list(_TOKEN.finditer(clause))
         words = [match[0].lower().replace("ё", "е") for match in matches]
         designations = _enumerated_designations(words) if from_speech else set()
+        # Sentence capitalization in ASR can turn spoken operands into А and Б.
+        cyrillic_operands = {
+            position
+            for pair in _SPOKEN_CYRILLIC_PAIR.finditer(clause)
+            for position in (pair.start(), pair.end() - 1)
+        } if from_speech else set()
         for i, match in enumerate(matches):
             token = match[0]
             word = words[i]
@@ -303,6 +313,8 @@ def recognize_variables(text: str, *, from_speech: bool = False) -> list[str]:
                 if word == "с" and right and _PREPOSITION_COMPLEMENT.fullmatch(right[0]):
                     continue
                 recovered = _asr_recovery(word, left, right)
+                if match.start() in cyrillic_operands:
+                    recovered = "a" if word == "а" else "b"
                 if i in designations:
                     recovered = recovered or _LIST_ALIASES.get(word, _ALIASES.get(word))
                 if recovered:

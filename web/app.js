@@ -440,12 +440,17 @@ function countWords(text) {
   return text.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu)?.length ?? 0;
 }
 
-function updateLimit(edited = editedSections()) {
-  const slides = job.mode === "slides";
-  const used = slides ? edited.length : edited.reduce((total, section, index) => {
+function selectionSize(edited) {
+  if (job.mode === "slides") return edited.length;
+  return edited.reduce((total, section, index) => {
     const extraText = job.sections[index].extras.map((extra) => extra.text);
     return total + countWords([section.title, ...section.bullets, ...extraText].join(" "));
   }, 0);
+}
+
+function updateLimit(edited = editedSections()) {
+  const slides = job.mode === "slides";
+  const used = selectionSize(edited);
   const overLimit = used > job.budget;
   const incomplete = edited.some(({ title, bullets }) => !title || !bullets.length);
   const status = byId("limit-status");
@@ -676,6 +681,24 @@ byId("reselect-mode").addEventListener("change", (event) => {
   const unit = event.target.value;
   setSelectionControls(unit, unit === job.mode ? job.budget : undefined);
 });
+for (const button of document.querySelectorAll("[data-resize]")) {
+  button.addEventListener("click", () => {
+    const unit = byId("reselect-mode").value;
+    const input = byId("reselect-budget");
+    const [min, max] = budgetRules[unit];
+    if (!input.reportValidity()) return;
+    let current = input.valueAsNumber;
+    if (button.dataset.resize === "shorter") {
+      if (unit === job.mode && current === job.budget && job.sections.length) {
+        current = Math.min(current, selectionSize(editedSections()));
+      }
+      input.value = Math.max(min, Math.ceil(current / 2));
+    } else {
+      input.value = Math.min(max, current * 2);
+    }
+    byId("reselect-form").requestSubmit();
+  });
+}
 byId("reselect-form").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!job) return;

@@ -16,6 +16,123 @@ def spoken_lesson(texts, *, source="whisper"):
 
 
 class RussianThesisTests(unittest.TestCase):
+    def test_slide_budget_reveals_more_distinct_source_details(self):
+        lesson = spoken_lesson([
+            "Медиана треугольника соединяет вершину с серединой противоположной стороны.",
+            "Медианы треугольника пересекаются в одной точке.",
+            "Точка пересечения делит каждую медиану в отношении два к одному.",
+            "Медиана делит треугольник на два равновеликих треугольника.",
+            "Медианы равностороннего треугольника совпадают с высотами.",
+            "В прямоугольном треугольнике медиана к гипотенузе равна половине гипотенузы.",
+        ])
+        short = select(lesson, "slides", 1)
+        detailed = select(lesson, "slides", 3)
+        self.assertEqual(short["boundaries"], detailed["boundaries"])
+        self.assertEqual(len(short["sections"]), 1)
+        self.assertEqual(len(detailed["sections"]), 3)
+        sources = [item for section in detailed["sections"] for item in section["bullet_sources"]]
+        self.assertEqual(sources, lesson["sentences"])
+        for section in detailed["sections"]:
+            self.assertTrue(all(section["start"] <= s["start"] < s["end"] <= section["end"]
+                                for s in section["bullet_sources"]))
+
+    def test_large_budget_does_not_turn_repeats_into_slides(self):
+        detail = "Площадь квадрата равна произведению двух равных сторон."
+        lesson = spoken_lesson([detail, "Всем привет!", detail, detail])
+        result = select(lesson, "slides", 8)
+        self.assertEqual([s["bullets"] for s in result["sections"]], [[detail]])
+        self.assertIn("Получилось 1 из 8 слайдов", " ".join(result["warnings"]))
+
+    def test_detail_can_use_brief_complete_facts(self):
+        lesson = spoken_lesson([
+            "Фотосинтез происходит на свету.",
+            "Растение поглощает углекислый газ.",
+            "Кислород выделяется в атмосферу.",
+        ])
+        result = select(lesson, "slides", 3)
+        self.assertEqual([s["bullets"] for s in result["sections"]],
+                         [[s["text"]] for s in lesson["sentences"]])
+
+    def test_compact_slide_represents_each_merged_topic(self):
+        groups = [
+            [
+                "Треугольник называется равнобедренным при равенстве двух сторон.",
+                "Углы при основании равнобедренного треугольника равны.",
+                "Высота равнобедренного треугольника определяется проведенной медианой.",
+            ],
+            ["Теперь рассмотрим площадь круга.", "Площадь круга растет с квадратом его радиуса."],
+            ["Перейдем к объему шара.", "Объем шара растет с кубом радиуса."],
+        ]
+        lesson = spoken_lesson([text for group in groups for text in group])
+        lesson["duration"] = 135
+        starts = (4, 17, 26, 48, 57, 91, 105)
+        for sentence, start in zip(lesson["sentences"], starts):
+            sentence.update(start=start, end=start + 4)
+        result = select(lesson, "slides", 1)
+        self.assertEqual(result["boundaries"], [48, 91])
+        (section,) = result["sections"]
+        self.assertTrue(all(set(group).intersection(section["bullets"]) for group in groups))
+
+    def test_bullet_source_retains_acoustically_confirmed_symbols(self):
+        lesson = spoken_lesson(["Второй коэффициент показывает наклон прямой."])
+        lesson["sentences"][0]["speech_variables"] = ["b"]
+        (section,) = select(lesson, "slides", 1)["sections"]
+        self.assertEqual(section["bullet_sources"][0]["speech_variables"], ["b"])
+
+    def test_short_summary_keeps_the_rule_instead_of_contextless_result(self):
+        rule = "Квадратный корень из произведения равен произведению корней множителей."
+        detached = "И равно это произведение 40."
+        lesson = spoken_lesson([rule, detached])
+        (section,) = select(lesson, "words", 13)["sections"]
+        self.assertEqual(section["bullets"], [rule])
+        self.assertLessEqual(word_count([section]), 13)
+
+    def test_short_summary_distinguishes_a_definition_from_incidental_eto(self):
+        definition = "Изотопы — это атомы одного элемента с разным числом нейтронов."
+        lesson = spoken_lesson([
+            "Я тогда ещё не понимал, что это означает.",
+            "Давайте сейчас более внимательно всё это разберём.",
+            "Понятие изотопа — это очень важная часть по отношению к",
+            definition,
+        ])
+        sections = select(lesson, "words", 14)["sections"]
+        self.assertEqual([bullet for sec in sections for bullet in sec["bullets"]], [definition])
+
+    def test_short_article_prefers_useful_rule_to_cheap_meta_and_fragments(self):
+        rule = "Испарение ускоряется при нагревании, потому что молекулы жидкости движутся быстрее."
+        lesson = spoken_lesson([
+            "Более подробно поговорим позже.",
+            "Теперь давайте перейдём к следующему примеру.",
+            "Допустим, будем считать так.",
+            "Которые двигались до этого.",
+            rule,
+        ])
+        sections = select(lesson, "words", 13)["sections"]
+        self.assertEqual([bullet for s in sections for bullet in s["bullets"]], [rule])
+        self.assertLessEqual(word_count(sections), 13)
+
+    def test_short_article_keeps_self_contained_procedure(self):
+        rule = "Чтобы найти среднюю скорость, разделите весь путь на полное время движения."
+        lesson = spoken_lesson(["Рассмотрим простую схему.", rule, "Поехали дальше."], source="subtitles")
+        (section,) = select(lesson, "words", 14)["sections"]
+        self.assertEqual(section["bullets"], [rule])
+        self.assertEqual(section["bullet_sources"], [lesson["sentences"][1]])
+
+    def test_impossibly_small_word_budget_keeps_informative_empty_state(self):
+        lesson = spoken_lesson(["Фильтрация отделяет взвесь от жидкости."])
+        result = select(lesson, "words", 1)
+        self.assertEqual(result["sections"], [])
+        self.assertTrue(result["warnings"])
+
+    def test_short_article_avoids_recognizer_loops_and_empty_asides(self):
+        lesson = spoken_lesson([
+            "Если добавится коэффициент, то берём икс, то берём икс, то берём икс.",
+            "Ну, короче, вы поняли, это какое-то свойство.",
+            "Квадрат скорости пропорционален кинетической энергии при постоянной массе.",
+        ])
+        (section,) = select(lesson, "words", 55)["sections"]
+        self.assertEqual(section["bullets"], [lesson["sentences"][2]["text"]])
+
     def test_slide_prefers_statements_to_chatter_questions_and_restarts(self):
         content = [
             "Медиана треугольника соединяет вершину с серединой противоположной стороны.",

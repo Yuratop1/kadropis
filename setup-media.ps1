@@ -12,15 +12,28 @@ New-Item -ItemType Directory -Force -Path $root | Out-Null
 $scratch = Join-Path $root ('.setup-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $scratch | Out-Null
 
-function Get-VerifiedFile($Name, $Url, $Sha256) {
+function Get-VerifiedFile($Name, [string[]]$Urls, $Sha256) {
     $file = Join-Path $scratch $Name
-    Write-Host "Downloading $Name"
-    & curl.exe --fail --show-error --progress-bar --location --connect-timeout 20 --speed-limit 1024 --speed-time 60 --retry 2 --output $file $Url
-    if ($LASTEXITCODE -ne 0) { throw "Download failed: $Url" }
-    if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $Sha256) {
-        throw "SHA-256 check failed for $Name"
+    $cached = Join-Path (Join-Path $root 'downloads') $Name
+    if (Test-Path -LiteralPath $cached -PathType Leaf) {
+        Copy-Item -LiteralPath $cached -Destination $file
+        if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $Sha256) {
+            Write-Host "Using verified download: $cached"
+            return $file
+        }
     }
-    return $file
+    $retries = if ($Urls.Count -gt 1) { 0 } else { 2 }
+    foreach ($url in $Urls) {
+        Write-Host "Downloading $Name from $url"
+        & curl.exe --fail --show-error --progress-bar --location --connect-timeout 20 --speed-limit 1024 --speed-time 60 --retry $retries --output $file $url
+        if ($LASTEXITCODE -eq 0) {
+            if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -eq $Sha256) {
+                return $file
+            }
+            Write-Warning "SHA-256 check failed for $Name from $url"
+        }
+    }
+    throw "No verified download for $Name"
 }
 
 function Install-Archive($Name, $Destination, $Executable, $Url, $Sha256, $ArchiveRoot) {
@@ -68,6 +81,19 @@ try {
                 '60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe'
             [System.IO.File]::Move($verifiedModel, $model)
             Write-Host "Installed: $model"
+        }
+
+        $voskModel = 'vosk-model-small-ru-0.22'
+        $voskUrls = @(
+            "https://alphacephei.com/vosk/models/$voskModel.zip",
+            "https://github.com/BartekReterski/VoskModels/releases/download/v1/$voskModel.zip"
+        )
+        try {
+            Install-Archive $voskModel (Join-Path $models $voskModel) 'am/final.mdl' `
+                $voskUrls `
+                '961d5ff98a17f4aa6de69864d0aa71fa5bac682301d2b5d17a3f24c5c99a46d4' $voskModel
+        } catch {
+            Write-Warning "Could not install the optional Russian Vosk model. Whisper remains available. Run setup with -Speech again to retry. $($_.Exception.Message)"
         }
     }
 } finally {
