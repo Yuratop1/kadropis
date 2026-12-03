@@ -1,0 +1,119 @@
+﻿group,id,start_s,end_s,expected,ignored,cpp_base_crop,ct2_base_crop,ct2_small_crop,beta3,ct2_base_full,ct2_small_full,vosk,beta3_vosk,giga_v3,beta3_giga_v3,giga_v4,beta3_giga_v4
+legacy,bakanchikova:0,0.0,21.24,a b c x,,b c x,B C b c x,,b c x,b c,,x,b c x,C x,C b c x,A B C b c x,A B C b c x
+legacy,bakanchikova:1,21.24,24.88,,,,,,,,,,,,,,
+legacy,bakanchikova:2,24.88,34.8,,,,,,,,,,,,,,
+legacy,bakanchikova:3,34.8,44.76,,,,,,,,,,,,,,
+legacy,bakanchikova:4,44.76,49.4,,,,,,,,,,,,,,
+legacy,bakanchikova:5,49.4,60.64,a,,a,a,a,a,a,a,a,a,A,A a,A,A a
+legacy,bakanchikova:6,60.64,71.08,a b c x,,a b c,b c,A B C,a b c x,a b c x,a b c,a x,a b c x,A B C,A B C a b c x,a b c x,a b c x
+legacy,bakanchikova:7,71.08,77.88,,,,,,,,,,,,,,
+legacy,bakanchikova:8,77.88,85.8,,,,,,,,,,,,,,
+legacy,bakanchikova:9,85.8,89.96,,,,,,,,,,,,,,
+legacy,klok:0,0.0,2.184,,,,,,,,,,,,,,
+legacy,klok:1,2.184,9.24,,,,,,,,,,,,,,
+legacy,klok:2,9.24,14.54,,,,,,,,,,,,,,
+legacy,klok:3,14.54,17.198028169014083,a b c x,,x,b i x,,C,b x,,x,C x,,C,b x,C b x
+legacy,klok:4,17.198028169014083,28.02,a,,c x,a c x,A a c,A,a c,A C,a c x,A a c x,A C X,A C X,A C X,A C X
+legacy,klok:5,28.02,30.860185185185184,,,,,,,,,,,,,,
+legacy,klok:6,30.860185185185184,34.28,a,,,,,,,,,,,,,
+legacy,klok:7,34.28,41.16,b c,,b c,B C,b c,B C,,b c,,B C,C,B C,C,B C
+legacy,klok:8,41.16,45.8,,,,,,,,,,,,,,
+legacy,klok:9,45.8,49.96,a,,,,,,,,,,,,,
+legacy,klok:10,49.96,54.36,,,,,,,,,,,,,,
+legacy,klok:11,54.36,60.64,a x,,,,,,x,,,,,,,
+legacy,klok:12,60.64,71.32,a b c x,,a b c x,,a b c,A B C X,a c x,a b c,a x,A B C X a x,A C X,A B C X,c x,A B C X c x
+legacy,klok:13,71.32,80.92,,,,,,,,,,,,,,
+legacy,klok:14,80.92,83.38886075949367,,,,,,,X,x,,,,,,
+legacy,klok:15,83.38886075949367,85.16,x,,,,,X,,,,X,,X,,X
+legacy,klok:16,85.16,90.0,x,,,x,,X,X,x,x,X x,X,X,x,X x
+legacy,schoolmath:0,0.0,7.26,,,,,,,,,,,,,,
+legacy,schoolmath:1,7.26,10.381764705882352,,,,,,,,,,,,,,
+legacy,schoolmath:2,10.381764705882352,20.15142857142857,,,,,,,,,,,,,,
+legacy,schoolmath:3,20.15142857142857,38.87095890410959,,,b,,A B,b,,b,,b,B,B b,,b
+legacy,schoolmath:4,38.87095890410959,55.30186046511628,t,,t,,,t,,,,t,T,T t,,t
+legacy,schoolmath:5,55.30186046511628,74.94,t,S s,A t,A t,t,t,a t,t,c e,c e t,A T,A T t,C,C t
+legacy,schoolmath:6,74.94,82.25851851851851,t,,,,,,,,,,,,,
+legacy,schoolmath:7,82.25851851851851,89.94,,,,,,,,,,,,,,
+legacy,darkfox:0,0.0,6.96,b k x y,,b x,,k x y,b x,x,k x y,b x,b x,X c,X b c x,x y,b x y
+legacy,darkfox:1,6.96,11.86,b k,,,,B K,,,b,k,k,B K,B K,K b,K b
+legacy,darkfox:2,11.86,15.88,,,,,,,,,,,,,,
+legacy,darkfox:3,15.88,28.4,k,,,,k,,k,k,k,k,,,,
+legacy,darkfox:4,28.4,32.0,,,,,,,,,,,,,,
+legacy,darkfox:5,32.0,39.34,,,,,,,,,,,,,,
+legacy,darkfox:6,39.34,51.46,,,,,,,,,,,,,,
+legacy,darkfox:7,51.46,59.5,,,,,,,,,,,,,,
+legacy,darkfox:8,59.5,68.82,k,,k,k,k,k,k,,k,k,K,K k,k,k
+legacy,darkfox:9,68.82,85.52,k,,,,K,k,,,k,k,K,K k,k,k
+legacy,darkfox:10,85.52,88.48,,,,,,,,,,,,,,
+legacy,koteon:0,0.0,1.0,,,,,,,,,,,,,,
+legacy,koteon:1,1.0,8.16,,,,,,,,,,,,,,
+legacy,koteon:2,8.16,14.4,,,,,,,,,,,,,,
+legacy,koteon:3,14.4,16.4,,,,,,,,,,,,,,
+legacy,koteon:4,16.4,20.98,a b,,a b,A B,a b,A B,b,a b,b,A B b,b,A B b,b,A B b
+legacy,koteon:5,20.98,31.9,,,a b,b,a b,A B,b,B,b,A B b,B c,A B c,b,A B b
+legacy,koteon:6,31.9,39.76,a b,,b,,B,,b,A B,,,,,,
+legacy,koteon:7,39.76,50.54,a b,,a b,b,a b,,b,A B,,,A B,A B,,
+legacy,koteon:8,50.54,60.5,,,A b,a b,a b,A B,a b,a b,,A B,a b,A B a b,b,A B b
+legacy,koteon:9,60.5,63.52,a b,,,,,,,,,,,,,
+legacy,koteon:10,63.52,73.6,a b,,,,,,,a,,,,,,
+legacy,koteon:11,73.6,78.1,a,,,,,,,,,,,,,
+legacy,koteon:12,78.1,81.14,b,,,,,,,,,,,,,
+legacy,koteon:13,81.14,85.52,,,,,,,,,,,,,,
+legacy,koteon:14,85.52,88.48,,,x,x,x,x,t x,x,x,x,X,X x,x,x
+legacy,koteon:15,88.48,89.96,x,,,,,,,,,,,,,
+legacy,dv:0,0.0,8.0,a b,,a b,b,a,a b,b,b,,a b,A B,A B a b,b,a b
+legacy,dv:1,8.0,15.0,a b,,A B,,a,a b,b,b,b,a b,A B,A B a b,b,a b
+legacy,dv:2,15.0,21.0,a b,,A B,A B,b,a b,b,b,b,a b,b,a b,b,a b
+legacy,dv:3,21.0,28.0,,,,,,,,,,,,,,
+legacy,dv:4,28.0,37.0,a b,,b,b,a b,a b,b,A B,b,a b,b,a b,A,A a b
+legacy,dv:5,37.0,43.7027027027027,a b,,,,A,a b,,,,a b,A,A a b,,a b
+legacy,dv:6,43.7027027027027,49.0,a b,,,,,b,,B,b,b,,b,,b
+legacy,dv:7,49.0,66.0,a b,,a b,b,B a b,a b,b,A B b,b,a b,A b,A a b,B b,B a b
+legacy,dv:8,66.0,69.0,,,,,,,,,,,,,,
+legacy,dv:9,69.0,76.0,,,,,,,,,,,,,,
+legacy,dv:10,76.0,86.0,x,,x,x,,x,x,x,x,x,X,X x,X,X x
+legacy,dv:11,86.0,90.019229,,,,,,,,,,,,,,
+legacy,kurochkina:0,0.0,0.6186666666666666,,,,,,,,,,,,,Y,Y
+legacy,kurochkina:1,0.6186666666666666,10.157303370786517,,,,,,,,,,,a,a,,
+legacy,kurochkina:2,10.157303370786517,14.105168539325842,,,,,,,,,,,,,,
+legacy,kurochkina:3,14.105168539325842,20.500224719101123,,,,,,,,,,,,,,
+legacy,kurochkina:4,20.500224719101123,27.9152688172043,,,,,,,,,,,A a,A a,,
+legacy,kurochkina:5,27.9152688172043,33.28470588235294,,,,,,,,,,,,,,
+legacy,kurochkina:6,33.28470588235294,39.20688524590164,,,,,,,,,,,,,,
+legacy,kurochkina:7,39.20688524590164,51.326407766990286,,,,,,,,,,,,,,
+legacy,kurochkina:8,51.326407766990286,57.07032258064516,,,,,,,,,,,,,,
+legacy,kurochkina:9,57.07032258064516,69.5,,,,,,,,,,,,,,
+legacy,kurochkina:10,69.5,72.12222222222222,,,,,,,,,,,,,,
+legacy,kurochkina:11,72.12222222222222,76.21288888888888,,,,,,,,,,,,,,
+legacy,kurochkina:12,76.21288888888888,88.96,a b c x x1 x2,,b x x1 x2,x1 x2,,b c x x1 x2,b x x1 x2,,x,b c x x1 x2,A C a c,A C a b c x x1 x2,X a b c x,X a b c x x1 x2
+legacy,kurochkina:13,88.96,89.96,,,,,,,,,,,,,,
+legacy,yourmath:0,0.0,0.9400000000000001,,,,,,,,,,,,,,
+legacy,yourmath:1,0.9400000000000001,19.44,,,,,,,,,,,,,,
+legacy,yourmath:2,19.44,36.41179487179487,,,,,,,,,,,,,,
+legacy,yourmath:3,36.41179487179487,42.67230769230769,,,,,,,,,,,,,,
+legacy,yourmath:4,42.67230769230769,53.626666666666665,a b c x,,b c x,b x,a,,b x,c,x,x,C,C,a b c x,a b c x
+legacy,yourmath:5,53.626666666666665,65.6,a,,A c,a c,,a,a c,,a,a,A,A a,a,a
+legacy,yourmath:6,65.6,70.84086956521739,,,,,,,,,,,,,,
+legacy,yourmath:7,70.84086956521739,80.47347826086957,p q x,,x,,,,Q X,,x,x,A a x,A a x,p q x,p q x
+legacy,yourmath:8,80.47347826086957,85.19391304347826,,,,,,,,,,,,,,
+legacy,yourmath:9,85.19391304347826,86.6,,,,,,,,,,,,,,
+legacy,yourmath:10,86.6,90.0,,,,,,,,,,,,,,
+transfer,roots:18,116.04799999999999,128.56,a b,,NA,NA,NA,a b,NA,NA,b,a b,B,B a b,A B,A B a b
+transfer,roots:19,128.56,130.1083870967742,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,roots:20,130.1083870967742,134.56,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,roots:21,134.56,141.16,a b,,NA,NA,NA,a b,NA,NA,b,a b,A B,A B a b,,a b
+transfer,roots:22,141.16,151.16,a b,,NA,NA,NA,a b,NA,NA,b,a b,B,B a b,A B,A B a b
+transfer,roots:23,151.16,165.16,a b,,NA,NA,NA,a b,NA,NA,b,a b,A B,A B a b,B,B a b
+transfer,roots:24,165.16,174.16,a b,,NA,NA,NA,a b,NA,NA,b,a b,A B,A B a b,u,a b u
+transfer,roots:25,174.16,182.16,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:20,121.14891304347826,123.6,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:21,123.6,135.6,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:22,135.6,142.6,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:23,142.6,149.06798029556649,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:24,149.06798029556649,155.6,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:25,155.6,160.0375,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:26,160.0375,166.6,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:27,166.6,170.1027027027027,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:28,170.1027027027027,173.67027027027027,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:29,173.67027027027027,178.6,,,NA,NA,NA,,NA,NA,,,,,,
+transfer,mechanics:30,178.6,181.29999999999998,,,NA,NA,NA,,NA,NA,,,,,,
